@@ -134,8 +134,8 @@
       <div class="hidden md:flex items-center gap-7 text-sm font-medium">
         <a href="#teaser" class="nav-link hover:text-amber-500 transition">Teaser</a>
         <a href="#regelwerk" class="nav-link hover:text-amber-500 transition">Regelwerk</a>
-        <a href="https://discord.gg/5utkCCeb8k" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-black text-xs font-bold transition">
-          Discord
+        <a href="https://chat.whatsapp.com/B71RFTE59hm0MdytmOZZJj" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-black text-xs font-bold transition">
+          Gruppe
         </a>
       </div>
 
@@ -155,7 +155,7 @@
     <div id="mobile-menu" class="hidden md:hidden bg-black/95 text-gray-200 border-t border-white/10 px-5 py-4 space-y-3 text-sm font-medium">
       <a href="#teaser" onclick="closeMobileMenu()" class="block py-1 hover:text-amber-300 transition">Teaser</a>
       <a href="#regelwerk" onclick="closeMobileMenu()" class="block py-1 hover:text-amber-300 transition">Regelwerk</a>
-      <a href="https://discord.gg/5utkCCeb8k" target="_blank" rel="noopener noreferrer" onclick="closeMobileMenu()" class="block py-1 text-amber-300 hover:text-amber-200 transition">Discord</a>
+      <a href="https://chat.whatsapp.com/B71RFTE59hm0MdytmOZZJj" target="_blank" rel="noopener noreferrer" onclick="closeMobileMenu()" class="block py-1 text-amber-300 hover:text-amber-200 transition">Gruppe</a>
     </div>
   </nav>
 
@@ -164,7 +164,7 @@
     <img
       id="hero-bg-img"
       src="./06a1377e-62aa-456f-97a7-0196b99137e1.png"
-      data-fallbacks="06a1377e-62aa-456f-97a7-0196b99137e1.png,./assets/06a1377e-62aa-456f-97a7-0196b99137e1.png,./images/06a1377e-62aa-456f-97a7-0196b99137e1.png,./OIP%20(3).webp"
+      data-fallbacks="./assets/06a1377e-62aa-456f-97a7-0196b99137e1.png,./assets/hero.png,./hero.png,./images/06a1377e-62aa-456f-97a7-0196b99137e1.png,./images/hero.png,./bg.png,./assets/bg.png,06a1377e-62aa-456f-97a7-0196b99137e1.png"
       alt=""
       aria-hidden="true"
       class="hero-bg-img"
@@ -287,13 +287,16 @@
       if (!heroImg) return;
       const queue = (heroImg.dataset.fallbacks || "").split(",").map(s => s.trim()).filter(Boolean);
       let idx = 0;
-      heroImg.addEventListener("error", () => {
+      const tryNext = () => {
         if (idx < queue.length) {
           heroImg.src = queue[idx++];
         } else {
-          heroImg.style.display = "none";
+          // Kein display:none mehr, damit der Hero-Hintergrund stabil bleibt
+          heroImg.style.opacity = "0";
         }
-      });
+      };
+      heroImg.addEventListener("error", tryNext);
+      if (heroImg.complete && heroImg.naturalWidth === 0) tryNext();
     })();
 
     const sections = ["teaser", "regelwerk"];
