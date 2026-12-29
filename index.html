@@ -41,7 +41,6 @@
     }
     .hero-bg {
       position: relative;
-      /* Sichtbarer Fallback-Hintergrund, falls kein Bild im Repo liegt */
       background:
         radial-gradient(circle at 22% 38%, rgba(139, 92, 246, 0.42), transparent 52%),
         radial-gradient(circle at 78% 44%, rgba(34, 197, 94, 0.28), transparent 50%),
@@ -166,8 +165,8 @@
   <header id="top" class="hero-bg min-h-[100vh] flex flex-col items-center justify-center text-center px-4 sm:px-8 pt-24 pb-24 relative z-10">
     <img
       id="hero-bg-img"
-      src="./hero.png"
-      data-fallbacks="./assets/hero.png,./hero.jpg,./hero.webp,./06a1377e-62aa-456f-97a7-0196b99137e1.png,./assets/06a1377e-62aa-456f-97a7-0196b99137e1.png,./images/hero.png,./bg.png,./bg.jpg"
+      src="06a1377e-62aa-456f-97a7-0196b99137e1.png"
+      data-fallbacks="./06a1377e-62aa-456f-97a7-0196b99137e1.png,assets/06a1377e-62aa-456f-97a7-0196b99137e1.png,./assets/06a1377e-62aa-456f-97a7-0196b99137e1.png,images/06a1377e-62aa-456f-97a7-0196b99137e1.png,./images/06a1377e-62aa-456f-97a7-0196b99137e1.png"
       alt=""
       aria-hidden="true"
       class="hero-bg-img"
@@ -285,7 +284,6 @@
     function toggleMobileMenu() { document.getElementById("mobile-menu").classList.toggle("hidden"); }
     function closeMobileMenu() { document.getElementById("mobile-menu").classList.add("hidden"); }
 
-    // Pfad-Fallback für das Hero-Bild (kein display:none, damit der Gradient-Fallback erhalten bleibt)
     (() => {
       const heroImg = document.getElementById("hero-bg-img");
       if (!heroImg) return;
