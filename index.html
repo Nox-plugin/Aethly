@@ -3,68 +3,91 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aethly</title>
+  <title>Aethly — Survival SMP</title>
+  <meta name="description" content="Offizielle Projektseite und Regelwerk für Aethly — gehostet von noyxr." />
   <meta name="theme-color" content="#e09b1e" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --bg-main: #09090d;
+      --bg-main: #08080c;
+      --bg-panel: #101118;
       --gold: #f0b83a;
-      --gold-soft: #ffe8a3;
+      --gold-bright: #ffd466;
+      --gold-deep: #8c4a06;
+      --border-subtle: rgba(255, 255, 255, 0.14);
+      --border-gold: rgba(240, 184, 58, 0.62);
       --scroll-dark: 0;
     }
-    html {
-      background-color: #09090d;
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
     }
+
+    html {
+      background-color: #08080c;
+      color-scheme: dark;
+    }
+
     body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       background:
-        radial-gradient(circle at 50% 0%, rgba(240, 184, 58, 0.16), transparent 46%),
-        linear-gradient(180deg, #17161c 0%, #0d0d12 38%, #08080b 100%);
+        radial-gradient(circle at 50% 0%, rgba(240, 184, 58, 0.16), transparent 44%),
+        linear-gradient(180deg, #16151e 0%, #0d0e14 38%, #08080c 100%);
       color: #f3f4f6;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       overflow-x: hidden;
     }
+
     .scroll-veil {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      background: rgba(8, 8, 11, calc(var(--scroll-dark) * 0.55));
-      transition: background 0.18s linear;
+      background: rgba(8, 8, 12, calc(var(--scroll-dark) * 0.52));
+      transition: background 0.16s linear;
     }
+
     .hero-bg {
       position: relative;
       min-height: 100vh;
-      background-color: #111017;
+      background-color: #101017;
       overflow: hidden;
     }
+
     .hero-bg-img {
       position: absolute;
-      inset: -14px;
-      width: calc(100% + 28px);
-      height: calc(100% + 28px);
+      inset: 0;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      object-position: center 42%;
-      filter: blur(2.5px) brightness(0.76) contrast(1.08) saturate(1.16);
-      transform: scale(1.04);
+      object-position: center 48%;
+      filter: brightness(0.86) contrast(1.08) saturate(1.16);
       z-index: 0;
+      transition: opacity 0.35s ease;
     }
+
     .hero-scrim {
       position: absolute;
       inset: 0;
       z-index: 1;
       background:
-        radial-gradient(circle at 50% 34%, rgba(240, 184, 58, 0.18), transparent 56%),
+        radial-gradient(circle at 50% 38%, rgba(240, 184, 58, 0.14), transparent 58%),
         linear-gradient(
           to bottom,
-          rgba(12, 12, 17, 0.52) 0%,
-          rgba(12, 12, 17, 0.28) 28%,
-          rgba(12, 12, 17, 0.52) 62%,
-          rgba(9, 9, 13, 0.92) 90%,
-          #09090d 100%
+          rgba(8, 8, 12, 0.42) 0%,
+          rgba(8, 8, 12, 0.2) 32%,
+          rgba(8, 8, 12, 0.48) 68%,
+          rgba(8, 8, 12, 0.92) 92%,
+          #08080c 100%
         );
     }
+
     .aethly-banner-title {
       font-weight: 900;
       letter-spacing: 0.12em;
@@ -75,32 +98,42 @@
       background-clip: text;
       color: transparent;
       filter:
-        drop-shadow(0 6px 0 rgba(56, 26, 4, 0.92))
-        drop-shadow(0 18px 36px rgba(0, 0, 0, 0.78));
+        drop-shadow(0 6px 0 rgba(56, 26, 4, 0.94))
+        drop-shadow(0 18px 36px rgba(0, 0, 0, 0.82));
     }
+
     .mc-panel {
-      background: rgba(13, 13, 19, 0.76);
+      background: rgba(13, 14, 21, 0.78);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.56);
     }
+
     .mc-panel-gold {
-      background: rgba(15, 13, 18, 0.78);
+      background: rgba(15, 14, 21, 0.8);
       backdrop-filter: blur(14px);
-      border: 1.5px solid rgba(240, 184, 58, 0.65);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68), inset 0 0 28px rgba(240, 184, 58, 0.08);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border-gold);
+      box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.7),
+        inset 0 0 28px rgba(240, 184, 58, 0.08);
     }
+
     .glass-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(14, 15, 22, 0.84) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(14, 15, 22, 0.86) 100%);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
+
     .glass-card:hover {
       transform: translateY(-3px);
-      border-color: rgba(240, 184, 58, 0.55);
-      box-shadow: 0 20px 44px -20px rgba(240, 184, 58, 0.35);
+      border-color: rgba(240, 184, 58, 0.58);
+      box-shadow: 0 20px 44px -20px rgba(240, 184, 58, 0.36);
     }
+
     .section-divider {
       position: relative;
       z-index: 10;
@@ -110,33 +143,53 @@
       justify-content: center;
       pointer-events: none;
     }
+
     .section-divider::before {
       content: "";
       position: absolute;
       inset-x: 0;
       top: 50%;
       height: 1px;
-      background: linear-gradient(90deg, transparent 0%, rgba(240, 184, 58, 0.65) 50%, transparent 100%);
+      background: linear-gradient(90deg, transparent 0%, rgba(240, 184, 58, 0.68) 50%, transparent 100%);
     }
+
     .nav-link.active {
       color: #fcd34d;
     }
+
     .gold-text {
       background: linear-gradient(180deg, #fff4c7 0%, #f0b83a 58%, #a86209 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
+
+    .rule-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.24s ease;
+    }
+
+    .rule-panel[data-open="true"] {
+      grid-template-rows: 1fr;
+    }
+
+    .rule-panel > div {
+      overflow: hidden;
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
   <div class="scroll-veil" aria-hidden="true"></div>
 
   <!-- Scroll-Fortschrittsbalken -->
-  <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] w-0 bg-gradient-to-r from-amber-300 via-amber-500 to-orange-600 z-[60] transition-[width] duration-75"></div>
+  <div
+    id="scroll-progress"
+    class="fixed top-0 left-0 h-[3px] w-0 bg-gradient-to-r from-amber-300 via-amber-500 to-orange-600 z-[60] transition-[width] duration-75"
+  ></div>
 
-  <!-- Navbar im ALARM-Stil -->
-  <nav class="fixed top-0 left-0 right-0 z-50 bg-[#121218]/85 text-gray-100 backdrop-blur-xl border-b border-white/10">
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-[#121219]/88 text-gray-100 backdrop-blur-xl border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between">
       <a href="#top" class="font-bold tracking-wider text-sm flex items-center gap-2.5 min-w-0">
         <span class="w-2.5 h-2.5 rounded-sm bg-amber-400 shadow-[0_0_12px_rgba(240,184,58,0.85)] shrink-0"></span>
@@ -163,6 +216,7 @@
         id="menu-toggle"
         onclick="toggleMobileMenu()"
         aria-label="Menü öffnen"
+        aria-expanded="false"
         class="md:hidden w-9 h-9 rounded-md bg-white/5 border border-white/10 text-white flex items-center justify-center cursor-pointer shrink-0"
       >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -171,7 +225,7 @@
       </button>
     </div>
 
-    <div id="mobile-menu" class="hidden md:hidden bg-[#121218]/95 border-t border-white/10 px-5 py-4 space-y-3 text-sm font-medium text-gray-200">
+    <div id="mobile-menu" class="hidden md:hidden bg-[#121219]/96 border-t border-white/10 px-5 py-4 space-y-3 text-sm font-medium text-gray-200">
       <a href="#teaser" onclick="closeMobileMenu()" class="block py-1 hover:text-amber-300 transition">Teaser</a>
       <a href="#regelwerk" onclick="closeMobileMenu()" class="block py-1 hover:text-amber-300 transition">Regelwerk</a>
       <a
@@ -186,12 +240,12 @@
     </div>
   </nav>
 
-  <!-- Hero Section im ALARM-Banner-Stil -->
-  <header id="top" class="hero-bg flex flex-col items-center justify-center text-center px-4 sm:px-8 pt-20 pb-16 relative z-10">
+  <!-- Hero Section -->
+  <header id="top" class="hero-bg flex flex-col items-center justify-center text-center px-4 sm:px-8 pt-24 pb-16 relative z-10">
     <img
       id="hero-bg-img"
-      src="06a1377e-62aa-456f-97a7-0196b99137e1.png"
-      data-fallbacks="./06a1377e-62aa-456f-97a7-0196b99137e1.png,assets/06a1377e-62aa-456f-97a7-0196b99137e1.png,./assets/06a1377e-62aa-456f-97a7-0196b99137e1.png,images/06a1377e-62aa-456f-97a7-0196b99137e1.png,./images/06a1377e-62aa-456f-97a7-0196b99137e1.png"
+      src="./06a1377e-62aa-456f-97a7-0196b99137e1.png"
+      data-fallbacks="06a1377e-62aa-456f-97a7-0196b99137e1.png,./assets/06a1377e-62aa-456f-97a7-0196b99137e1.png,assets/06a1377e-62aa-456f-97a7-0196b99137e1.png,./images/06a1377e-62aa-456f-97a7-0196b99137e1.png,./hero.png,./assets/hero.png"
       alt=""
       aria-hidden="true"
       class="hero-bg-img"
@@ -199,21 +253,11 @@
     <div class="hero-scrim"></div>
 
     <div class="relative z-10 flex flex-col items-center max-w-5xl w-full">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/65 border border-amber-400/40 text-[11px] font-bold tracking-wider uppercase text-amber-300 mb-3">
-        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-        Start: 05.02.2027 · 20:00 CET
-      </div>
-
       <h1 class="aethly-banner-title text-6xl sm:text-8xl md:text-9xl">
         Aethly
       </h1>
 
-      <p class="mt-3 text-xs sm:text-sm text-gray-100/95 max-w-xl leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-        Kompetitives Survival auf <strong>Aethly</strong> – gehostet von <strong>noyxr</strong>. Bau dir was auf, halte dein 2er-Team zusammen und sei da, wenn&apos;s losgeht.
-      </p>
-
-      <!-- Action-Pills wie im Screenshot -->
-      <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
         <a
           href="https://chat.whatsapp.com/B71RFTE59hm0MdytmOZZJj"
           target="_blank"
@@ -230,7 +274,7 @@
         </a>
       </div>
 
-      <!-- Countdown-Box direkt auf dem Banner -->
+      <!-- Countdown -->
       <div id="countdown-box" class="mt-7 mc-panel-gold rounded-2xl px-4 sm:px-7 py-5 max-w-xl w-full">
         <div class="text-[10px] font-bold uppercase tracking-[0.24em] text-amber-300/95 mb-3">
           ● Start in (Europe/Berlin)
@@ -258,7 +302,7 @@
         </p>
       </div>
 
-      <!-- 3 kompakte Highlight-Kacheln unten im Hero -->
+      <!-- Teaser-Kacheln -->
       <div id="teaser" class="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-4xl w-full text-left">
         <article class="mc-panel rounded-xl px-4 py-3.5 border border-white/15 hover:border-amber-400/55 transition">
           <div class="flex items-center justify-between">
@@ -311,10 +355,18 @@
         class="flex-1 px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-amber-400/70"
       />
       <div class="flex gap-2">
-        <button type="button" onclick="setAllRules(true)" class="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-black/50 hover:bg-black/70 border border-white/15 text-xs font-semibold text-gray-200 transition cursor-pointer">
+        <button
+          type="button"
+          onclick="setAllRules(true)"
+          class="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-black/50 hover:bg-black/70 border border-white/15 text-xs font-semibold text-gray-200 transition cursor-pointer"
+        >
           Alle öffnen
         </button>
-        <button type="button" onclick="setAllRules(false)" class="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-black/50 hover:bg-black/70 border border-white/15 text-xs font-semibold text-gray-200 transition cursor-pointer">
+        <button
+          type="button"
+          onclick="setAllRules(false)"
+          class="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-black/50 hover:bg-black/70 border border-white/15 text-xs font-semibold text-gray-200 transition cursor-pointer"
+        >
           Alle schließen
         </button>
       </div>
@@ -341,65 +393,98 @@
   <script>
     const START_TIMESTAMP = Date.parse("2027-02-05T20:00:00+01:00");
 
-    function toggleMobileMenu() { document.getElementById("mobile-menu").classList.toggle("hidden"); }
-    function closeMobileMenu() { document.getElementById("mobile-menu").classList.add("hidden"); }
+    function toggleMobileMenu() {
+      const menu = document.getElementById("mobile-menu");
+      const toggle = document.getElementById("menu-toggle");
+      const isHidden = menu.classList.toggle("hidden");
+      toggle.setAttribute("aria-expanded", String(!isHidden));
+    }
 
-    // Pfad-Fallback für 06a1377e-62aa-456f-97a7-0196b99137e1.png + dezentes SVG-Fallback falls 404
+    function closeMobileMenu() {
+      const menu = document.getElementById("mobile-menu");
+      const toggle = document.getElementById("menu-toggle");
+      menu.classList.add("hidden");
+      toggle.setAttribute("aria-expanded", "false");
+    }
+
+    // Bild-Loader mit Fallback-Kette und Cache-Busting-Option über ?v=
     (() => {
       const heroImg = document.getElementById("hero-bg-img");
       if (!heroImg) return;
-      const queue = (heroImg.dataset.fallbacks || "").split(",").map(s => s.trim()).filter(Boolean);
-      let idx = 0;
-      const svgFallback = "data:image/svg+xml," + encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-          <defs>
-            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#2b2640"/>
-              <stop offset="55%" stop-color="#4e3d28"/>
-              <stop offset="100%" stop-color="#111218"/>
-            </linearGradient>
-          </defs>
-          <rect width="1600" height="900" fill="url(#sky)"/>
-          <circle cx="380" cy="360" r="320" fill="#7c3aed" opacity="0.22"/>
-          <circle cx="1220" cy="420" r="300" fill="#f59e0b" opacity="0.2"/>
-          <rect y="640" width="1600" height="260" fill="#18221e" opacity="0.72"/>
-        </svg>`
-      );
-      const tryNext = () => {
-        if (idx < queue.length) {
-          heroImg.src = queue[idx++];
+
+      const candidates = [
+        heroImg.getAttribute("src"),
+        ...(heroImg.dataset.fallbacks || "").split(",").map((s) => s.trim())
+      ].filter(Boolean);
+
+      let index = 0;
+
+      const svgFallback =
+        "data:image/svg+xml," +
+        encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+            <defs>
+              <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2c2444"/>
+                <stop offset="52%" stop-color="#473522"/>
+                <stop offset="100%" stop-color="#0d0e14"/>
+              </linearGradient>
+            </defs>
+            <rect width="1920" height="1080" fill="url(#bg)"/>
+            <circle cx="440" cy="430" r="390" fill="#7c3aed" opacity="0.24"/>
+            <circle cx="1480" cy="510" r="360" fill="#f59e0b" opacity="0.22"/>
+            <rect y="770" width="1920" height="310" fill="#14201c" opacity="0.72"/>
+          </svg>`
+        );
+
+      function tryNextSource() {
+        index += 1;
+        if (index < candidates.length) {
+          heroImg.src = candidates[index];
         } else {
-          heroImg.removeEventListener("error", tryNext);
+          heroImg.removeEventListener("error", tryNextSource);
           heroImg.src = svgFallback;
         }
-      };
-      heroImg.addEventListener("error", tryNext);
-      if (heroImg.complete && heroImg.naturalWidth === 0) tryNext();
+      }
+
+      heroImg.addEventListener("error", tryNextSource);
+      if (heroImg.complete && heroImg.naturalWidth === 0) {
+        tryNextSource();
+      }
     })();
 
     const sections = ["teaser", "regelwerk"];
 
-    window.addEventListener("scroll", () => {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
-      document.getElementById("scroll-progress").style.width = `${pct}%`;
-      document.documentElement.style.setProperty("--scroll-dark", (pct / 100).toFixed(3));
+    window.addEventListener(
+      "scroll",
+      () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+        document.getElementById("scroll-progress").style.width = `${pct}%`;
+        document.documentElement.style.setProperty("--scroll-dark", (pct / 100).toFixed(3));
 
-      const btn = document.getElementById("scroll-top-btn");
-      btn.classList.toggle("opacity-0", window.scrollY <= 500);
-      btn.classList.toggle("pointer-events-none", window.scrollY <= 500);
+        const btn = document.getElementById("scroll-top-btn");
+        btn.classList.toggle("opacity-0", window.scrollY <= 500);
+        btn.classList.toggle("pointer-events-none", window.scrollY <= 500);
 
-      let current = "";
-      for (const id of sections) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= 180) current = id;
-      }
-      document.querySelectorAll(".nav-link").forEach((a) => {
-        a.classList.toggle("active", a.getAttribute("href") === `#${current}`);
-      });
-    }, { passive: true });
+        let current = "";
+        for (const id of sections) {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= 180) {
+            current = id;
+          }
+        }
+        document.querySelectorAll(".nav-link").forEach((a) => {
+          a.classList.toggle("active", a.getAttribute("href") === `#${current}`);
+        });
+      },
+      { passive: true }
+    );
 
-    function pad(n) { return String(Math.max(0, n)).padStart(2, "0"); }
+    function pad(n) {
+      return String(Math.max(0, n)).padStart(2, "0");
+    }
+
     function updateCountdown() {
       const diff = START_TIMESTAMP - Date.now();
       const display = document.getElementById("countdown-display");
@@ -416,6 +501,7 @@
       document.getElementById("cd-mins").textContent = pad(Math.floor((diff % 3600000) / 60000));
       document.getElementById("cd-secs").textContent = pad(Math.floor((diff % 60000) / 1000));
     }
+
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
@@ -425,8 +511,8 @@
         title: "§ 1 Geltungsbereich & Grundsatz",
         body: `
           <p>Dieses Regelwerk gilt ausnahmslos für alle Spieler auf dem Minecraft-Server <strong>Aethly</strong> sowie auf allen zugehörigen Kommunikationsplattformen.</p>
-          <p><strong>Umgehungsverbot:</strong> Es ist strengstens untersagt, Regeln durch Wortklauberei, technische Grauzonen oder bewusste Missinterpretationen zu umgehen. Entscheidend ist nicht nur der exakte Wortlaut, sondern der Sinn und Zweck der jeweiligen Regel.</p>
-          <p><strong>Unwissenheit schützt vor Strafe nicht:</strong> Jeder Spieler ist selbst dafür verantwortlich, sich über das Regelwerk und eventuelle Änderungen auf dem Laufenden zu halten.</p>
+          <p class="mt-2"><strong>Umgehungsverbot:</strong> Es ist strengstens untersagt, Regeln durch Wortklauberei, technische Grauzonen oder bewusste Missinterpretationen zu umgehen. Entscheidend ist nicht nur der exakte Wortlaut, sondern der Sinn und Zweck der jeweiligen Regel.</p>
+          <p class="mt-2"><strong>Unwissenheit schützt vor Strafe nicht:</strong> Jeder Spieler ist selbst dafür verantwortlich, sich über das Regelwerk und eventuelle Änderungen auf dem Laufenden zu halten.</p>
         `
       },
       {
@@ -526,20 +612,31 @@
         return;
       }
 
-      container.innerHTML = filtered.map((r) => {
-        const isOpen = q ? true : openState.has(r.id);
-        return `
-          <article class="glass-card rounded-2xl overflow-hidden">
-            <button type="button" onclick="toggleRule('${r.id}')" class="w-full px-6 py-4 flex items-center justify-between gap-4 text-left cursor-pointer">
-              <span class="font-bold text-white text-base">${r.title}</span>
-              <span class="text-amber-400 text-xl font-bold shrink-0">${isOpen ? "−" : "+"}</span>
-            </button>
-            <div class="${isOpen ? "block" : "hidden"} px-6 pb-5 text-sm text-gray-200 leading-relaxed border-t border-white/10 pt-4">
-              ${r.body}
-            </div>
-          </article>
-        `;
-      }).join("");
+      container.innerHTML = filtered
+        .map((r) => {
+          const isOpen = q ? true : openState.has(r.id);
+          return `
+            <article class="glass-card rounded-2xl overflow-hidden">
+              <button
+                type="button"
+                onclick="toggleRule('${r.id}')"
+                aria-expanded="${isOpen}"
+                class="w-full px-6 py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
+              >
+                <span class="font-bold text-white text-base">${r.title}</span>
+                <span class="text-amber-400 text-xl font-bold shrink-0">${isOpen ? "−" : "+"}</span>
+              </button>
+              <div class="rule-panel" data-open="${isOpen}">
+                <div>
+                  <div class="px-6 pb-5 text-sm text-gray-200 leading-relaxed border-t border-white/10 pt-4">
+                    ${r.body}
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
     }
 
     function toggleRule(id) {
