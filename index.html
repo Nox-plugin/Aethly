@@ -7,10 +7,10 @@
   <style>
     :root {
       --scroll-dark: 0;
-      --gold-light: #ffe9a3;
+      --gold-light: #fff0b8;
       --gold-mid: #e09b1e;
       --gold-dark: #7c4707;
-      --nav-bg: rgba(8, 13, 18, 0.88);
+      --nav-bg: rgba(10, 14, 22, 0.86);
     }
 
     * {
@@ -28,10 +28,10 @@
       color: #161822;
       background: linear-gradient(
         180deg,
-        #f4eee4 0%,
-        #dfd6c7 24%,
-        #636675 55%,
-        #191e2e 80%,
+        #f5efe6 0%,
+        #e4dacb 22%,
+        #7f859c 52%,
+        #22283c 78%,
         #070910 100%
       );
       min-height: 100vh;
@@ -44,25 +44,25 @@
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(circle at 50% 0%, rgba(255, 232, 166, 0.22), transparent 55%),
-        rgba(6, 8, 14, calc(var(--scroll-dark) * 0.72));
-      transition: background 0.15s linear;
+        radial-gradient(circle at 50% 0%, rgba(255, 232, 166, 0.2), transparent 56%),
+        rgba(6, 8, 14, calc(var(--scroll-dark) * 0.76));
+      transition: background 0.25s ease;
     }
 
-    /* Top Nav im Stil der Referenz */
+    /* Top Nav */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
       background: var(--nav-bg);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(224, 155, 30, 0.22);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(224, 155, 30, 0.25);
     }
 
     .topbar-inner {
-      max-width: 1140px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 10px 22px;
+      padding: 10px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -75,22 +75,22 @@
       gap: 12px;
       text-decoration: none;
       color: #f8fafc;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      font-size: 1.05rem;
     }
 
-    .brand-mini-coin {
-      width: 34px;
-      height: 34px;
+    .brand-logo {
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       overflow: hidden;
-      border: 1.5px solid rgba(255, 214, 110, 0.65);
-      box-shadow: 0 0 14px rgba(224, 155, 30, 0.35);
+      border: 1.5px solid rgba(255, 224, 130, 0.75);
+      box-shadow: 0 0 18px rgba(224, 155, 30, 0.35);
       flex-shrink: 0;
     }
 
-    .brand-mini-coin img {
+    .brand-logo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -100,16 +100,16 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 20px;
       flex-wrap: wrap;
     }
 
     .nav-links a {
-      color: rgba(241, 245, 249, 0.86);
+      color: rgba(241, 245, 249, 0.88);
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 600;
-      transition: color 0.15s ease;
+      transition: color 0.2s ease;
     }
 
     .nav-links a:hover {
@@ -118,23 +118,21 @@
 
     .nav-cta {
       padding: 8px 16px;
-      border-radius: 8px;
+      border-radius: 9px;
       background: linear-gradient(135deg, #f3c652, #c97d10);
       color: #111318 !important;
       font-weight: 800 !important;
-      box-shadow: 0 6px 18px rgba(224, 155, 30, 0.28);
     }
 
-    /* Hero */
+    /* Hero mit Bild hinter dem Timer */
     .hero {
       position: relative;
-      min-height: 92vh;
+      min-height: 94vh;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
       overflow: hidden;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .hero-bg {
@@ -143,18 +141,19 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: brightness(0.66) saturate(1.12);
+      filter: brightness(0.72) saturate(1.15);
       z-index: 0;
     }
 
+    /* Smoother Übergang in den hellen/warmen Scroll-Bereich */
     .hero-scrim {
       position: absolute;
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(10, 16, 22, 0.42) 0%,
-        rgba(12, 16, 28, 0.62) 60%,
-        rgba(7, 9, 16, 0.92) 100%
+        rgba(10, 14, 22, 0.38) 0%,
+        rgba(14, 18, 30, 0.56) 58%,
+        rgba(235, 226, 212, 0.92) 100%
       );
       z-index: 1;
     }
@@ -163,335 +162,316 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 1040px;
-      padding: 46px 20px;
+      max-width: 1120px;
+      padding: 52px 22px;
     }
 
-    /* Interaktive 3D-Münze (Gold vorne, Schwarz hinten) */
-    .coin-scene {
-      display: inline-grid;
-      place-items: center;
-      width: 184px;
-      height: 184px;
-      margin: 0 auto 22px;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      cursor: pointer;
-      perspective: 1000px;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .coin {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-      transition: transform 0.95s cubic-bezier(0.2, 0.85, 0.25, 1);
-    }
-
-    .coin-face {
-      position: absolute;
-      inset: 0;
+    .hero-logo {
+      width: 164px;
+      height: 164px;
       border-radius: 50%;
+      margin: 0 auto 18px;
       overflow: hidden;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .coin-face--front {
+      border: 2px solid rgba(255, 232, 163, 0.72);
+      box-shadow:
+        0 20px 48px rgba(0, 0, 0, 0.52),
+        0 0 42px rgba(243, 198, 82, 0.32);
       background: radial-gradient(circle at 30% 25%, #ffe9a3, #d97706 70%, #6b3b06);
-      box-shadow:
-        0 18px 42px rgba(0, 0, 0, 0.58),
-        0 0 36px rgba(243, 198, 82, 0.28),
-        inset 0 0 0 3px rgba(255, 236, 179, 0.55);
     }
 
-    .coin-face--back {
-      transform: rotateY(180deg);
-      background: #050608;
-      box-shadow:
-        0 18px 42px rgba(0, 0, 0, 0.78),
-        0 0 28px rgba(0, 0, 0, 0.65),
-        inset 0 0 0 2px rgba(224, 155, 30, 0.35);
-    }
-
-    .coin-face img {
+    .hero-logo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .coin-hint {
-      display: block;
-      margin: -8px auto 26px;
-      font-size: 0.78rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: rgba(255, 226, 150, 0.82);
-    }
-
     .hero-title {
-      font-size: clamp(2.6rem, 6.5vw, 4.6rem);
-      font-weight: 900;
-      letter-spacing: 0.08em;
+      font-size: clamp(2.8rem, 7vw, 4.9rem);
+      font-weight: 950;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       margin-bottom: 24px;
-      background: linear-gradient(180deg, #fff2bf 0%, #eab338 52%, #9a5b0a 100%);
+      background: linear-gradient(180deg, #fff5cc 0%, #eab338 55%, #9a5b0a 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.65));
+      filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.55));
     }
 
     /* Fetter Timer in Gold */
     .timer-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(84px, 195px));
-      gap: 16px;
+      grid-template-columns: repeat(4, minmax(92px, 215px));
+      gap: 18px;
       justify-content: center;
       margin: 0 auto;
     }
 
     .timer-cell {
-      background: rgba(10, 13, 22, 0.72);
-      border: 1.5px solid rgba(243, 198, 82, 0.48);
+      background: rgba(10, 14, 24, 0.74);
+      border: 1.5px solid rgba(243, 198, 82, 0.55);
       box-shadow:
-        0 14px 34px rgba(0, 0, 0, 0.45),
-        inset 0 0 24px rgba(224, 155, 30, 0.12);
+        0 16px 38px rgba(0, 0, 0, 0.42),
+        inset 0 0 26px rgba(224, 155, 30, 0.14);
       backdrop-filter: blur(12px);
-      border-radius: 18px;
-      padding: 24px 12px;
+      border-radius: 20px;
+      padding: 26px 14px;
     }
 
     .timer-num {
-      font-size: clamp(2.5rem, 6.5vw, 4.9rem);
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
       font-weight: 950;
       line-height: 1;
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.03em;
-      background: linear-gradient(180deg, #fff4c7 0%, #f0b83a 55%, #a86209 100%);
+      background: linear-gradient(180deg, #fff7d6 0%, #f0b83a 55%, #a86209 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 4px 14px rgba(224, 155, 30, 0.35));
+      filter: drop-shadow(0 4px 16px rgba(224, 155, 30, 0.38));
     }
 
     .timer-label {
       margin-top: 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: rgba(255, 225, 148, 0.85);
+      color: rgba(255, 228, 156, 0.88);
     }
 
-    /* Sektionen */
+    /* Smoothe Übergänge zwischen den Bereichen */
     .wrap {
       position: relative;
       z-index: 1;
-      max-width: 1080px;
+      max-width: 1220px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
     section {
-      padding: 72px 0;
+      position: relative;
+      padding: 84px 0;
+    }
+
+    section::before {
+      content: "";
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 0;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(224, 155, 30, 0.45),
+        transparent
+      );
     }
 
     .panel {
-      background: rgba(255, 255, 255, calc(0.76 - var(--scroll-dark) * 0.58));
+      background: rgba(255, 255, 255, calc(0.78 - var(--scroll-dark) * 0.6));
       color: #161822;
       border: 1px solid rgba(243, 198, 82, 0.24);
-      backdrop-filter: blur(12px);
-      border-radius: 24px;
-      padding: 34px;
-      transition: background 0.2s linear, color 0.2s linear;
+      backdrop-filter: blur(14px);
+      border-radius: 28px;
+      padding: 38px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14);
+      transition: background 0.35s ease, color 0.35s ease;
     }
 
     body.is-dark .panel {
       color: #eef1f8;
     }
 
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px;
+    .section-title {
+      font-size: clamp(1.55rem, 3.2vw, 2.25rem);
+      font-weight: 950;
+      letter-spacing: -0.02em;
       margin-bottom: 22px;
     }
 
-    .section-title {
-      font-size: clamp(1.45rem, 3vw, 2.1rem);
-      font-weight: 900;
-      letter-spacing: -0.02em;
+    /* Teaser */
+    .teaser-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
     }
 
-    /* Upload- & Bilder-Bereich */
-    .upload-toolbar {
+    .teaser-card {
+      border-radius: 20px;
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(217, 119, 6, 0.32);
+    }
+
+    .teaser-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #d97706;
+      margin-bottom: 8px;
+    }
+
+    /* Große Bilder auf die ganze Seite */
+    .full-gallery {
+      display: grid;
+      gap: 28px;
+    }
+
+    .full-photo-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(243, 198, 82, 0.35);
+      background: rgba(10, 13, 22, 0.45);
+      cursor: pointer;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.25);
+    }
+
+    .full-photo-card img {
+      width: 100%;
+      height: clamp(320px, 62vh, 680px);
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .full-photo-card:hover img {
+      transform: scale(1.018);
+    }
+
+    .full-photo-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 20px 26px;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #fff;
+      background: linear-gradient(180deg, transparent, rgba(6, 8, 14, 0.88));
+    }
+
+    /* Regelwerk: Suchleiste, Buttons, Akkordeon */
+    .rules-toolbar {
       display: flex;
-      align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 18px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .rules-search {
+      flex: 1 1 260px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(217, 119, 6, 0.48);
+      background: rgba(10, 14, 24, 0.14);
+      color: inherit;
+      font-size: 0.96rem;
+      outline: none;
+    }
+
+    .rules-search:focus {
+      border-color: #f3c652;
+      box-shadow: 0 0 0 3px rgba(243, 198, 82, 0.22);
     }
 
     .btn-gold {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 18px;
+      padding: 11px 16px;
       border-radius: 12px;
       border: 0;
       cursor: pointer;
       font-weight: 800;
-      font-size: 0.92rem;
-      color: #121318;
+      font-size: 0.88rem;
+      color: #111318;
       background: linear-gradient(135deg, #ffe28a, #d97706);
-      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.28);
     }
 
     .btn-ghost {
-      padding: 10px 15px;
+      padding: 11px 16px;
       border-radius: 12px;
-      border: 1px solid rgba(217, 119, 6, 0.45);
-      background: rgba(15, 18, 30, 0.14);
+      border: 1px solid rgba(217, 119, 6, 0.5);
+      background: rgba(10, 14, 24, 0.14);
       color: inherit;
       font-weight: 700;
       font-size: 0.88rem;
       cursor: pointer;
     }
 
-    .dropzone {
-      border: 2px dashed rgba(217, 119, 6, 0.55);
-      border-radius: 18px;
-      padding: 20px;
-      text-align: center;
-      margin-bottom: 22px;
-      background: rgba(217, 119, 6, 0.06);
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .dropzone.dragover {
-      background: rgba(217, 119, 6, 0.18);
-      border-color: #ffd166;
-    }
-
-    .dropzone p {
-      font-size: 0.94rem;
-      opacity: 0.88;
-    }
-
-    .gallery-grid {
+    .rules-accordion {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 16px;
+      gap: 12px;
     }
 
-    .media-card {
-      position: relative;
-      aspect-ratio: 16 / 10;
+    .rule-item {
       border-radius: 16px;
+      border: 1px solid rgba(217, 119, 6, 0.34);
+      background: rgba(255, 255, 255, 0.1);
       overflow: hidden;
-      cursor: pointer;
-      border: 1px solid rgba(243, 198, 82, 0.28);
-      background: rgba(12, 15, 26, 0.35);
+    }
+
+    .rule-trigger {
+      width: 100%;
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
     }
 
-    .media-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .rule-icon {
+      font-size: 1.25rem;
+      color: #d97706;
+      flex-shrink: 0;
+    }
+
+    .rule-body {
+      display: none;
+      padding: 0 20px 18px;
+      line-height: 1.72;
+      font-size: 0.96rem;
+    }
+
+    .rule-item.open .rule-body {
       display: block;
     }
 
-    .media-caption {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 8px 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #fff;
-      background: linear-gradient(180deg, transparent, rgba(6, 8, 14, 0.88));
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .media-remove {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(6, 8, 14, 0.78);
-      color: #fff;
-      font-weight: 800;
-      cursor: pointer;
-      z-index: 2;
-    }
-
-    .media-orb {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #ffd166, #d97706 62%, #312e81);
-      box-shadow: 0 0 28px rgba(217, 119, 6, 0.55);
-    }
-
-    /* Teaser */
-    .teaser-grid {
+    .rule-body ul,
+    .rule-body ol {
+      margin: 8px 0 8px 22px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
+      gap: 6px;
     }
 
-    .teaser-card {
-      border-radius: 18px;
-      padding: 22px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(217, 119, 6, 0.28);
-    }
-
-    .teaser-tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #d97706;
-      margin-bottom: 8px;
-    }
-
-    /* Regelwerk */
-    .rules-list {
-      display: grid;
-      gap: 12px;
-      padding-left: 20px;
-      line-height: 1.65;
+    .rule-body p + p,
+    .rule-body p + ul,
+    .rule-body ul + p,
+    .rule-body ol + p {
+      margin-top: 8px;
     }
 
     /* Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(4, 6, 12, 0.92);
+      background: rgba(4, 6, 12, 0.94);
       display: none;
       align-items: center;
       justify-content: center;
-      z-index: 60;
+      z-index: 70;
       padding: 20px;
     }
 
@@ -500,17 +480,16 @@
     }
 
     .lightbox img {
-      max-width: 92vw;
-      max-height: 86vh;
-      border-radius: 16px;
-      border: 1px solid rgba(243, 198, 82, 0.35);
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 18px;
+      border: 1px solid rgba(243, 198, 82, 0.4);
     }
 
-    /* Footer */
     footer {
       text-align: center;
-      padding: 56px 20px 88px;
-      color: rgba(238, 241, 248, 0.88);
+      padding: 64px 20px 92px;
+      color: rgba(238, 241, 248, 0.9);
     }
 
     .by-nox {
@@ -520,12 +499,12 @@
       font-weight: 600;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 680px) {
       .timer-grid {
         grid-template-columns: repeat(2, minmax(125px, 1fr));
       }
-      .nav-links {
-        gap: 12px;
+      .panel {
+        padding: 22px;
       }
     }
   </style>
@@ -536,13 +515,8 @@
   <nav class="topbar" aria-label="Hauptnavigation">
     <div class="topbar-inner">
       <a class="brand-link" href="#top">
-        <span class="brand-mini-coin">
-          <img
-            src="./aifreeforever-image-1798573299500.jpg"
-            data-fallbacks="./logo.png,./assets/logo.png"
-            alt="Aethly Münze"
-            onerror="handleImgFallback(this, false, true)"
-          />
+        <span class="brand-logo">
+          <img src="./aifreeforever-image-1798573299500.jpg" data-fallbacks="./logo.png,./assets/logo.png" alt="Aethly Logo" />
         </span>
         <span>Aethly</span>
       </a>
@@ -559,35 +533,16 @@
   <header class="hero" id="top">
     <img
       class="hero-bg"
-      src="./1368869-0636a4abf2eeb556f9a020335ee25497.webp"
-      data-fallbacks="./bg.png,./assets/bg.png"
-      alt=""
-      onerror="handleImgFallback(this, true)"
+      src="./image_2d9e74.jpg"
+      data-fallbacks="./1368869-0636a4abf2eeb556f9a020335ee25497.webp,./bg.png"
+      alt="Aethly Shader Hintergrund"
     />
     <div class="hero-scrim"></div>
 
     <div class="hero-content">
-      <button class="coin-scene" id="aethly-coin" type="button" aria-label="Aethly Münze drehen">
-        <span class="coin" id="aethly-coin-inner">
-          <span class="coin-face coin-face--front">
-            <img
-              src="./aifreeforever-image-1798573299500.jpg"
-              data-fallbacks="./logo.png,./assets/logo.png"
-              alt="Aethly Goldmünze"
-              onerror="handleImgFallback(this, false, true)"
-            />
-          </span>
-          <span class="coin-face coin-face--back">
-            <img
-              src="./aifreeforever-image-1798573359072.jpg"
-              data-fallbacks="./coin_back.png,./assets/coin_back.png"
-              alt="Aethly Schwarze Münze"
-              onerror="handleImgFallback(this, false, true)"
-            />
-          </span>
-        </span>
-      </button>
-      <span class="coin-hint" id="coin-status">Klick auf die Münze zum Drehen</span>
+      <div class="hero-logo">
+        <img src="./aifreeforever-image-1798573299500.jpg" data-fallbacks="./logo.png,./assets/logo.png" alt="Aethly Gold Logo" />
+      </div>
 
       <h1 class="hero-title">Aethly</h1>
 
@@ -618,14 +573,19 @@
         <h2 class="section-title">Gems &amp; Legendaries</h2>
         <div class="teaser-grid">
           <div class="teaser-card">
-            <span class="teaser-tag">Kombi-Anreiz</span>
+            <span class="teaser-tag">Alltag &amp; Meta</span>
             <h3>Gems</h3>
-            <p>Spürbare Macht im Alltag – bis sich ihre Signale plötzlich verzerren.</p>
+            <p>Direkte Synergien, Kämpfe und Druck im Alltag – bis sich ihre Wirkung plötzlich dreht.</p>
           </div>
           <div class="teaser-card">
             <span class="teaser-tag">Jagd &amp; Mythos</span>
             <h3>Legendaries</h3>
-            <p>Versteckt in Ruinen, jenseits des End-Portals und tief in den Randzonen.</p>
+            <p>Seltene Relikte in Ruinen, jenseits des End-Portals und in den tiefen Randzonen.</p>
+          </div>
+          <div class="teaser-card">
+            <span class="teaser-tag">Der Anreiz</span>
+            <h3>Die Kombi</h3>
+            <p>Gems entscheiden über den Moment, Legendaries über den Mythos – zusammen kippen sie jedes Duell.</p>
           </div>
         </div>
       </div>
@@ -633,35 +593,23 @@
 
     <section id="galerie">
       <div class="panel">
-        <div class="section-head">
-          <h2 class="section-title">Bilder &amp; Galerie</h2>
-          <div class="upload-toolbar">
-            <label class="btn-gold" for="image-upload">+ Bilder hinzufügen</label>
-            <input id="image-upload" type="file" accept="image/*" multiple hidden />
-            <button class="btn-ghost" type="button" id="clear-uploads">Eigene Uploads löschen</button>
+        <h2 class="section-title">Welt &amp; Eindrücke</h2>
+        <div class="full-gallery">
+          <div class="full-photo-card" onclick="openLightbox(this)">
+            <img src="./image_2d9e74.jpg" data-fallbacks="./map_1.png,./assets/map_1.png" alt="Aethly Welt & Shader" />
+            <div class="full-photo-caption">Aethly – Welt &amp; Shader-Ansicht</div>
           </div>
-        </div>
-
-        <div class="dropzone" id="dropzone">
-          <p>Bilder hier hineinziehen oder über <strong>„Bilder hinzufügen“</strong> auswählen (werden lokal im Browser gespeichert).</p>
-        </div>
-
-        <div class="gallery-grid" id="gallery-grid">
-          <div class="media-card" onclick="openLightbox(this)">
-            <img src="./gem_fire.png" data-fallbacks="./assets/gem_fire.png" alt="Fire Gem" onerror="handleImgFallback(this)" />
-            <div class="media-caption">Fire Gem</div>
+          <div class="full-photo-card" onclick="openLightbox(this)">
+            <img src="./1368869-0636a4abf2eeb556f9a020335ee25497.webp" data-fallbacks="./map_2.png,./assets/map_2.png" alt="Aethly Expedition" />
+            <div class="full-photo-caption">Expeditionen &amp; Builds</div>
           </div>
-          <div class="media-card" onclick="openLightbox(this)">
-            <img src="./gem_astra.png" data-fallbacks="./assets/gem_astra.png" alt="Astra Gem" onerror="handleImgFallback(this)" />
-            <div class="media-caption">Astra Gem</div>
+          <div class="full-photo-card" onclick="openLightbox(this)">
+            <img src="./waffe_1.png" data-fallbacks="./assets/waffe_1.png" alt="Legendaries & Waffen" />
+            <div class="full-photo-caption">Legendaries &amp; Custom-Waffen</div>
           </div>
-          <div class="media-card" onclick="openLightbox(this)">
-            <img src="./waffe_1.png" data-fallbacks="./assets/waffe_1.png" alt="Waffe" onerror="handleImgFallback(this)" />
-            <div class="media-caption">Waffe</div>
-          </div>
-          <div class="media-card" onclick="openLightbox(this)">
-            <img src="./map_1.png" data-fallbacks="./assets/map_1.png" alt="Welt" onerror="handleImgFallback(this)" />
-            <div class="media-caption">Welt</div>
+          <div class="full-photo-card" onclick="openLightbox(this)">
+            <img src="./gem_fire.png" data-fallbacks="./assets/gem_fire.png" alt="Gems" />
+            <div class="full-photo-caption">Gems &amp; Altar-Effekte</div>
           </div>
         </div>
       </div>
@@ -669,17 +617,144 @@
 
     <section id="regelwerk">
       <div class="panel">
-        <h2 class="section-title">Regelwerk</h2>
-        <ol class="rules-list">
-          <li><strong>Geltungsbereich:</strong> Gilt auf dem Server Aethly sowie auf allen zugehörigen Kanälen.</li>
-          <li><strong>Spielprinzip:</strong> Kompetitives SMP mit erlaubtem PvP, Griefing, Raiding und Verrat – keine gebannten Items, solange keine Exploits genutzt werden.</li>
-          <li><strong>Hacks &amp; Cheats:</strong> Strikt verboten (Permabann + vollständiger Wipe).</li>
-          <li><strong>Bugs &amp; Exploits:</strong> Duplizierung, Out-of-Bounds, Chunk-Banning und Lag-Maschinen sind verboten; Bugs sofort melden.</li>
-          <li><strong>Team-Haftung:</strong> Feste 2er-Teams tragen Mitverantwortung bei Verstößen und Mitwisserschaft.</li>
-          <li><strong>Umgang:</strong> Keine Beleidigungen, Mobbing, Diskriminierung, Doxxing, DDoS oder Spam.</li>
-          <li><strong>Accounts:</strong> Ein Account pro Person; Zweitaccounts und Bannumgehung sind untersagt.</li>
-          <li><strong>Leitung:</strong> Entscheidungen des Teams sind bindend; Einwände nur per Ticket oder DM.</li>
-        </ol>
+        <h2 class="section-title">Offizielles Regelwerk des Projekts „Aethly“</h2>
+        <p style="margin-bottom: 18px; line-height: 1.65;">
+          Gültig für alle Teilnehmerinnen und Teilnehmer, Teammitglieder und Gäste. Mit dem Betreten des Servers werden diese Regeln vorbehaltlos anerkannt. Es gibt auf Aethly keine gebannten Items – alle verfügbaren Systeme sind regulär nutzbar, solange keine Bugs oder Exploits ausgenutzt werden.
+        </p>
+
+        <div class="rules-toolbar">
+          <input
+            type="search"
+            class="rules-search"
+            id="rules-search"
+            placeholder="Regelwerk durchsuchen (z. B. PvP, Hacks, 2er-Teams, Exploits)..."
+            aria-label="Regelwerk durchsuchen"
+          />
+          <button type="button" class="btn-gold" id="expand-all-rules">Alle öffnen</button>
+          <button type="button" class="btn-ghost" id="collapse-all-rules">Alle schließen</button>
+        </div>
+
+        <div class="rules-accordion" id="rules-accordion">
+          <article class="rule-item open" data-search="§ 1 geltungsbereich grundsatz umgehungsverbot unwissenheit aethly">
+            <button type="button" class="rule-trigger" aria-expanded="true">
+              <span>§ 1 Geltungsbereich &amp; Grundsatz</span>
+              <span class="rule-icon">−</span>
+            </button>
+            <div class="rule-body">
+              <p>Dieses Regelwerk gilt ausnahmslos für alle Spieler auf dem Minecraft-Server Aethly sowie auf allen zugehörigen Kommunikationsplattformen.</p>
+              <p><strong>Umgehungsverbot:</strong> Es ist strengstens untersagt, Regeln durch Wortklauberei, technische Grauzonen oder bewusste Missinterpretationen zu umgehen. Entscheidend ist nicht nur der exakte Wortlaut, sondern der Sinn und Zweck der jeweiligen Regel. Das Ausnutzen von nicht explizit genannten Lücken im Regelwerk wird genauso geahndet wie ein direkter Regelverstoß.</p>
+              <p><strong>Unwissenheit schützt vor Strafe nicht:</strong> Jeder Spieler ist selbst dafür verantwortlich, sich über das Regelwerk und eventuelle Änderungen auf dem Laufenden zu halten.</p>
+            </div>
+          </article>
+
+          <article class="rule-item" data-search="§ 2 spielprinzip pvp griefing raiding taeuschung verrat items">
+            <button type="button" class="rule-trigger" aria-expanded="false">
+              <span>§ 2 Spielprinzip &amp; Erlaubte Handlungen</span>
+              <span class="rule-icon">+</span>
+            </button>
+            <div class="rule-body">
+              <p>Das Projekt „Aethly“ ist ein kompetitives Survival-Projekt ohne gebannte Items. Folgende Handlungen sind ausdrücklich erlaubt:</p>
+              <ul>
+                <li><strong>PvP:</strong> Das Bekämpfen und Töten anderer Spieler ist ohne vorherige Ankündigung zulässig.</li>
+                <li><strong>Griefing &amp; Raiding:</strong> Das Zerstören, Plündern und Verwüsten fremder Basen, Farmen und Bauwerke ist fester Bestandteil des Spielprinzips und jederzeit erlaubt.</li>
+                <li><strong>Täuschung &amp; Verrat:</strong> Spielinterne Intrigen, Fallen und taktische Täuschungen sind gestattet, sofern sie keine externen Regeln brechen.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="rule-item" data-search="§ 3 hacks cheats modifikationen combat movement xray beweislast wipe">
+            <button type="button" class="rule-trigger" aria-expanded="false">
+              <span>§ 3 Verbot von Hacks, Cheats &amp; unerlaubten Modifikationen</span>
+              <span class="rule-icon">+</span>
+            </button>
+            <div class="rule-body">
+              <p>Jegliche Nutzung von Software, Modifikationen, Ressource-Packs oder Hardware-Hilfsmitteln, die einen unfairen Vorteil gegenüber einem regulären Vanilla-Spieler verschaffen, ist strikt verboten. Dies umfasst insbesondere, aber nicht abschließend:</p>
+              <ul>
+                <li><strong>Combat-Hacks:</strong> KillAura, Reach, Velocity/Anti-Knockback, AutoClicker, AimAssist, TriggerBot, Hitbox-Erweiterungen, Crystal/Anchor-Macros.</li>
+                <li><strong>Movement-Hacks:</strong> Fly, Speed, Jesus, Spider, NoFall, Step, Blink, Timer.</li>
+                <li><strong>Render- &amp; Info-Vorteile:</strong> X-Ray, ESP, Tracers, CaveFinder, Fullbright, Freecam, Health-Indicators, Radar/Minimap mit Spieleranzeige.</li>
+              </ul>
+              <p><strong>Beweislast &amp; Verweigerung:</strong> Die Serverleitung behält sich das Recht vor, Spieler bei begründetem Verdacht einer Hack-Kontrolle zu unterziehen. Das Verlassen des Servers, Löschen von Dateien oder Verweigern der Kontrolle wird als Schuldeingeständnis gewertet.</p>
+              <p><strong>Strafmaß:</strong> Permanenter Ausschluss vom Server sowie vollständiger Wipe des Inventars, der Enderchest, aller Basen und Statistiken.</p>
+            </div>
+          </article>
+
+          <article class="rule-item" data-search="§ 4 bugs glitches exploits duplizierung chunk banning lag meldepflicht">
+            <button type="button" class="rule-trigger" aria-expanded="false">
+              <span>§ 4 Verbot von Bugs, Glitches &amp; Exploits</span>
+              <span class="rule-icon">+</span>
+            </button>
+            <div class="rule-body">
+              <p>Das bewusste Ausnutzen von Spielfehlern, Server-Lags, Plugin-Fehlern oder Mechaniken, die nicht vom Entwicklerteam beabsichtigt sind, ist verboten. Darunter fallen unter anderem:</p>
+              <ul>
+                <li><strong>Duplizierung:</strong> Jegliche Art der Gegenstands- oder Block-Vervielfältigung.</li>
+                <li><strong>Out-of-Bounds &amp; Glitches:</strong> Das Durchdringen von Wänden, Bedrock oder Barrieren sowie Chunk-Banning/Lag-Maschinen.</li>
+              </ul>
+              <p><strong>Meldepflicht:</strong> Entdeckte Bugs oder Exploits sind unverzüglich und vertraulich einem Teammitglied zu melden. Das Verschweigen oder Weitergeben an Dritte ist strafbar.</p>
+              <p><strong>Strafmaß:</strong> Je nach Schweregrad und entstandener Bereicherung: Vollständige Konfiszierung aller unrechtmäßig erlangten Items/Vorteile + temporärer Bann bis hin zum permanenten Bann.</p>
+            </div>
+          </article>
+
+          <article class="rule-item" data-search="§ 5 team haftung mitwisserschaft 2er teams selbstanzeige">
+            <button type="button" class="rule-trigger" aria-expanded="false">
+              <span>§ 5 Team-Haftung &amp; Mitwisserschaft</span>
+              <span class="rule-icon">+</span>
+            </button>
+            <div class="rule-body">
+              <p>Das Projekt sieht feste 2er-Teams vor. Innerhalb eines Teams gilt das Prinzip der kollektiven Verantwortung. Wird ein Mitglied eines 2er-Teams des Hackens, Cheatens oder schwerwiegenden Exploiting überführt, treten automatisch folgende Maßnahmen in Kraft:</p>
+              <ol>
+                <li><strong>Gegen den Täter:</strong> Sofortiger vollständiger Clear sowie permanenter Bann.</li>
+                <li>
+                  <strong>Gegen den Teammate:</strong>
+                  <ul>
+                    <li><strong>Sofortige Hack-Kontrolle:</strong> Der Teammate wird verpflichtend auf eigene unerlaubte Modifikationen, Logs und Verbindungen überprüft.</li>
+                    <li><strong>Status „Unter Beobachtung“:</strong> Selbst bei einem negativen Check wird der Teammate für mindestens 5 Tage unter verschärfte Beobachtung gestellt.</li>
+                    <li><strong>Mitwisserschaft &amp; Profit:</strong> Sollte sich herausstellen, dass der Teammate von den Hacks wusste, diese geduldet oder direkt davon profitiert hat, erfolgt ebenfalls ein vollständiger Clear sowie ein temporärer bis permanenter Bann.</li>
+                  </ul>
+                </li>
+              </ol>
+              <p><strong>Pflicht zur Selbstanzeige:</strong> Ein Teammate, der bemerkt, dass sein Partner unerlaubte Mittel nutzt, ist verpflichtet, dies sofort der Serverleitung zu melden. Erfolgt eine rechtzeitige, freiwillige Meldung, kann die Serverleitung von einer Bestrafung des meldenden Teammates absehen.</p>
+            </div>
+          </article>
+
+          <article class="rule-item" data-search="§ 6 respektvoller umgang sozialverhalten beleidigungen doxxing ddos spam">
+            <button type="button" class="rule-trigger" aria-expanded="false">
+              <span>§ 6 Respektvoller Umgang &amp; Sozialverhalten</span>
+              <span class="rule-icon">+</span>
+            </button>
+            <div class="rule-body">
+              <p>Auch wenn im Spiel zerstört und gekämpft wird, gilt außerhalb des Spielprinzips ein Mindestmaß an Respekt. Es heißt: „Hart im Spiel, fair im Ton.“ Verboten sind:</p>
+              <ul>
+                <li>Schwere Beleidigungen, Mobbing, Drohungen, Rassismus, Sexismus, Extremismus sowie jegliche Form von Diskriminierung.</li>
+                <li><strong>Doxxing &amp; Real-Life-Angriffe:</strong> Das Veröffentlichen oder Androhen von privaten Daten oder DDoS-Angriffe.</li>
+                <li><strong>Chat-Spam &amp; Werbung:</strong> Massives Spammen, übermäßiger Caps-Lock-Gebrauch oder Fremdwerbung für andere Server.</li>
+              </ul>
+              <p><strong>Strafmaß:</strong> Bei leichtem Fehlverhalten: Verwarnung &amp; Mute. Bei schweren Beleidigungen: Temporärer Bann. Bei Doxxing, Rassismus oder DDoS-Drohungen: Sofortiger, permanenter Bann und ggf. rechtliche Schritte.</p>
+            </div>
+          </article>
+
+          <article class="rule-item" data-search="§ 7 account sicherheit zweitaccounts bannumgehung ip sperre">
+            <button type="button" class="rule-trigger" aria-expanded="false">
+              <span>§ 7 Account-Sicherheit, Zweitaccounts &amp; Bannumgehung</span>
+              <span class="rule-icon">+</span>
+            </button>
+            <div class="rule-body">
+              <p>Jeder Spieler haftet uneingeschränkt für seinen eigenen Account. Ausreden wie „Mein Bruder/Freund hat an meinem PC gespielt“ oder „Ich wurde gehackt“ werden nicht anerkannt.</p>
+              <p><strong>Strikte Ein-Account-Pflicht:</strong> Die Nutzung von Zweitaccounts ist generell verboten und führt sofort zum Bann – völlig unabhängig davon, ob der Hauptaccount aktiv gebannt ist oder nicht. Ebenso ist jegliche Form von Bannumgehung untersagt.</p>
+              <p><strong>Strafmaß:</strong> Permanenter Ausschluss aller beteiligten Accounts sowie eine IP-Sperre.</p>
+            </div>
+          </article>
+
+          <article class="rule-item" data-search="§ 8 durchsetzung ermessensspielraum leitung ticket dm">
+            <button type="button" class="rule-trigger" aria-expanded="false">
+              <span>§ 8 Durchsetzung &amp; Ermessensspielraum der Leitung</span>
+              <span class="rule-icon">+</span>
+            </button>
+            <div class="rule-body">
+              <p>Die Projektleitung behält sich das Hausrecht vor. Sie hat in nicht eindeutig geregelten Fällen oder bei extremem Fehlverhalten die alleinige Entscheidungsgewalt. Entscheidungen des Teams sind während des laufenden Spielbetriebs zu akzeptieren. Einwände können sachlich per Ticket oder Direktnachricht eingereicht werden; öffentliches Diskutieren oder Hetzen gegen Entscheidungen führt zu weiteren Sanktionen.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
   </main>
@@ -693,7 +768,6 @@
   </div>
 
   <script>
-    // Zielzeitpunkt: nächster 5. Februar 20:00 Uhr (CET)
     const TARGET_MS = new Date("2027-02-05T20:00:00+01:00").getTime();
 
     function pad(n) {
@@ -702,196 +776,84 @@
 
     function updateTimer() {
       const diff = Math.max(0, TARGET_MS - Date.now());
-      const days = Math.floor(diff / 86400000);
-      const hours = Math.floor((diff % 86400000) / 3600000);
-      const mins = Math.floor((diff % 3600000) / 60000);
-      const secs = Math.floor((diff % 60000) / 1000);
-
-      document.getElementById("t-days").textContent = pad(days);
-      document.getElementById("t-hours").textContent = pad(hours);
-      document.getElementById("t-mins").textContent = pad(mins);
-      document.getElementById("t-secs").textContent = pad(secs);
+      document.getElementById("t-days").textContent = pad(Math.floor(diff / 86400000));
+      document.getElementById("t-hours").textContent = pad(Math.floor((diff % 86400000) / 3600000));
+      document.getElementById("t-mins").textContent = pad(Math.floor((diff % 3600000) / 60000));
+      document.getElementById("t-secs").textContent = pad(Math.floor((diff % 60000) / 1000));
     }
-
     updateTimer();
     setInterval(updateTimer, 1000);
 
-    // 3D-Münzen-Spin (Gold <-> Schwarz)
-    (() => {
-      const scene = document.getElementById("aethly-coin");
-      const coin = document.getElementById("aethly-coin-inner");
-      const status = document.getElementById("coin-status");
-      if (!scene || !coin) return;
-
-      let currentDeg = 0;
-      let spinning = false;
-
-      scene.addEventListener("click", () => {
-        if (spinning) return;
-        spinning = true;
-
-        const nextIsBlack = Math.random() < 0.5;
-        const extraTurns = (3 + Math.floor(Math.random() * 2)) * 360;
-        const targetParity = nextIsBlack ? 180 : 0;
-        const currentMod = ((currentDeg % 360) + 360) % 360;
-        const delta = (targetParity - currentMod + 360) % 360;
-
-        currentDeg += extraTurns + delta;
-        coin.style.transform = `rotateY(${currentDeg}deg)`;
-        if (status) {
-          status.textContent = nextIsBlack ? "Schwarze Seite – Aethly" : "Goldseite – Aethly";
+    // Bild-Fallbacks
+    document.querySelectorAll("img[data-fallbacks]").forEach(img => {
+      const queue = img.dataset.fallbacks.split(",").map(s => s.trim()).filter(Boolean);
+      let idx = 0;
+      img.addEventListener("error", () => {
+        if (idx < queue.length) {
+          img.src = queue[idx++];
         }
-
-        setTimeout(() => {
-          spinning = false;
-        }, 980);
       });
-    })();
+    });
 
-    // Scroll-Dunkelheit
+    // Smoothes Scroll-Abdunkeln
     function updateScrollDarkness() {
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
       document.documentElement.style.setProperty("--scroll-dark", ratio.toFixed(3));
-      document.body.classList.toggle("is-dark", ratio > 0.36);
+      document.body.classList.toggle("is-dark", ratio > 0.34);
     }
-
     window.addEventListener("scroll", updateScrollDarkness, { passive: true });
     updateScrollDarkness();
 
-    // Bild-Fallback
-    function handleImgFallback(img, isBg = false, keepHidden = false) {
-      const queue = (img.dataset.fallbacks || "").split(",").map(s => s.trim()).filter(Boolean);
-      const idx = Number(img.dataset.fbIdx || 0);
-      if (idx < queue.length) {
-        img.dataset.fbIdx = String(idx + 1);
-        img.src = queue[idx];
-        return;
-      }
-      if (isBg || keepHidden) {
-        img.style.display = "none";
-        return;
-      }
-      img.remove();
-      const orb = document.createElement("div");
-      orb.className = "media-orb";
-      img.parentElement?.appendChild(orb);
-    }
-
-    // Eigene Bilder hinzufügen & lokal speichern
-    const STORAGE_KEY = "aethly_custom_images_v1";
-    const uploadInput = document.getElementById("image-upload");
-    const dropzone = document.getElementById("dropzone");
-    const galleryGrid = document.getElementById("gallery-grid");
-    const clearBtn = document.getElementById("clear-uploads");
-
-    function loadSavedImages() {
-      try {
-        const items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-        items.forEach(item => appendUploadedCard(item.id, item.name, item.dataUrl));
-      } catch (_) {}
-    }
-
-    function saveUploadedImage(item) {
-      try {
-        const items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-        items.unshift(item);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(items.slice(0, 24)));
-      } catch (_) {}
-    }
-
-    function removeUploadedImage(id) {
-      try {
-        const items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").filter(i => i.id !== id);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-      } catch (_) {}
-    }
-
-    function appendUploadedCard(id, name, dataUrl) {
-      const card = document.createElement("div");
-      card.className = "media-card";
-      card.dataset.uploadId = id;
-      card.onclick = () => openLightbox(card);
-
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "media-remove";
-      btn.textContent = "×";
-      btn.title = "Bild entfernen";
-      btn.onclick = (e) => {
-        e.stopPropagation();
-        removeUploadedImage(id);
-        card.remove();
-      };
-
-      const img = document.createElement("img");
-      img.src = dataUrl;
-      img.alt = name;
-
-      const cap = document.createElement("div");
-      cap.className = "media-caption";
-      cap.textContent = name;
-
-      card.append(btn, img, cap);
-      galleryGrid.prepend(card);
-    }
-
-    function handleFiles(fileList) {
-      Array.from(fileList || []).forEach(file => {
-        if (!file.type.startsWith("image/")) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          const item = {
-            id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-            name: file.name,
-            dataUrl: String(reader.result)
-          };
-          saveUploadedImage(item);
-          appendUploadedCard(item.id, item.name, item.dataUrl);
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    uploadInput?.addEventListener("change", (e) => {
-      handleFiles(e.target.files);
-      uploadInput.value = "";
-    });
-
-    ["dragenter", "dragover"].forEach(ev => {
-      dropzone?.addEventListener(ev, (e) => {
-        e.preventDefault();
-        dropzone.classList.add("dragover");
+    // Regelwerk Akkordeon
+    document.querySelectorAll(".rule-trigger").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".rule-item");
+        const isOpen = item.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(isOpen));
+        btn.querySelector(".rule-icon").textContent = isOpen ? "−" : "+";
       });
     });
 
-    ["dragleave", "drop"].forEach(ev => {
-      dropzone?.addEventListener(ev, (e) => {
-        e.preventDefault();
-        dropzone.classList.remove("dragover");
+    document.getElementById("expand-all-rules")?.addEventListener("click", () => {
+      document.querySelectorAll(".rule-item").forEach(item => {
+        item.classList.add("open");
+        item.querySelector(".rule-trigger")?.setAttribute("aria-expanded", "true");
+        const icon = item.querySelector(".rule-icon");
+        if (icon) icon.textContent = "−";
       });
     });
 
-    dropzone?.addEventListener("drop", (e) => {
-      handleFiles(e.dataTransfer?.files);
+    document.getElementById("collapse-all-rules")?.addEventListener("click", () => {
+      document.querySelectorAll(".rule-item").forEach(item => {
+        item.classList.remove("open");
+        item.querySelector(".rule-trigger")?.setAttribute("aria-expanded", "false");
+        const icon = item.querySelector(".rule-icon");
+        if (icon) icon.textContent = "+";
+      });
     });
 
-    clearBtn?.addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEY);
-      document.querySelectorAll(".media-card[data-upload-id]").forEach(el => el.remove());
+    // Regelwerk Suche
+    document.getElementById("rules-search")?.addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll(".rule-item").forEach(item => {
+        const hay = `${item.dataset.search || ""} ${item.textContent || ""}`.toLowerCase();
+        const match = !q || hay.includes(q);
+        item.style.display = match ? "" : "none";
+        if (q && match) {
+          item.classList.add("open");
+          const icon = item.querySelector(".rule-icon");
+          if (icon) icon.textContent = "−";
+        }
+      });
     });
-
-    loadSavedImages();
 
     // Lightbox
     function openLightbox(card) {
       const img = card.querySelector("img");
       if (!img || !img.src) return;
-      const lb = document.getElementById("lightbox");
-      const lbImg = document.getElementById("lightbox-img");
-      lbImg.src = img.src;
-      lbImg.alt = img.alt || "";
-      lb.classList.add("open");
+      document.getElementById("lightbox-img").src = img.src;
+      document.getElementById("lightbox").classList.add("open");
     }
 
     function closeLightbox() {
