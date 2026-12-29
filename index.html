@@ -12,43 +12,61 @@
       --bg-main: #08080b;
       --gold: #f0b83a;
       --gold-soft: #ffe8a3;
+      --scroll-dark: 0;
     }
     body {
-      background-color: var(--bg-main);
+      background: linear-gradient(
+        180deg,
+        #f5f4f0 0%,
+        #d8d7d2 22%,
+        #7f8188 52%,
+        #232429 78%,
+        #08080b 100%
+      );
       color: #f3f4f6;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       overflow-x: hidden;
     }
+    .scroll-veil {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: rgba(8, 8, 11, calc(var(--scroll-dark) * 0.72));
+      transition: background 0.2s linear;
+    }
     .hero-bg {
-      background-color: var(--bg-main);
-      background-image:
-        radial-gradient(circle at 50% 22%, rgba(240, 184, 58, 0.22), transparent 58%),
-        radial-gradient(circle at 80% 70%, rgba(124, 58, 237, 0.14), transparent 52%),
+      position: relative;
+      background-color: #0e1015;
+      overflow: hidden;
+    }
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: brightness(0.76) contrast(1.06);
+      z-index: 0;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(255, 255, 255, 0.14), transparent 58%),
         linear-gradient(
           to bottom,
-          rgba(8, 8, 11, 0.28) 0%,
-          rgba(8, 8, 11, 0.48) 46%,
-          rgba(8, 8, 11, 0.86) 78%,
+          rgba(245, 244, 240, 0.16) 0%,
+          rgba(8, 8, 11, 0.42) 48%,
+          rgba(8, 8, 11, 0.86) 84%,
           #08080b 100%
-        ),
-        url('./06a1377e-62aa-456f-97a7-0196b99137e1.png');
-      background-size: cover;
-      background-position: center top;
-      background-repeat: no-repeat;
-    }
-    .hero-fade-overlay {
-      background: linear-gradient(
-        to bottom,
-        transparent 0%,
-        rgba(8, 8, 11, 0.25) 55%,
-        rgba(8, 8, 11, 0.85) 86%,
-        #08080b 100%
-      );
-      mask-image: linear-gradient(to bottom, transparent 15%, black 100%);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 15%, black 100%);
+        );
     }
     .section-divider {
       position: relative;
+      z-index: 1;
       height: 44px;
       display: flex;
       align-items: center;
@@ -66,17 +84,16 @@
         90deg,
         transparent 0%,
         rgba(240, 184, 58, 0.15) 18%,
-        rgba(240, 184, 58, 0.75) 45%,
-        rgba(168, 85, 247, 0.65) 58%,
-        rgba(168, 85, 247, 0.15) 82%,
+        rgba(240, 184, 58, 0.75) 50%,
+        rgba(240, 184, 58, 0.15) 82%,
         transparent 100%
       );
       filter: blur(0.4px);
     }
     .glass-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.015) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.025) 100%);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
     }
     .glass-card:hover {
@@ -96,9 +113,10 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
+  <div class="scroll-veil" aria-hidden="true"></div>
 
   <!-- Scroll-Fortschrittsbalken -->
-  <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] w-0 bg-gradient-to-r from-amber-500 via-yellow-300 to-purple-500 z-[60] transition-[width] duration-75"></div>
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] w-0 bg-gradient-to-r from-white via-amber-300 to-black z-[60] transition-[width] duration-75"></div>
 
   <!-- Navbar -->
   <nav class="fixed top-0 left-0 right-0 z-50 bg-black/70 backdrop-blur-xl border-b border-white/10">
@@ -109,7 +127,6 @@
 
       <div class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
         <a href="#teaser" class="nav-link hover:text-white transition">Teaser</a>
-        <a href="#einblicke" class="nav-link hover:text-white transition">Bilder</a>
         <a href="#regelwerk" class="nav-link hover:text-white transition">Regelwerk</a>
         <a href="https://discord.gg/5utkCCeb8k" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-black text-xs font-bold transition">
           Discord
@@ -131,15 +148,22 @@
 
     <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-t border-white/10 px-5 py-4 space-y-3 text-sm font-medium text-gray-200">
       <a href="#teaser" onclick="closeMobileMenu()" class="block py-1 hover:text-amber-300 transition">Teaser</a>
-      <a href="#einblicke" onclick="closeMobileMenu()" class="block py-1 hover:text-amber-300 transition">Bilder</a>
       <a href="#regelwerk" onclick="closeMobileMenu()" class="block py-1 hover:text-amber-300 transition">Regelwerk</a>
       <a href="https://discord.gg/5utkCCeb8k" target="_blank" rel="noopener noreferrer" onclick="closeMobileMenu()" class="block py-1 text-amber-300 hover:text-amber-200 transition">Discord</a>
     </div>
   </nav>
 
-  <!-- Hero Section mit Bild hinter dem Timer (ohne Münze) -->
-  <header id="top" class="hero-bg min-h-[104vh] flex flex-col items-center justify-center text-center px-4 sm:px-8 pt-24 pb-28 relative">
-    <div class="hero-fade-overlay pointer-events-none absolute inset-x-0 bottom-0 h-44"></div>
+  <!-- Hero Section mit Hintergrundbild hinter dem Timer -->
+  <header id="top" class="hero-bg min-h-[104vh] flex flex-col items-center justify-center text-center px-4 sm:px-8 pt-24 pb-28 relative z-10">
+    <img
+      id="hero-bg-img"
+      src="./06a1377e-62aa-456f-97a7-0196b99137e1.png"
+      data-fallbacks="06a1377e-62aa-456f-97a7-0196b99137e1.png,./assets/06a1377e-62aa-456f-97a7-0196b99137e1.png,./bg.png,./assets/bg.png"
+      alt=""
+      aria-hidden="true"
+      class="hero-bg-img"
+    />
+    <div class="hero-scrim"></div>
 
     <div class="relative z-10 flex flex-col items-center max-w-5xl w-full">
       <h1 class="text-5xl sm:text-7xl md:text-8xl font-black tracking-wider uppercase gold-text drop-shadow-[0_8px_32px_rgba(240,184,58,0.35)]">
@@ -176,7 +200,7 @@
   <div class="section-divider max-w-6xl mx-auto w-full"></div>
 
   <!-- Teaser -->
-  <section id="teaser" class="max-w-6xl mx-auto px-4 sm:px-8 py-14 sm:py-20 w-full">
+  <section id="teaser" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 py-14 sm:py-20 w-full">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
       <article class="glass-card rounded-2xl p-6">
         <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Alltag &amp; Meta</span>
@@ -198,56 +222,15 @@
 
   <div class="section-divider max-w-6xl mx-auto w-full"></div>
 
-  <!-- Große Bilder auf die ganze Seite (ohne Upload-Button) -->
-  <section id="einblicke" class="max-w-7xl mx-auto px-4 sm:px-8 py-14 sm:py-20 w-full space-y-8">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Galerie</span>
-        <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-1">Einblicke</h2>
-      </div>
-    </div>
-
-    <div class="space-y-8">
-      <article class="glass-card rounded-3xl overflow-hidden">
-        <img
-          src="./06a1377e-62aa-456f-97a7-0196b99137e1.png"
-          alt="Aethly Welt"
-          onclick="openLightbox(this.src)"
-          class="w-full h-[340px] sm:h-[540px] lg:h-[680px] object-cover cursor-pointer"
-        />
-      </article>
-
-      <article class="glass-card rounded-3xl overflow-hidden">
-        <img
-          src="./image_2d9e74.jpg"
-          alt="Aethly Shader"
-          onclick="openLightbox(this.src)"
-          class="w-full h-[340px] sm:h-[540px] lg:h-[680px] object-cover cursor-pointer"
-        />
-      </article>
-
-      <article class="glass-card rounded-3xl overflow-hidden">
-        <img
-          src="./1368869-0636a4abf2eeb556f9a020335ee25497.webp"
-          alt="Aethly Expedition"
-          onclick="openLightbox(this.src)"
-          class="w-full h-[340px] sm:h-[540px] lg:h-[680px] object-cover cursor-pointer"
-        />
-      </article>
-    </div>
-  </section>
-
-  <div class="section-divider max-w-6xl mx-auto w-full"></div>
-
   <!-- Regelwerk komplett, durchsuchbar, Alle öffnen / Alle schließen -->
-  <main id="regelwerk" class="max-w-5xl mx-auto px-4 sm:px-8 py-14 sm:py-20 w-full flex-grow">
+  <main id="regelwerk" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 py-14 sm:py-20 w-full flex-grow">
     <div class="text-center mb-8">
       <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Regeln</span>
       <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-1">
         Offizielles Regelwerk des Projekts „Aethly“
       </h2>
-      <p class="text-gray-400 mt-3 text-sm sm:text-base max-w-2xl mx-auto">
-        Gültig für alle auf dem Server und im Umfeld. Wer joint, akzeptiert das hier. Keine gebannten Items – nur keine Exploits.
+      <p class="text-gray-300 mt-3 text-sm sm:text-base max-w-2xl mx-auto">
+        Gültig für alle auf dem Server.
       </p>
     </div>
 
@@ -257,7 +240,7 @@
         type="search"
         oninput="renderRules()"
         placeholder="Nach Begriff suchen (z. B. Teammate, Griefing, Wipe, Exploits)…"
-        class="flex-1 px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-400/70"
+        class="flex-1 px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-amber-400/70"
       />
       <div class="flex gap-2">
         <button type="button" onclick="setAllRules(true)" class="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-gray-200 transition cursor-pointer">
@@ -273,7 +256,7 @@
     <p class="mt-8 text-right text-sm font-semibold text-amber-400">-by nox</p>
   </main>
 
-  <footer class="border-t border-white/10 py-6 text-center text-xs text-gray-500 px-4">
+  <footer class="relative z-10 border-t border-white/10 py-6 text-center text-xs text-gray-400 px-4">
     -by nox
   </footer>
 
@@ -287,21 +270,33 @@
     &#8593;
   </button>
 
-  <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-[100] bg-black/92 backdrop-blur-md hidden items-center justify-center p-4 cursor-zoom-out">
-    <img id="lightbox-img" src="" alt="Großansicht" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl border border-white/15" />
-  </div>
-
   <script>
     const START_TIMESTAMP = Date.parse("2027-02-05T20:00:00+01:00");
 
     function toggleMobileMenu() { document.getElementById("mobile-menu").classList.toggle("hidden"); }
     function closeMobileMenu() { document.getElementById("mobile-menu").classList.add("hidden"); }
 
-    const sections = ["teaser", "einblicke", "regelwerk"];
+    // Fallback für das Hero-Hintergrundbild (falls lokal in Unterordner oder anderem Namen)
+    (() => {
+      const heroImg = document.getElementById("hero-bg-img");
+      if (!heroImg) return;
+      const queue = (heroImg.dataset.fallbacks || "").split(",").map(s => s.trim()).filter(Boolean);
+      let idx = 0;
+      heroImg.addEventListener("error", () => {
+        if (idx < queue.length) {
+          heroImg.src = queue[idx++];
+        } else {
+          heroImg.style.display = "none";
+        }
+      });
+    })();
+
+    const sections = ["teaser", "regelwerk"];
     window.addEventListener("scroll", () => {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
       document.getElementById("scroll-progress").style.width = `${pct}%`;
+      document.documentElement.style.setProperty("--scroll-dark", (pct / 100).toFixed(3));
 
       const btn = document.getElementById("scroll-top-btn");
       btn.classList.toggle("opacity-0", window.scrollY <= 500);
@@ -315,7 +310,7 @@
       document.querySelectorAll(".nav-link").forEach((a) => {
         a.classList.toggle("active", a.getAttribute("href") === `#${current}`);
       });
-    });
+    }, { passive: true });
 
     function pad(n) { return String(Math.max(0, n)).padStart(2, "0"); }
     function updateCountdown() {
@@ -351,7 +346,7 @@
         id: "p2",
         title: "§ 2 Spielprinzip & Erlaubte Handlungen",
         body: `
-          <p>Das Projekt „Aethly“ ist ein kompetitives Survival-Projekt ohne gebannte Items. Alle regulären Systeme sind nutzbar, solange keine Exploits ausgenutzt werden.</p>
+          <p>Das Projekt „Aethly“ ist ein kompetitives Survival-Projekt. Alle regulären Systeme sind nutzbar, solange keine Exploits ausgenutzt werden.</p>
           <ul class="list-disc pl-5 space-y-1.5 mt-2">
             <li><strong>PvP:</strong> Das Bekämpfen und Töten anderer Spieler ist ohne vorherige Ankündigung zulässig.</li>
             <li><strong>Griefing &amp; Raiding:</strong> Das Zerstören, Plündern und Verwüsten fremder Basen, Farmen und Bauwerke ist jederzeit erlaubt.</li>
@@ -474,19 +469,6 @@
     }
 
     renderRules();
-
-    function openLightbox(src) {
-      document.getElementById("lightbox-img").src = src;
-      const lb = document.getElementById("lightbox");
-      lb.classList.remove("hidden");
-      lb.classList.add("flex");
-    }
-    function closeLightbox() {
-      const lb = document.getElementById("lightbox");
-      lb.classList.add("hidden");
-      lb.classList.remove("flex");
-    }
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
   </script>
 </body>
 </html>
