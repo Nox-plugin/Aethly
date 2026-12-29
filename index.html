@@ -14,15 +14,17 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      background: linear-gradient(180deg, #16151e 0%, #0d0e14 38%, #08080c 100%);
+      background: #08080c;
       color: #f3f4f6;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       overflow-x: hidden;
     }
+
+    /* Hero mit weichem Ausblenden nach unten ohne harte Kante */
     .hero-bg {
       position: relative;
       min-height: 100vh;
-      background-color: #101017;
+      background-color: #08080c;
       background-image: url("./hero.png");
       background-size: cover;
       background-position: center 48%;
@@ -36,22 +38,42 @@
       height: 100%;
       object-fit: cover;
       object-position: center 48%;
-      filter: brightness(0.86) contrast(1.08) saturate(1.16);
+      filter: brightness(0.84) contrast(1.06) saturate(1.14);
       z-index: 0;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, rgba(0,0,0,0.55) 78%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 58%, rgba(0,0,0,0.55) 78%, transparent 100%);
     }
     .hero-scrim {
       position: absolute;
       inset: 0;
       z-index: 1;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(240, 184, 58, 0.12), transparent 62%),
+        linear-gradient(
+          to bottom,
+          rgba(8, 8, 12, 0.34) 0%,
+          rgba(8, 8, 12, 0.14) 36%,
+          rgba(8, 8, 12, 0.42) 66%,
+          rgba(8, 8, 12, 0.88) 88%,
+          #08080c 100%
+        );
+    }
+
+    /* Fließender Übergang zwischen Hero und Regelwerk */
+    .hero-to-rules-blend {
+      position: relative;
+      z-index: 10;
+      height: 160px;
+      margin-top: -120px;
       background: linear-gradient(
         to bottom,
-        rgba(8, 8, 12, 0.42) 0%,
-        rgba(8, 8, 12, 0.18) 34%,
-        rgba(8, 8, 12, 0.48) 68%,
-        rgba(8, 8, 12, 0.92) 92%,
+        rgba(8, 8, 12, 0) 0%,
+        rgba(8, 8, 12, 0.65) 48%,
         #08080c 100%
       );
+      pointer-events: none;
     }
+
     .aethly-banner-title {
       font-weight: 900;
       letter-spacing: 0.12em;
@@ -64,18 +86,30 @@
       filter: drop-shadow(0 6px 0 rgba(56, 26, 4, 0.94)) drop-shadow(0 18px 36px rgba(0, 0, 0, 0.82));
     }
     .mc-panel {
-      background: rgba(13, 14, 21, 0.78);
-      backdrop-filter: blur(12px);
+      background: rgba(13, 14, 21, 0.72);
+      backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .mc-panel:hover {
+      transform: translateY(-3px);
+      border-color: rgba(240, 184, 58, 0.45);
+      box-shadow: 0 18px 40px -18px rgba(240, 184, 58, 0.25);
     }
     .mc-panel-gold {
-      background: rgba(15, 14, 21, 0.8);
-      backdrop-filter: blur(14px);
+      background: rgba(15, 14, 21, 0.76);
+      backdrop-filter: blur(16px);
       border: 1.5px solid rgba(240, 184, 58, 0.62);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
     }
     .glass-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(14, 15, 22, 0.86) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(14, 15, 22, 0.88) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(240, 184, 58, 0.45);
     }
     .gold-text {
       background: linear-gradient(180deg, #fff4c7 0%, #f0b83a 58%, #a86209 100%);
@@ -83,33 +117,70 @@
       background-clip: text;
       color: transparent;
     }
+
+    /* Smoothes Auf- und Zuklappen der Regel-Akkordeons */
+    .rule-body-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .rule-card[data-open="true"] .rule-body-wrap {
+      grid-template-rows: 1fr;
+    }
+    .rule-body-inner {
+      overflow: hidden;
+    }
+    .rule-chevron {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .rule-card[data-open="true"] .rule-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Sanftes Einblenden beim Scrollen */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .rule-body-wrap, .rule-chevron, .mc-panel, .glass-card {
+        transition: none !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
   </style>
 </head>
 <body>
-  <nav class="fixed top-0 left-0 right-0 z-50 bg-[#121219]/88 backdrop-blur-xl border-b border-white/10">
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-[#08080c]/75 backdrop-blur-xl border-b border-white/10 transition-colors duration-500">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between">
       <a href="#top" class="font-bold tracking-wider text-sm flex items-center gap-2.5">
         <span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>
         <span>AETHLY</span>
       </a>
       <div class="flex items-center gap-6 text-xs font-semibold text-gray-300">
-        <a href="#teaser" class="hover:text-amber-300 transition">Teaser</a>
-        <a href="#regelwerk" class="hover:text-amber-300 transition">Regelwerk</a>
-        <a href="https://chat.whatsapp.com/B71RFTE59hm0MdytmOZZJj" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-md bg-amber-500 hover:bg-amber-400 text-black font-bold transition">Gruppe</a>
+        <a href="#teaser" class="hover:text-amber-300 transition-colors duration-300">Teaser</a>
+        <a href="#regelwerk" class="hover:text-amber-300 transition-colors duration-300">Regelwerk</a>
+        <a href="https://chat.whatsapp.com/B71RFTE59hm0MdytmOZZJj" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-md bg-amber-500 hover:bg-amber-400 text-black font-bold transition-colors duration-300">Gruppe</a>
       </div>
     </div>
   </nav>
 
-  <header id="top" class="hero-bg flex flex-col items-center justify-center text-center px-4 sm:px-8 pt-24 pb-16">
+  <header id="top" class="hero-bg flex flex-col items-center justify-center text-center px-4 sm:px-8 pt-24 pb-28">
     <img src="./hero.png" alt="" aria-hidden="true" class="hero-bg-img" onerror="this.remove()" />
     <div class="hero-scrim"></div>
 
-    <div class="relative z-10 flex flex-col items-center max-w-5xl w-full">
+    <div class="relative z-10 flex flex-col items-center max-w-5xl w-full reveal is-visible">
       <h1 class="aethly-banner-title text-6xl sm:text-8xl md:text-9xl">Aethly</h1>
 
       <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
-        <a href="https://chat.whatsapp.com/B71RFTE59hm0MdytmOZZJj" target="_blank" rel="noopener noreferrer" class="px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-black text-xs font-extrabold uppercase transition">Gruppe beitreten</a>
-        <a href="#regelwerk" class="px-4 py-2 rounded-lg mc-panel text-xs font-semibold text-gray-100 transition">Regelwerk lesen</a>
+        <a href="https://chat.whatsapp.com/B71RFTE59hm0MdytmOZZJj" target="_blank" rel="noopener noreferrer" class="px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-black text-xs font-extrabold uppercase transition-colors duration-300">Gruppe beitreten</a>
+        <a href="#regelwerk" class="px-4 py-2 rounded-lg mc-panel text-xs font-semibold text-gray-100">Regelwerk lesen</a>
       </div>
 
       <div id="countdown-box" class="mt-7 mc-panel-gold rounded-2xl px-4 sm:px-7 py-5 max-w-xl w-full">
@@ -131,16 +202,18 @@
     </div>
   </header>
 
-  <main id="regelwerk" class="max-w-5xl mx-auto px-4 sm:px-8 py-14 sm:py-20 w-full flex-grow">
+  <div class="hero-to-rules-blend" aria-hidden="true"></div>
+
+  <main id="regelwerk" class="max-w-5xl mx-auto px-4 sm:px-8 pt-6 pb-20 w-full flex-grow reveal">
     <div class="text-center mb-8">
       <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Regeln</span>
       <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-1">Offizielles Regelwerk des Projekts „Aethly“</h2>
     </div>
     <div class="flex flex-col sm:flex-row gap-3 mb-6">
-      <input id="rules-search" type="search" oninput="renderRules()" placeholder="Nach Begriff suchen…" class="flex-1 px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-sm text-white" />
+      <input id="rules-search" type="search" oninput="renderRules()" placeholder="Nach Begriff suchen…" class="flex-1 px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400/60 transition-colors" />
       <div class="flex gap-2">
-        <button type="button" onclick="setAllRules(true)" class="px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-xs font-semibold cursor-pointer">Alle öffnen</button>
-        <button type="button" onclick="setAllRules(false)" class="px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-xs font-semibold cursor-pointer">Alle schließen</button>
+        <button type="button" onclick="setAllRules(true)" class="px-4 py-3 rounded-xl bg-black/50 hover:bg-white/10 border border-white/15 text-xs font-semibold cursor-pointer transition-colors">Alle öffnen</button>
+        <button type="button" onclick="setAllRules(false)" class="px-4 py-3 rounded-xl bg-black/50 hover:bg-white/10 border border-white/15 text-xs font-semibold cursor-pointer transition-colors">Alle schließen</button>
       </div>
     </div>
     <div id="rules-container" class="space-y-3"></div>
@@ -179,12 +252,27 @@
       const list = RULES.filter((r) => !q || `${r.title} ${r.body}`.toLowerCase().includes(q));
       document.getElementById("rules-container").innerHTML = list.map((r) => {
         const open = q ? true : openState.has(r.id);
-        return `<article class="glass-card rounded-2xl overflow-hidden"><button type="button" onclick="toggleRule('${r.id}')" class="w-full px-6 py-4 flex justify-between text-left cursor-pointer"><span class="font-bold text-white">${r.title}</span><span class="text-amber-400 text-xl font-bold">${open ? "−" : "+"}</span></button>${open ? `<div class="px-6 pb-5 text-sm text-gray-200 border-t border-white/10 pt-4">${r.body}</div>` : ""}</article>`;
+        return `<article class="glass-card rule-card rounded-2xl overflow-hidden" data-open="${open}">
+          <button type="button" onclick="toggleRule('${r.id}')" class="w-full px-6 py-4 flex justify-between items-center text-left cursor-pointer">
+            <span class="font-bold text-white">${r.title}</span>
+            <span class="rule-chevron text-amber-400 text-lg font-bold">⌄</span>
+          </button>
+          <div class="rule-body-wrap">
+            <div class="rule-body-inner">
+              <div class="px-6 pb-5 text-sm text-gray-200 border-t border-white/10 pt-4">${r.body}</div>
+            </div>
+          </div>
+        </article>`;
       }).join("");
     }
     function toggleRule(id) { openState.has(id) ? openState.delete(id) : openState.add(id); renderRules(); }
     function setAllRules(open) { openState.clear(); if (open) RULES.forEach((r) => openState.add(r.id)); document.getElementById("rules-search").value = ""; renderRules(); }
     renderRules();
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
   </script>
 </body>
 </html>
