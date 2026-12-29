@@ -15,16 +15,16 @@
       --scroll-dark: 0;
     }
     html {
-      background-color: #f8f8f6;
+      background-color: #ffffff;
     }
     body {
       background: linear-gradient(
         180deg,
         #ffffff 0%,
-        #f2f2ef 14%,
-        #c8cad0 34%,
-        #5e626c 58%,
-        #191a20 80%,
+        #f3f4f6 14%,
+        #9ca3af 36%,
+        #374151 60%,
+        #111318 82%,
         #08080b 100%
       );
       color: #f3f4f6;
@@ -41,7 +41,11 @@
     }
     .hero-bg {
       position: relative;
-      background-color: #0e1015;
+      /* Sichtbarer Fallback-Hintergrund, falls kein Bild im Repo liegt */
+      background:
+        radial-gradient(circle at 22% 38%, rgba(139, 92, 246, 0.42), transparent 52%),
+        radial-gradient(circle at 78% 44%, rgba(34, 197, 94, 0.28), transparent 50%),
+        linear-gradient(180deg, #ffffff 0%, #6b7280 28%, #1e2430 68%, #08080b 100%);
       overflow: hidden;
     }
     .hero-bg-img {
@@ -54,7 +58,6 @@
       filter: brightness(0.92) contrast(1.05) saturate(1.08);
       z-index: 0;
     }
-    /* Weißer Übergang oben -> Bild klar hinter dem Timer -> weicher Übergang ins Dunkle */
     .hero-scrim {
       position: absolute;
       inset: 0;
@@ -63,10 +66,10 @@
         linear-gradient(
           to bottom,
           #ffffff 0%,
-          rgba(255, 255, 255, 0.88) 10%,
-          rgba(255, 255, 255, 0.22) 24%,
-          rgba(8, 8, 11, 0.22) 54%,
-          rgba(8, 8, 11, 0.75) 84%,
+          rgba(255, 255, 255, 0.88) 11%,
+          rgba(255, 255, 255, 0.22) 25%,
+          rgba(8, 8, 11, 0.24) 55%,
+          rgba(8, 8, 11, 0.78) 85%,
           #08080b 100%
         );
     }
@@ -97,7 +100,7 @@
       filter: blur(0.4px);
     }
     .glass-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(12, 13, 18, 0.62) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(12, 13, 18, 0.65) 100%);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.16);
       transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
@@ -163,8 +166,8 @@
   <header id="top" class="hero-bg min-h-[100vh] flex flex-col items-center justify-center text-center px-4 sm:px-8 pt-24 pb-24 relative z-10">
     <img
       id="hero-bg-img"
-      src="./06a1377e-62aa-456f-97a7-0196b99137e1.png"
-      data-fallbacks="./assets/06a1377e-62aa-456f-97a7-0196b99137e1.png,./assets/hero.png,./hero.png,./images/06a1377e-62aa-456f-97a7-0196b99137e1.png,./images/hero.png,./bg.png,./assets/bg.png,06a1377e-62aa-456f-97a7-0196b99137e1.png"
+      src="./hero.png"
+      data-fallbacks="./assets/hero.png,./hero.jpg,./hero.webp,./06a1377e-62aa-456f-97a7-0196b99137e1.png,./assets/06a1377e-62aa-456f-97a7-0196b99137e1.png,./images/hero.png,./bg.png,./bg.jpg"
       alt=""
       aria-hidden="true"
       class="hero-bg-img"
@@ -282,6 +285,7 @@
     function toggleMobileMenu() { document.getElementById("mobile-menu").classList.toggle("hidden"); }
     function closeMobileMenu() { document.getElementById("mobile-menu").classList.add("hidden"); }
 
+    // Pfad-Fallback für das Hero-Bild (kein display:none, damit der Gradient-Fallback erhalten bleibt)
     (() => {
       const heroImg = document.getElementById("hero-bg-img");
       if (!heroImg) return;
@@ -291,8 +295,7 @@
         if (idx < queue.length) {
           heroImg.src = queue[idx++];
         } else {
-          // Kein display:none mehr, damit der Hero-Hintergrund stabil bleibt
-          heroImg.style.opacity = "0";
+          heroImg.remove();
         }
       };
       heroImg.addEventListener("error", tryNext);
