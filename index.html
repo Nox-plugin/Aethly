@@ -4,62 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aethly — Survival SMP</title>
-  <meta name="description" content="Offizielle Projektseite und Regelwerk für Aethly — gehostet von noyxr." />
   <meta name="theme-color" content="#e09b1e" />
-
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root {
-      --bg-main: #08080c;
-      --bg-panel: #101118;
-      --gold: #f0b83a;
-      --gold-bright: #ffd466;
-      --gold-deep: #8c4a06;
-      --border-subtle: rgba(255, 255, 255, 0.14);
-      --border-gold: rgba(240, 184, 58, 0.62);
-      --scroll-dark: 0;
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      background-color: #08080c;
-      color-scheme: dark;
-    }
-
+    :root { --scroll-dark: 0; }
+    html { background-color: #08080c; color-scheme: dark; }
     body {
       margin: 0;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(240, 184, 58, 0.16), transparent 44%),
-        linear-gradient(180deg, #16151e 0%, #0d0e14 38%, #08080c 100%);
+      background: linear-gradient(180deg, #16151e 0%, #0d0e14 38%, #08080c 100%);
       color: #f3f4f6;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       overflow-x: hidden;
     }
-
-    .scroll-veil {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      background: rgba(8, 8, 12, calc(var(--scroll-dark) * 0.52));
-      transition: background 0.16s linear;
-    }
-
     .hero-bg {
       position: relative;
       min-height: 100vh;
       background-color: #101017;
+      background-image: url("./hero.png");
+      background-size: cover;
+      background-position: center 48%;
+      background-repeat: no-repeat;
       overflow: hidden;
     }
-
     .hero-bg-img {
       position: absolute;
       inset: 0;
@@ -69,25 +38,20 @@
       object-position: center 48%;
       filter: brightness(0.86) contrast(1.08) saturate(1.16);
       z-index: 0;
-      transition: opacity 0.35s ease;
     }
-
     .hero-scrim {
       position: absolute;
       inset: 0;
       z-index: 1;
-      background:
-        radial-gradient(circle at 50% 38%, rgba(240, 184, 58, 0.14), transparent 58%),
-        linear-gradient(
-          to bottom,
-          rgba(8, 8, 12, 0.42) 0%,
-          rgba(8, 8, 12, 0.2) 32%,
-          rgba(8, 8, 12, 0.48) 68%,
-          rgba(8, 8, 12, 0.92) 92%,
-          #08080c 100%
-        );
+      background: linear-gradient(
+        to bottom,
+        rgba(8, 8, 12, 0.42) 0%,
+        rgba(8, 8, 12, 0.18) 34%,
+        rgba(8, 8, 12, 0.48) 68%,
+        rgba(8, 8, 12, 0.92) 92%,
+        #08080c 100%
+      );
     }
-
     .aethly-banner-title {
       font-weight: 900;
       letter-spacing: 0.12em;
@@ -97,561 +61,129 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter:
-        drop-shadow(0 6px 0 rgba(56, 26, 4, 0.94))
-        drop-shadow(0 18px 36px rgba(0, 0, 0, 0.82));
+      filter: drop-shadow(0 6px 0 rgba(56, 26, 4, 0.94)) drop-shadow(0 18px 36px rgba(0, 0, 0, 0.82));
     }
-
     .mc-panel {
       background: rgba(13, 14, 21, 0.78);
       backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border-subtle);
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
-
     .mc-panel-gold {
       background: rgba(15, 14, 21, 0.8);
       backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1.5px solid var(--border-gold);
-      box-shadow:
-        0 24px 64px rgba(0, 0, 0, 0.7),
-        inset 0 0 28px rgba(240, 184, 58, 0.08);
+      border: 1.5px solid rgba(240, 184, 58, 0.62);
     }
-
     .glass-card {
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(14, 15, 22, 0.86) 100%);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border-subtle);
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
-
-    .glass-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(240, 184, 58, 0.58);
-      box-shadow: 0 20px 44px -20px rgba(240, 184, 58, 0.36);
-    }
-
-    .section-divider {
-      position: relative;
-      z-index: 10;
-      height: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-    }
-
-    .section-divider::before {
-      content: "";
-      position: absolute;
-      inset-x: 0;
-      top: 50%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent 0%, rgba(240, 184, 58, 0.68) 50%, transparent 100%);
-    }
-
-    .nav-link.active {
-      color: #fcd34d;
-    }
-
     .gold-text {
       background: linear-gradient(180deg, #fff4c7 0%, #f0b83a 58%, #a86209 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
-
-    .rule-panel {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.24s ease;
-    }
-
-    .rule-panel[data-open="true"] {
-      grid-template-rows: 1fr;
-    }
-
-    .rule-panel > div {
-      overflow: hidden;
-    }
   </style>
 </head>
 <body>
-  <div class="scroll-veil" aria-hidden="true"></div>
-
-  <!-- Scroll-Fortschrittsbalken -->
-  <div
-    id="scroll-progress"
-    class="fixed top-0 left-0 h-[3px] w-0 bg-gradient-to-r from-amber-300 via-amber-500 to-orange-600 z-[60] transition-[width] duration-75"
-  ></div>
-
-  <!-- Navigation -->
-  <nav class="fixed top-0 left-0 right-0 z-50 bg-[#121219]/88 text-gray-100 backdrop-blur-xl border-b border-white/10">
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-[#121219]/88 backdrop-blur-xl border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between">
-      <a href="#top" class="font-bold tracking-wider text-sm flex items-center gap-2.5 min-w-0">
-        <span class="w-2.5 h-2.5 rounded-sm bg-amber-400 shadow-[0_0_12px_rgba(240,184,58,0.85)] shrink-0"></span>
-        <span class="truncate">AETHLY</span>
-        <span class="text-white/25 hidden sm:inline">|</span>
-        <span class="text-xs font-normal text-amber-300/90 hidden sm:inline truncate">Survival SMP</span>
+      <a href="#top" class="font-bold tracking-wider text-sm flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>
+        <span>AETHLY</span>
       </a>
-
-      <div class="hidden md:flex items-center gap-7 text-xs font-semibold tracking-wide text-gray-300">
-        <a href="#teaser" class="nav-link hover:text-amber-300 transition">Teaser</a>
-        <a href="#regelwerk" class="nav-link hover:text-amber-300 transition">Regelwerk</a>
-        <a
-          href="https://chat.whatsapp.com/B71RFTE59hm0MdytmOZZJj"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="px-4 py-1.5 rounded-md bg-amber-500 hover:bg-amber-400 text-black font-bold transition"
-        >
-          Gruppe
-        </a>
+      <div class="flex items-center gap-6 text-xs font-semibold text-gray-300">
+        <a href="#teaser" class="hover:text-amber-300 transition">Teaser</a>
+        <a href="#regelwerk" class="hover:text-amber-300 transition">Regelwerk</a>
+        <a href="https://chat.whatsapp.com/B71RFTE59hm0MdytmOZZJj" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-md bg-amber-500 hover:bg-amber-400 text-black font-bold transition">Gruppe</a>
       </div>
-
-      <button
-        type="button"
-        id="menu-toggle"
-        onclick="toggleMobileMenu()"
-        aria-label="Menü öffnen"
-        aria-expanded="false"
-        class="md:hidden w-9 h-9 rounded-md bg-white/5 border border-white/10 text-white flex items-center justify-center cursor-pointer shrink-0"
-      >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
-    </div>
-
-    <div id="mobile-menu" class="hidden md:hidden bg-[#121219]/96 border-t border-white/10 px-5 py-4 space-y-3 text-sm font-medium text-gray-200">
-      <a href="#teaser" onclick="closeMobileMenu()" class="block py-1 hover:text-amber-300 transition">Teaser</a>
-      <a href="#regelwerk" onclick="closeMobileMenu()" class="block py-1 hover:text-amber-300 transition">Regelwerk</a>
-      <a
-        href="https://chat.whatsapp.com/B71RFTE59hm0MdytmOZZJj"
-        target="_blank"
-        rel="noopener noreferrer"
-        onclick="closeMobileMenu()"
-        class="block py-1 text-amber-300 hover:text-amber-200 transition"
-      >
-        Gruppe
-      </a>
     </div>
   </nav>
 
-  <!-- Hero Section -->
-  <header id="top" class="hero-bg flex flex-col items-center justify-center text-center px-4 sm:px-8 pt-24 pb-16 relative z-10">
-    <img
-      id="hero-bg-img"
-      src="./06a1377e-62aa-456f-97a7-0196b99137e1.png"
-      data-fallbacks="06a1377e-62aa-456f-97a7-0196b99137e1.png,./assets/06a1377e-62aa-456f-97a7-0196b99137e1.png,assets/06a1377e-62aa-456f-97a7-0196b99137e1.png,./images/06a1377e-62aa-456f-97a7-0196b99137e1.png,./hero.png,./assets/hero.png"
-      alt=""
-      aria-hidden="true"
-      class="hero-bg-img"
-    />
+  <header id="top" class="hero-bg flex flex-col items-center justify-center text-center px-4 sm:px-8 pt-24 pb-16">
+    <img src="./hero.png" alt="" aria-hidden="true" class="hero-bg-img" onerror="this.remove()" />
     <div class="hero-scrim"></div>
 
     <div class="relative z-10 flex flex-col items-center max-w-5xl w-full">
-      <h1 class="aethly-banner-title text-6xl sm:text-8xl md:text-9xl">
-        Aethly
-      </h1>
+      <h1 class="aethly-banner-title text-6xl sm:text-8xl md:text-9xl">Aethly</h1>
 
       <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
-        <a
-          href="https://chat.whatsapp.com/B71RFTE59hm0MdytmOZZJj"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-black text-xs font-extrabold tracking-wide uppercase shadow-[0_10px_28px_rgba(240,184,58,0.35)] transition"
-        >
-          Gruppe beitreten
-        </a>
-        <a
-          href="#regelwerk"
-          class="px-4 py-2 rounded-lg mc-panel text-xs font-semibold text-gray-100 hover:border-amber-400/60 transition"
-        >
-          Regelwerk lesen
-        </a>
+        <a href="https://chat.whatsapp.com/B71RFTE59hm0MdytmOZZJj" target="_blank" rel="noopener noreferrer" class="px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-black text-xs font-extrabold uppercase transition">Gruppe beitreten</a>
+        <a href="#regelwerk" class="px-4 py-2 rounded-lg mc-panel text-xs font-semibold text-gray-100 transition">Regelwerk lesen</a>
       </div>
 
-      <!-- Countdown -->
       <div id="countdown-box" class="mt-7 mc-panel-gold rounded-2xl px-4 sm:px-7 py-5 max-w-xl w-full">
-        <div class="text-[10px] font-bold uppercase tracking-[0.24em] text-amber-300/95 mb-3">
-          ● Start in (Europe/Berlin)
-        </div>
+        <div class="text-[10px] font-bold uppercase tracking-[0.24em] text-amber-300/95 mb-3">● Start in (Europe/Berlin)</div>
         <div id="countdown-display" class="grid grid-cols-4 gap-2 sm:gap-3.5 text-center">
-          <div class="bg-black/65 border border-amber-400/35 rounded-xl py-3.5 px-1">
-            <span id="cd-days" class="block text-3xl sm:text-5xl font-black gold-text tabular-nums leading-none">00</span>
-            <span class="block mt-1.5 text-[10px] uppercase tracking-[0.18em] text-amber-200/80 font-bold">Tage</span>
-          </div>
-          <div class="bg-black/65 border border-amber-400/35 rounded-xl py-3.5 px-1">
-            <span id="cd-hours" class="block text-3xl sm:text-5xl font-black gold-text tabular-nums leading-none">00</span>
-            <span class="block mt-1.5 text-[10px] uppercase tracking-[0.18em] text-amber-200/80 font-bold">Std</span>
-          </div>
-          <div class="bg-black/65 border border-amber-400/35 rounded-xl py-3.5 px-1">
-            <span id="cd-mins" class="block text-3xl sm:text-5xl font-black gold-text tabular-nums leading-none">00</span>
-            <span class="block mt-1.5 text-[10px] uppercase tracking-[0.18em] text-amber-200/80 font-bold">Min</span>
-          </div>
-          <div class="bg-amber-500/15 border border-amber-400/60 rounded-xl py-3.5 px-1">
-            <span id="cd-secs" class="block text-3xl sm:text-5xl font-black gold-text tabular-nums leading-none">00</span>
-            <span class="block mt-1.5 text-[10px] uppercase tracking-[0.18em] text-amber-300 font-bold">Sek</span>
-          </div>
+          <div class="bg-black/65 border border-amber-400/35 rounded-xl py-3.5 px-1"><span id="cd-days" class="block text-3xl sm:text-5xl font-black gold-text tabular-nums leading-none">00</span><span class="block mt-1.5 text-[10px] uppercase tracking-[0.18em] text-amber-200/80 font-bold">Tage</span></div>
+          <div class="bg-black/65 border border-amber-400/35 rounded-xl py-3.5 px-1"><span id="cd-hours" class="block text-3xl sm:text-5xl font-black gold-text tabular-nums leading-none">00</span><span class="block mt-1.5 text-[10px] uppercase tracking-[0.18em] text-amber-200/80 font-bold">Std</span></div>
+          <div class="bg-black/65 border border-amber-400/35 rounded-xl py-3.5 px-1"><span id="cd-mins" class="block text-3xl sm:text-5xl font-black gold-text tabular-nums leading-none">00</span><span class="block mt-1.5 text-[10px] uppercase tracking-[0.18em] text-amber-200/80 font-bold">Min</span></div>
+          <div class="bg-amber-500/15 border border-amber-400/60 rounded-xl py-3.5 px-1"><span id="cd-secs" class="block text-3xl sm:text-5xl font-black gold-text tabular-nums leading-none">00</span><span class="block mt-1.5 text-[10px] uppercase tracking-[0.18em] text-amber-300 font-bold">Sek</span></div>
         </div>
-        <p id="countdown-live" class="hidden text-2xl sm:text-3xl font-black tracking-wide gold-text py-2">
-          Server beginnt
-        </p>
+        <p id="countdown-live" class="hidden text-2xl sm:text-3xl font-black gold-text py-2">Server beginnt</p>
       </div>
 
-      <!-- Teaser-Kacheln -->
       <div id="teaser" class="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-4xl w-full text-left">
-        <article class="mc-panel rounded-xl px-4 py-3.5 border border-white/15 hover:border-amber-400/55 transition">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Alltag &amp; Meta</span>
-            <span class="text-xs text-amber-300">◆</span>
-          </div>
-          <h2 class="text-base font-bold text-white mt-0.5">Gems</h2>
-          <p class="text-gray-300 text-xs mt-1 leading-relaxed">Direkte Macht im Kampf – bis sich Signale drehen.</p>
-        </article>
-        <article class="mc-panel rounded-xl px-4 py-3.5 border border-white/15 hover:border-amber-400/55 transition">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Jagd &amp; Mythos</span>
-            <span class="text-xs text-amber-300">✦</span>
-          </div>
-          <h2 class="text-base font-bold text-white mt-0.5">Legendaries</h2>
-          <p class="text-gray-300 text-xs mt-1 leading-relaxed">Versteckt in Ruinen, jenseits des Ends &amp; Randzonen.</p>
-        </article>
-        <article class="mc-panel rounded-xl px-4 py-3.5 border border-white/15 hover:border-amber-400/55 transition">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Der Anreiz</span>
-            <span class="text-xs text-amber-300">⚔</span>
-          </div>
-          <h2 class="text-base font-bold text-white mt-0.5">Die Kombi</h2>
-          <p class="text-gray-300 text-xs mt-1 leading-relaxed">Gems plus Legendaries kippen jedes 2er-Duell.</p>
-        </article>
+        <article class="mc-panel rounded-xl px-4 py-3.5"><span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Alltag &amp; Meta</span><h2 class="text-base font-bold text-white mt-0.5">Gems</h2><p class="text-gray-300 text-xs mt-1">Direkte Macht im Kampf – bis sich Signale drehen.</p></article>
+        <article class="mc-panel rounded-xl px-4 py-3.5"><span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Jagd &amp; Mythos</span><h2 class="text-base font-bold text-white mt-0.5">Legendaries</h2><p class="text-gray-300 text-xs mt-1">Versteckt in Ruinen, jenseits des Ends &amp; Randzonen.</p></article>
+        <article class="mc-panel rounded-xl px-4 py-3.5"><span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Der Anreiz</span><h2 class="text-base font-bold text-white mt-0.5">Die Kombi</h2><p class="text-gray-300 text-xs mt-1">Gems plus Legendaries kippen jedes 2er-Duell.</p></article>
       </div>
     </div>
   </header>
 
-  <div class="section-divider max-w-6xl mx-auto w-full"></div>
-
-  <!-- Regelwerk -->
-  <main id="regelwerk" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 py-14 sm:py-20 w-full flex-grow">
+  <main id="regelwerk" class="max-w-5xl mx-auto px-4 sm:px-8 py-14 sm:py-20 w-full flex-grow">
     <div class="text-center mb-8">
       <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Regeln</span>
-      <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-1">
-        Offizielles Regelwerk des Projekts „Aethly“
-      </h2>
-      <p class="text-gray-300 mt-3 text-sm sm:text-base max-w-2xl mx-auto">
-        Gültig für alle auf dem Server.
-      </p>
+      <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-1">Offizielles Regelwerk des Projekts „Aethly“</h2>
     </div>
-
     <div class="flex flex-col sm:flex-row gap-3 mb-6">
-      <input
-        id="rules-search"
-        type="search"
-        oninput="renderRules()"
-        placeholder="Nach Begriff suchen (z. B. Teammate, Griefing, Wipe, Exploits)…"
-        class="flex-1 px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-amber-400/70"
-      />
+      <input id="rules-search" type="search" oninput="renderRules()" placeholder="Nach Begriff suchen…" class="flex-1 px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-sm text-white" />
       <div class="flex gap-2">
-        <button
-          type="button"
-          onclick="setAllRules(true)"
-          class="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-black/50 hover:bg-black/70 border border-white/15 text-xs font-semibold text-gray-200 transition cursor-pointer"
-        >
-          Alle öffnen
-        </button>
-        <button
-          type="button"
-          onclick="setAllRules(false)"
-          class="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-black/50 hover:bg-black/70 border border-white/15 text-xs font-semibold text-gray-200 transition cursor-pointer"
-        >
-          Alle schließen
-        </button>
+        <button type="button" onclick="setAllRules(true)" class="px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-xs font-semibold cursor-pointer">Alle öffnen</button>
+        <button type="button" onclick="setAllRules(false)" class="px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-xs font-semibold cursor-pointer">Alle schließen</button>
       </div>
     </div>
-
     <div id="rules-container" class="space-y-3"></div>
     <p class="mt-8 text-right text-sm font-semibold text-amber-400">-by nox</p>
   </main>
 
-  <footer class="relative z-10 border-t border-white/10 py-6 text-center text-xs text-gray-400 px-4">
-    -by nox
-  </footer>
-
-  <button
-    id="scroll-top-btn"
-    type="button"
-    onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
-    aria-label="Nach oben scrollen"
-    class="fixed bottom-6 right-5 sm:right-6 z-40 w-11 h-11 rounded-full bg-amber-500 hover:bg-amber-400 text-black font-bold shadow-lg border border-white/15 flex items-center justify-center transition opacity-0 pointer-events-none cursor-pointer"
-  >
-    &#8593;
-  </button>
-
   <script>
     const START_TIMESTAMP = Date.parse("2027-02-05T20:00:00+01:00");
-
-    function toggleMobileMenu() {
-      const menu = document.getElementById("mobile-menu");
-      const toggle = document.getElementById("menu-toggle");
-      const isHidden = menu.classList.toggle("hidden");
-      toggle.setAttribute("aria-expanded", String(!isHidden));
-    }
-
-    function closeMobileMenu() {
-      const menu = document.getElementById("mobile-menu");
-      const toggle = document.getElementById("menu-toggle");
-      menu.classList.add("hidden");
-      toggle.setAttribute("aria-expanded", "false");
-    }
-
-    // Bild-Loader mit Fallback-Kette und Cache-Busting-Option über ?v=
-    (() => {
-      const heroImg = document.getElementById("hero-bg-img");
-      if (!heroImg) return;
-
-      const candidates = [
-        heroImg.getAttribute("src"),
-        ...(heroImg.dataset.fallbacks || "").split(",").map((s) => s.trim())
-      ].filter(Boolean);
-
-      let index = 0;
-
-      const svgFallback =
-        "data:image/svg+xml," +
-        encodeURIComponent(
-          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
-            <defs>
-              <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#2c2444"/>
-                <stop offset="52%" stop-color="#473522"/>
-                <stop offset="100%" stop-color="#0d0e14"/>
-              </linearGradient>
-            </defs>
-            <rect width="1920" height="1080" fill="url(#bg)"/>
-            <circle cx="440" cy="430" r="390" fill="#7c3aed" opacity="0.24"/>
-            <circle cx="1480" cy="510" r="360" fill="#f59e0b" opacity="0.22"/>
-            <rect y="770" width="1920" height="310" fill="#14201c" opacity="0.72"/>
-          </svg>`
-        );
-
-      function tryNextSource() {
-        index += 1;
-        if (index < candidates.length) {
-          heroImg.src = candidates[index];
-        } else {
-          heroImg.removeEventListener("error", tryNextSource);
-          heroImg.src = svgFallback;
-        }
-      }
-
-      heroImg.addEventListener("error", tryNextSource);
-      if (heroImg.complete && heroImg.naturalWidth === 0) {
-        tryNextSource();
-      }
-    })();
-
-    const sections = ["teaser", "regelwerk"];
-
-    window.addEventListener(
-      "scroll",
-      () => {
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
-        document.getElementById("scroll-progress").style.width = `${pct}%`;
-        document.documentElement.style.setProperty("--scroll-dark", (pct / 100).toFixed(3));
-
-        const btn = document.getElementById("scroll-top-btn");
-        btn.classList.toggle("opacity-0", window.scrollY <= 500);
-        btn.classList.toggle("pointer-events-none", window.scrollY <= 500);
-
-        let current = "";
-        for (const id of sections) {
-          const el = document.getElementById(id);
-          if (el && el.getBoundingClientRect().top <= 180) {
-            current = id;
-          }
-        }
-        document.querySelectorAll(".nav-link").forEach((a) => {
-          a.classList.toggle("active", a.getAttribute("href") === `#${current}`);
-        });
-      },
-      { passive: true }
-    );
-
-    function pad(n) {
-      return String(Math.max(0, n)).padStart(2, "0");
-    }
-
+    const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
     function updateCountdown() {
       const diff = START_TIMESTAMP - Date.now();
       const display = document.getElementById("countdown-display");
       const live = document.getElementById("countdown-live");
-      if (diff <= 0) {
-        display.classList.add("hidden");
-        live.classList.remove("hidden");
-        return;
-      }
-      display.classList.remove("hidden");
-      live.classList.add("hidden");
+      if (diff <= 0) { display.classList.add("hidden"); live.classList.remove("hidden"); return; }
+      display.classList.remove("hidden"); live.classList.add("hidden");
       document.getElementById("cd-days").textContent = pad(Math.floor(diff / 86400000));
       document.getElementById("cd-hours").textContent = pad(Math.floor((diff % 86400000) / 3600000));
       document.getElementById("cd-mins").textContent = pad(Math.floor((diff % 3600000) / 60000));
       document.getElementById("cd-secs").textContent = pad(Math.floor((diff % 60000) / 1000));
     }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+    updateCountdown(); setInterval(updateCountdown, 1000);
 
     const RULES = [
-      {
-        id: "p1",
-        title: "§ 1 Geltungsbereich & Grundsatz",
-        body: `
-          <p>Dieses Regelwerk gilt ausnahmslos für alle Spieler auf dem Minecraft-Server <strong>Aethly</strong> sowie auf allen zugehörigen Kommunikationsplattformen.</p>
-          <p class="mt-2"><strong>Umgehungsverbot:</strong> Es ist strengstens untersagt, Regeln durch Wortklauberei, technische Grauzonen oder bewusste Missinterpretationen zu umgehen. Entscheidend ist nicht nur der exakte Wortlaut, sondern der Sinn und Zweck der jeweiligen Regel.</p>
-          <p class="mt-2"><strong>Unwissenheit schützt vor Strafe nicht:</strong> Jeder Spieler ist selbst dafür verantwortlich, sich über das Regelwerk und eventuelle Änderungen auf dem Laufenden zu halten.</p>
-        `
-      },
-      {
-        id: "p2",
-        title: "§ 2 Spielprinzip & Erlaubte Handlungen",
-        body: `
-          <p>Das Projekt „Aethly“ ist ein kompetitives Survival-Projekt. Alle regulären Systeme sind nutzbar, solange keine Exploits ausgenutzt werden.</p>
-          <ul class="list-disc pl-5 space-y-1.5 mt-2">
-            <li><strong>PvP:</strong> Das Bekämpfen und Töten anderer Spieler ist ohne vorherige Ankündigung zulässig.</li>
-            <li><strong>Griefing &amp; Raiding:</strong> Das Zerstören, Plündern und Verwüsten fremder Basen, Farmen und Bauwerke ist jederzeit erlaubt.</li>
-            <li><strong>Täuschung &amp; Verrat:</strong> Spielinterne Intrigen, Fallen und taktische Täuschungen sind gestattet.</li>
-          </ul>
-        `
-      },
-      {
-        id: "p3",
-        title: "§ 3 Verbot von Hacks, Cheats & unerlaubten Modifikationen",
-        body: `
-          <p>Jegliche Nutzung von Software, Modifikationen, Ressource-Packs oder Hardware-Hilfsmitteln, die einen unfairen Vorteil gegenüber einem regulären Vanilla-Spieler verschaffen, ist strikt verboten.</p>
-          <ul class="list-disc pl-5 space-y-1.5 mt-2">
-            <li><strong>Combat-Hacks:</strong> KillAura, Reach, Velocity/Anti-Knockback, AutoClicker, AimAssist, TriggerBot, Hitbox-Erweiterungen.</li>
-            <li><strong>Movement-Hacks:</strong> Fly, Speed, Jesus, Spider, NoFall, Step, Blink, Timer.</li>
-            <li><strong>Render- &amp; Info-Vorteile:</strong> X-Ray, ESP, Tracers, CaveFinder, Fullbright, Freecam, Health-Indicators, Spieler-Radar.</li>
-          </ul>
-          <p class="mt-2"><strong>Beweislast &amp; Verweigerung:</strong> Verlassen des Servers, Löschen von Dateien oder Verweigern einer Kontrolle wird als Schuldeingeständnis gewertet.</p>
-          <p class="mt-2"><strong>Strafmaß:</strong> Permanenter Ausschluss vom Server sowie vollständiger Wipe des Inventars, der Enderchest, aller Basen und Statistiken.</p>
-        `
-      },
-      {
-        id: "p4",
-        title: "§ 4 Verbot von Bugs, Glitches & Exploits",
-        body: `
-          <p>Das bewusste Ausnutzen von Spielfehlern, Server-Lags, Plugin-Fehlern oder Mechaniken, die nicht vom Entwicklerteam beabsichtigt sind, ist verboten.</p>
-          <ul class="list-disc pl-5 space-y-1.5 mt-2">
-            <li><strong>Duplizierung:</strong> Jegliche Art der Gegenstands- oder Block-Vervielfältigung.</li>
-            <li><strong>Out-of-Bounds &amp; Glitches:</strong> Durchdringen von Wänden, Bedrock oder Barrieren sowie Chunk-Banning/Lag-Maschinen.</li>
-          </ul>
-          <p class="mt-2"><strong>Meldepflicht:</strong> Entdeckte Bugs oder Exploits sind unverzüglich und vertraulich einem Teammitglied zu melden.</p>
-          <p class="mt-2"><strong>Strafmaß:</strong> Vollständige Konfiszierung aller unrechtmäßig erlangten Items/Vorteile + temporärer bis permanenter Bann.</p>
-        `
-      },
-      {
-        id: "p5",
-        title: "§ 5 Team-Haftung & Mitwisserschaft",
-        body: `
-          <p>Das Projekt sieht feste 2er-Teams vor. Wird ein Mitglied eines 2er-Teams des Hackens, Cheatens oder schwerwiegenden Exploiting überführt, greifen automatische Maßnahmen:</p>
-          <ol class="list-decimal pl-5 space-y-1.5 mt-2">
-            <li><strong>Gegen den Täter:</strong> Sofortiger vollständiger Clear sowie permanenter Bann.</li>
-            <li><strong>Gegen den Teammate:</strong> Sofortige Hack-Kontrolle, mindestens 5 Tage „Unter Beobachtung“; bei Mitwisserschaft oder Profit ebenfalls Clear und Bann.</li>
-          </ol>
-          <p class="mt-2"><strong>Pflicht zur Selbstanzeige:</strong> Wer Verstöße des Partners sofort meldet, kann von einer Strafe ausgenommen werden.</p>
-        `
-      },
-      {
-        id: "p6",
-        title: "§ 6 Respektvoller Umgang & Sozialverhalten",
-        body: `
-          <p>„Hart im Spiel, fair im Ton.“ Verboten sind:</p>
-          <ul class="list-disc pl-5 space-y-1.5 mt-2">
-            <li>Schwere Beleidigungen, Mobbing, Drohungen, Rassismus, Sexismus, Extremismus sowie Diskriminierung.</li>
-            <li><strong>Doxxing &amp; Real-Life-Angriffe:</strong> Veröffentlichen privater Daten oder DDoS-Angriffe.</li>
-            <li><strong>Chat-Spam &amp; Werbung:</strong> Massives Spammen, übermäßiger Caps-Lock oder Fremdwerbung.</li>
-          </ul>
-          <p class="mt-2"><strong>Strafmaß:</strong> Verwarnung/Mute, temporärer Bann oder sofortiger permanenter Bann (inkl. rechtlicher Schritte bei Doxxing/DDoS).</p>
-        `
-      },
-      {
-        id: "p7",
-        title: "§ 7 Account-Sicherheit, Zweitaccounts & Bannumgehung",
-        body: `
-          <p>Jeder Spieler haftet uneingeschränkt für seinen eigenen Account. Zweitaccounts und Bannumgehung sind strikt verboten.</p>
-          <p class="mt-2"><strong>Strafmaß:</strong> Permanenter Ausschluss aller beteiligten Accounts sowie IP-Sperre.</p>
-        `
-      },
-      {
-        id: "p8",
-        title: "§ 8 Durchsetzung & Ermessensspielraum der Leitung",
-        body: `
-          <p>Die Projektleitung behält sich das Hausrecht vor und entscheidet in nicht eindeutig geregelten Fällen verbindlich. Einwände sind sachlich per Ticket oder DM einzureichen.</p>
-        `
-      }
+      { id: "p1", title: "§ 1 Geltungsbereich & Grundsatz", body: "<p>Gilt für alle Spieler auf <strong>Aethly</strong>. Umgehungen sind verboten.</p>" },
+      { id: "p2", title: "§ 2 Spielprinzip & Erlaubte Handlungen", body: "<p>PvP, Raiding, Griefing und Täuschung sind im Rahmen des Spiels erlaubt.</p>" },
+      { id: "p3", title: "§ 3 Hacks, Cheats & unerlaubte Mods", body: "<p>Combat-, Movement- und Render-Hacks führen zu permanentem Bann und Wipe.</p>" },
+      { id: "p4", title: "§ 4 Bugs, Glitches & Exploits", body: "<p>Duplizieren, Out-of-Bounds und Lag-Maschinen sind verboten.</p>" },
+      { id: "p5", title: "§ 5 Team-Haftung & Mitwisserschaft", body: "<p>Feste 2er-Teams: Bei Verstößen drohen Kontrollen, Clear und Bann.</p>" },
+      { id: "p6", title: "§ 6 Respektvoller Umgang", body: "<p>Kein Doxxing, keine DDoS-Angriffe, kein Hass oder Spam.</p>" },
+      { id: "p7", title: "§ 7 Accounts & Bannumgehung", body: "<p>Zweitaccounts und Bannumgehung führen zu Account- und IP-Sperre.</p>" },
+      { id: "p8", title: "§ 8 Durchsetzung", body: "<p>Die Leitung entscheidet verbindlich.</p>" }
     ];
-
     const openState = new Set(["p1"]);
-
     function renderRules() {
       const q = (document.getElementById("rules-search").value || "").trim().toLowerCase();
-      const container = document.getElementById("rules-container");
-      const filtered = RULES.filter((r) => {
-        if (!q) return true;
-        const plain = `${r.title} ${r.body.replace(/<[^>]+>/g, " ")}`.toLowerCase();
-        return plain.includes(q);
-      });
-
-      if (!filtered.length) {
-        container.innerHTML = `<div class="glass-card rounded-2xl p-6 text-center text-sm text-gray-300">Keine passenden Paragraphen gefunden.</div>`;
-        return;
-      }
-
-      container.innerHTML = filtered
-        .map((r) => {
-          const isOpen = q ? true : openState.has(r.id);
-          return `
-            <article class="glass-card rounded-2xl overflow-hidden">
-              <button
-                type="button"
-                onclick="toggleRule('${r.id}')"
-                aria-expanded="${isOpen}"
-                class="w-full px-6 py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
-              >
-                <span class="font-bold text-white text-base">${r.title}</span>
-                <span class="text-amber-400 text-xl font-bold shrink-0">${isOpen ? "−" : "+"}</span>
-              </button>
-              <div class="rule-panel" data-open="${isOpen}">
-                <div>
-                  <div class="px-6 pb-5 text-sm text-gray-200 leading-relaxed border-t border-white/10 pt-4">
-                    ${r.body}
-                  </div>
-                </div>
-              </div>
-            </article>
-          `;
-        })
-        .join("");
+      const list = RULES.filter((r) => !q || `${r.title} ${r.body}`.toLowerCase().includes(q));
+      document.getElementById("rules-container").innerHTML = list.map((r) => {
+        const open = q ? true : openState.has(r.id);
+        return `<article class="glass-card rounded-2xl overflow-hidden"><button type="button" onclick="toggleRule('${r.id}')" class="w-full px-6 py-4 flex justify-between text-left cursor-pointer"><span class="font-bold text-white">${r.title}</span><span class="text-amber-400 text-xl font-bold">${open ? "−" : "+"}</span></button>${open ? `<div class="px-6 pb-5 text-sm text-gray-200 border-t border-white/10 pt-4">${r.body}</div>` : ""}</article>`;
+      }).join("");
     }
-
-    function toggleRule(id) {
-      if (openState.has(id)) openState.delete(id);
-      else openState.add(id);
-      renderRules();
-    }
-
-    function setAllRules(open) {
-      openState.clear();
-      if (open) RULES.forEach((r) => openState.add(r.id));
-      document.getElementById("rules-search").value = "";
-      renderRules();
-    }
-
+    function toggleRule(id) { openState.has(id) ? openState.delete(id) : openState.add(id); renderRules(); }
+    function setAllRules(open) { openState.clear(); if (open) RULES.forEach((r) => openState.add(r.id)); document.getElementById("rules-search").value = ""; renderRules(); }
     renderRules();
   </script>
 </body>
