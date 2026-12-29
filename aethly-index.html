@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aethly</title>
+  <style>
+    :root {
+      --scroll-dark: 0;
+      --gold-light: #ffe9a3;
+      --gold-mid: #e09b1e;
+      --gold-dark: #7c4707;
+      --nav-bg: rgba(8, 13, 18, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: #161822;
+      background: linear-gradient(
+        180deg,
+        #f4eee4 0%,
+        #dfd6c7 24%,
+        #636675 55%,
+        #191e2e 80%,
+        #070910 100%
+      );
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .scroll-veil {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 232, 166, 0.22), transparent 55%),
+        rgba(6, 8, 14, calc(var(--scroll-dark) * 0.72));
+      transition: background 0.15s linear;
+    }
+
+    /* Top Nav im Stil der Referenz */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(224, 155, 30, 0.22);
+    }
+
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 10px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #f8fafc;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 1rem;
+    }
+
+    .brand-mini-coin {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 214, 110, 0.65);
+      box-shadow: 0 0 14px rgba(224, 155, 30, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-mini-coin img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: rgba(241, 245, 249, 0.86);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-cta {
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #f3c652, #c97d10);
+      color: #111318 !important;
+      font-weight: 800 !important;
+      box-shadow: 0 6px 18px rgba(224, 155, 30, 0.28);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.66) saturate(1.12);
+      z-index: 0;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(10, 16, 22, 0.42) 0%,
+        rgba(12, 16, 28, 0.62) 60%,
+        rgba(7, 9, 16, 0.92) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1040px;
+      padding: 46px 20px;
+    }
+
+    /* Interaktive 3D-Münze (Gold vorne, Schwarz hinten) */
+    .coin-scene {
+      display: inline-grid;
+      place-items: center;
+      width: 184px;
+      height: 184px;
+      margin: 0 auto 22px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      perspective: 1000px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .coin {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.95s cubic-bezier(0.2, 0.85, 0.25, 1);
+    }
+
+    .coin-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .coin-face--front {
+      background: radial-gradient(circle at 30% 25%, #ffe9a3, #d97706 70%, #6b3b06);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.58),
+        0 0 36px rgba(243, 198, 82, 0.28),
+        inset 0 0 0 3px rgba(255, 236, 179, 0.55);
+    }
+
+    .coin-face--back {
+      transform: rotateY(180deg);
+      background: #050608;
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.78),
+        0 0 28px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 2px rgba(224, 155, 30, 0.35);
+    }
+
+    .coin-face img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .coin-hint {
+      display: block;
+      margin: -8px auto 26px;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 226, 150, 0.82);
+    }
+
+    .hero-title {
+      font-size: clamp(2.6rem, 6.5vw, 4.6rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      background: linear-gradient(180deg, #fff2bf 0%, #eab338 52%, #9a5b0a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.65));
+    }
+
+    /* Fetter Timer in Gold */
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(84px, 195px));
+      gap: 16px;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .timer-cell {
+      background: rgba(10, 13, 22, 0.72);
+      border: 1.5px solid rgba(243, 198, 82, 0.48);
+      box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.45),
+        inset 0 0 24px rgba(224, 155, 30, 0.12);
+      backdrop-filter: blur(12px);
+      border-radius: 18px;
+      padding: 24px 12px;
+    }
+
+    .timer-num {
+      font-size: clamp(2.5rem, 6.5vw, 4.9rem);
+      font-weight: 950;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+      background: linear-gradient(180deg, #fff4c7 0%, #f0b83a 55%, #a86209 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 14px rgba(224, 155, 30, 0.35));
+    }
+
+    .timer-label {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 225, 148, 0.85);
+    }
+
+    /* Sektionen */
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, calc(0.76 - var(--scroll-dark) * 0.58));
+      color: #161822;
+      border: 1px solid rgba(243, 198, 82, 0.24);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 34px;
+      transition: background 0.2s linear, color 0.2s linear;
+    }
+
+    body.is-dark .panel {
+      color: #eef1f8;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: clamp(1.45rem, 3vw, 2.1rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    /* Upload- & Bilder-Bereich */
+    .upload-toolbar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 0;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #121318;
+      background: linear-gradient(135deg, #ffe28a, #d97706);
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.28);
+    }
+
+    .btn-ghost {
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(217, 119, 6, 0.45);
+      background: rgba(15, 18, 30, 0.14);
+      color: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .dropzone {
+      border: 2px dashed rgba(217, 119, 6, 0.55);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 22px;
+      background: rgba(217, 119, 6, 0.06);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .dropzone.dragover {
+      background: rgba(217, 119, 6, 0.18);
+      border-color: #ffd166;
+    }
+
+    .dropzone p {
+      font-size: 0.94rem;
+      opacity: 0.88;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .media-card {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid rgba(243, 198, 82, 0.28);
+      background: rgba(12, 15, 26, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .media-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(180deg, transparent, rgba(6, 8, 14, 0.88));
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .media-remove {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(6, 8, 14, 0.78);
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .media-orb {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffd166, #d97706 62%, #312e81);
+      box-shadow: 0 0 28px rgba(217, 119, 6, 0.55);
+    }
+
+    /* Teaser */
+    .teaser-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .teaser-card {
+      border-radius: 18px;
+      padding: 22px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(217, 119, 6, 0.28);
+    }
+
+    .teaser-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #d97706;
+      margin-bottom: 8px;
+    }
+
+    /* Regelwerk */
+    .rules-list {
+      display: grid;
+      gap: 12px;
+      padding-left: 20px;
+      line-height: 1.65;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 12, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      border-radius: 16px;
+      border: 1px solid rgba(243, 198, 82, 0.35);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 56px 20px 88px;
+      color: rgba(238, 241, 248, 0.88);
+    }
+
+    .by-nox {
+      font-size: 1rem;
+      letter-spacing: 0.22em;
+      text-transform: lowercase;
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      .timer-grid {
+        grid-template-columns: repeat(2, minmax(125px, 1fr));
+      }
+      .nav-links {
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-veil" aria-hidden="true"></div>
+
+  <nav class="topbar" aria-label="Hauptnavigation">
+    <div class="topbar-inner">
+      <a class="brand-link" href="#top">
+        <span class="brand-mini-coin">
+          <img
+            src="./aifreeforever-image-1798573299500.jpg"
+            data-fallbacks="./logo.png,./assets/logo.png"
+            alt="Aethly Münze"
+            onerror="handleImgFallback(this, false, true)"
+          />
+        </span>
+        <span>Aethly</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#teaser">Teaser</a>
+        <a href="#galerie">Bilder</a>
+        <a href="#regelwerk">Regelwerk</a>
+        <a class="nav-cta" href="https://discord.gg/5utkCCeb8k" target="_blank" rel="noopener noreferrer">Discord</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <img
+      class="hero-bg"
+      src="./1368869-0636a4abf2eeb556f9a020335ee25497.webp"
+      data-fallbacks="./bg.png,./assets/bg.png"
+      alt=""
+      onerror="handleImgFallback(this, true)"
+    />
+    <div class="hero-scrim"></div>
+
+    <div class="hero-content">
+      <button class="coin-scene" id="aethly-coin" type="button" aria-label="Aethly Münze drehen">
+        <span class="coin" id="aethly-coin-inner">
+          <span class="coin-face coin-face--front">
+            <img
+              src="./aifreeforever-image-1798573299500.jpg"
+              data-fallbacks="./logo.png,./assets/logo.png"
+              alt="Aethly Goldmünze"
+              onerror="handleImgFallback(this, false, true)"
+            />
+          </span>
+          <span class="coin-face coin-face--back">
+            <img
+              src="./aifreeforever-image-1798573359072.jpg"
+              data-fallbacks="./coin_back.png,./assets/coin_back.png"
+              alt="Aethly Schwarze Münze"
+              onerror="handleImgFallback(this, false, true)"
+            />
+          </span>
+        </span>
+      </button>
+      <span class="coin-hint" id="coin-status">Klick auf die Münze zum Drehen</span>
+
+      <h1 class="hero-title">Aethly</h1>
+
+      <div class="timer-grid" aria-live="polite">
+        <div class="timer-cell">
+          <div class="timer-num" id="t-days">00</div>
+          <div class="timer-label">Tage</div>
+        </div>
+        <div class="timer-cell">
+          <div class="timer-num" id="t-hours">00</div>
+          <div class="timer-label">Std</div>
+        </div>
+        <div class="timer-cell">
+          <div class="timer-num" id="t-mins">00</div>
+          <div class="timer-label">Min</div>
+        </div>
+        <div class="timer-cell">
+          <div class="timer-num" id="t-secs">00</div>
+          <div class="timer-label">Sek</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="teaser">
+      <div class="panel">
+        <h2 class="section-title">Gems &amp; Legendaries</h2>
+        <div class="teaser-grid">
+          <div class="teaser-card">
+            <span class="teaser-tag">Kombi-Anreiz</span>
+            <h3>Gems</h3>
+            <p>Spürbare Macht im Alltag – bis sich ihre Signale plötzlich verzerren.</p>
+          </div>
+          <div class="teaser-card">
+            <span class="teaser-tag">Jagd &amp; Mythos</span>
+            <h3>Legendaries</h3>
+            <p>Versteckt in Ruinen, jenseits des End-Portals und tief in den Randzonen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galerie">
+      <div class="panel">
+        <div class="section-head">
+          <h2 class="section-title">Bilder &amp; Galerie</h2>
+          <div class="upload-toolbar">
+            <label class="btn-gold" for="image-upload">+ Bilder hinzufügen</label>
+            <input id="image-upload" type="file" accept="image/*" multiple hidden />
+            <button class="btn-ghost" type="button" id="clear-uploads">Eigene Uploads löschen</button>
+          </div>
+        </div>
+
+        <div class="dropzone" id="dropzone">
+          <p>Bilder hier hineinziehen oder über <strong>„Bilder hinzufügen“</strong> auswählen (werden lokal im Browser gespeichert).</p>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <div class="media-card" onclick="openLightbox(this)">
+            <img src="./gem_fire.png" data-fallbacks="./assets/gem_fire.png" alt="Fire Gem" onerror="handleImgFallback(this)" />
+            <div class="media-caption">Fire Gem</div>
+          </div>
+          <div class="media-card" onclick="openLightbox(this)">
+            <img src="./gem_astra.png" data-fallbacks="./assets/gem_astra.png" alt="Astra Gem" onerror="handleImgFallback(this)" />
+            <div class="media-caption">Astra Gem</div>
+          </div>
+          <div class="media-card" onclick="openLightbox(this)">
+            <img src="./waffe_1.png" data-fallbacks="./assets/waffe_1.png" alt="Waffe" onerror="handleImgFallback(this)" />
+            <div class="media-caption">Waffe</div>
+          </div>
+          <div class="media-card" onclick="openLightbox(this)">
+            <img src="./map_1.png" data-fallbacks="./assets/map_1.png" alt="Welt" onerror="handleImgFallback(this)" />
+            <div class="media-caption">Welt</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="regelwerk">
+      <div class="panel">
+        <h2 class="section-title">Regelwerk</h2>
+        <ol class="rules-list">
+          <li><strong>Geltungsbereich:</strong> Gilt auf dem Server Aethly sowie auf allen zugehörigen Kanälen.</li>
+          <li><strong>Spielprinzip:</strong> Kompetitives SMP mit erlaubtem PvP, Griefing, Raiding und Verrat – keine gebannten Items, solange keine Exploits genutzt werden.</li>
+          <li><strong>Hacks &amp; Cheats:</strong> Strikt verboten (Permabann + vollständiger Wipe).</li>
+          <li><strong>Bugs &amp; Exploits:</strong> Duplizierung, Out-of-Bounds, Chunk-Banning und Lag-Maschinen sind verboten; Bugs sofort melden.</li>
+          <li><strong>Team-Haftung:</strong> Feste 2er-Teams tragen Mitverantwortung bei Verstößen und Mitwisserschaft.</li>
+          <li><strong>Umgang:</strong> Keine Beleidigungen, Mobbing, Diskriminierung, Doxxing, DDoS oder Spam.</li>
+          <li><strong>Accounts:</strong> Ein Account pro Person; Zweitaccounts und Bannumgehung sind untersagt.</li>
+          <li><strong>Leitung:</strong> Entscheidungen des Teams sind bindend; Einwände nur per Ticket oder DM.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="by-nox">-by nox</p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script>
+    // Zielzeitpunkt: nächster 5. Februar 20:00 Uhr (CET)
+    const TARGET_MS = new Date("2027-02-05T20:00:00+01:00").getTime();
+
+    function pad(n) {
+      return String(Math.max(0, n)).padStart(2, "0");
+    }
+
+    function updateTimer() {
+      const diff = Math.max(0, TARGET_MS - Date.now());
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+
+      document.getElementById("t-days").textContent = pad(days);
+      document.getElementById("t-hours").textContent = pad(hours);
+      document.getElementById("t-mins").textContent = pad(mins);
+      document.getElementById("t-secs").textContent = pad(secs);
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    // 3D-Münzen-Spin (Gold <-> Schwarz)
+    (() => {
+      const scene = document.getElementById("aethly-coin");
+      const coin = document.getElementById("aethly-coin-inner");
+      const status = document.getElementById("coin-status");
+      if (!scene || !coin) return;
+
+      let currentDeg = 0;
+      let spinning = false;
+
+      scene.addEventListener("click", () => {
+        if (spinning) return;
+        spinning = true;
+
+        const nextIsBlack = Math.random() < 0.5;
+        const extraTurns = (3 + Math.floor(Math.random() * 2)) * 360;
+        const targetParity = nextIsBlack ? 180 : 0;
+        const currentMod = ((currentDeg % 360) + 360) % 360;
+        const delta = (targetParity - currentMod + 360) % 360;
+
+        currentDeg += extraTurns + delta;
+        coin.style.transform = `rotateY(${currentDeg}deg)`;
+        if (status) {
+          status.textContent = nextIsBlack ? "Schwarze Seite – Aethly" : "Goldseite – Aethly";
+        }
+
+        setTimeout(() => {
+          spinning = false;
+        }, 980);
+      });
+    })();
+
+    // Scroll-Dunkelheit
+    function updateScrollDarkness() {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      document.documentElement.style.setProperty("--scroll-dark", ratio.toFixed(3));
+      document.body.classList.toggle("is-dark", ratio > 0.36);
+    }
+
+    window.addEventListener("scroll", updateScrollDarkness, { passive: true });
+    updateScrollDarkness();
+
+    // Bild-Fallback
+    function handleImgFallback(img, isBg = false, keepHidden = false) {
+      const queue = (img.dataset.fallbacks || "").split(",").map(s => s.trim()).filter(Boolean);
+      const idx = Number(img.dataset.fbIdx || 0);
+      if (idx < queue.length) {
+        img.dataset.fbIdx = String(idx + 1);
+        img.src = queue[idx];
+        return;
+      }
+      if (isBg || keepHidden) {
+        img.style.display = "none";
+        return;
+      }
+      img.remove();
+      const orb = document.createElement("div");
+      orb.className = "media-orb";
+      img.parentElement?.appendChild(orb);
+    }
+
+    // Eigene Bilder hinzufügen & lokal speichern
+    const STORAGE_KEY = "aethly_custom_images_v1";
+    const uploadInput = document.getElementById("image-upload");
+    const dropzone = document.getElementById("dropzone");
+    const galleryGrid = document.getElementById("gallery-grid");
+    const clearBtn = document.getElementById("clear-uploads");
+
+    function loadSavedImages() {
+      try {
+        const items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        items.forEach(item => appendUploadedCard(item.id, item.name, item.dataUrl));
+      } catch (_) {}
+    }
+
+    function saveUploadedImage(item) {
+      try {
+        const items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        items.unshift(item);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items.slice(0, 24)));
+      } catch (_) {}
+    }
+
+    function removeUploadedImage(id) {
+      try {
+        const items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").filter(i => i.id !== id);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch (_) {}
+    }
+
+    function appendUploadedCard(id, name, dataUrl) {
+      const card = document.createElement("div");
+      card.className = "media-card";
+      card.dataset.uploadId = id;
+      card.onclick = () => openLightbox(card);
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "media-remove";
+      btn.textContent = "×";
+      btn.title = "Bild entfernen";
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        removeUploadedImage(id);
+        card.remove();
+      };
+
+      const img = document.createElement("img");
+      img.src = dataUrl;
+      img.alt = name;
+
+      const cap = document.createElement("div");
+      cap.className = "media-caption";
+      cap.textContent = name;
+
+      card.append(btn, img, cap);
+      galleryGrid.prepend(card);
+    }
+
+    function handleFiles(fileList) {
+      Array.from(fileList || []).forEach(file => {
+        if (!file.type.startsWith("image/")) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const item = {
+            id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+            name: file.name,
+            dataUrl: String(reader.result)
+          };
+          saveUploadedImage(item);
+          appendUploadedCard(item.id, item.name, item.dataUrl);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    uploadInput?.addEventListener("change", (e) => {
+      handleFiles(e.target.files);
+      uploadInput.value = "";
+    });
+
+    ["dragenter", "dragover"].forEach(ev => {
+      dropzone?.addEventListener(ev, (e) => {
+        e.preventDefault();
+        dropzone.classList.add("dragover");
+      });
+    });
+
+    ["dragleave", "drop"].forEach(ev => {
+      dropzone?.addEventListener(ev, (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+      });
+    });
+
+    dropzone?.addEventListener("drop", (e) => {
+      handleFiles(e.dataTransfer?.files);
+    });
+
+    clearBtn?.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      document.querySelectorAll(".media-card[data-upload-id]").forEach(el => el.remove());
+    });
+
+    loadSavedImages();
+
+    // Lightbox
+    function openLightbox(card) {
+      const img = card.querySelector("img");
+      if (!img || !img.src) return;
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lightbox-img");
+      lbImg.src = img.src;
+      lbImg.alt = img.alt || "";
+      lb.classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+  </script>
+</body>
+</html>
