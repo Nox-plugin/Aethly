@@ -33,7 +33,7 @@ jobs:
             echo "Error: Neither index.html nor aethly-website.html found."
             exit 1
           fi
-          cp gem_*.png hero-shader.png dist/ 2>/dev/null || true
+          cp gem_*.png hero.png hero-shader.png 06a1377e-62aa-456f-97a7-0196b99137e1.* dist/ 2>/dev/null || true
           if [ -d "assets" ]; then
             cp -r assets dist/assets
           fi
