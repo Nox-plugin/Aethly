@@ -13,13 +13,15 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      /* Deutlich länger hell/beige oben, erst später dunkel/schwarz */
       background: linear-gradient(
         180deg,
-        #e9e3d7 0%,
-        #cfc7b8 14%,
-        #4a4743 26%,
-        #141419 38%,
-        #08080c 52%,
+        #f5f1e8 0%,
+        #ebe4d6 22%,
+        #d7cec0 38%,
+        #8e867c 54%,
+        #2b2a30 70%,
+        #0c0c11 84%,
         #08080c 100%
       );
       color: #f3f4f6;
@@ -27,20 +29,19 @@
       overflow-x: hidden;
     }
 
-    /* Optional: komplett helles Beige */
     body.beige-mode {
-      background: linear-gradient(180deg, #f6f1e7 0%, #ede5d6 55%, #e3d9c6 100%) !important;
+      background: linear-gradient(180deg, #f8f4ec 0%, #efe8da 55%, #e5dccb 100%) !important;
       color: #181613 !important;
     }
     body.beige-mode nav {
-      background: rgba(246, 241, 231, 0.88) !important;
+      background: rgba(248, 244, 236, 0.9) !important;
       border-bottom-color: rgba(24, 22, 19, 0.14) !important;
     }
     body.beige-mode nav a { color: #24201b !important; }
     body.beige-mode .mc-panel,
     body.beige-mode .glass-card,
     body.beige-mode .mc-panel-gold {
-      background: rgba(255, 252, 246, 0.9) !important;
+      background: rgba(255, 252, 246, 0.92) !important;
       border-color: rgba(24, 22, 19, 0.14) !important;
       color: #181613 !important;
     }
@@ -51,11 +52,10 @@
       color: #464037 !important;
     }
 
-    /* Hero: Bild klar sichtbar, unten weich ins Helle ausfaden */
     .hero-bg {
       position: relative;
       min-height: 100vh;
-      background-color: #0e0e13;
+      background-color: #14141a;
       overflow: hidden;
     }
     .hero-bg-img {
@@ -65,10 +65,10 @@
       height: 100%;
       object-fit: cover;
       object-position: center 45%;
-      filter: brightness(0.95) contrast(1.05) saturate(1.12);
+      filter: brightness(0.96) contrast(1.04) saturate(1.1);
       z-index: 0;
-      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0,0,0,0.45) 88%, transparent 100%);
-      mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0,0,0,0.45) 88%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, rgba(0,0,0,0.5) 90%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 72%, rgba(0,0,0,0.5) 90%, transparent 100%);
     }
     .hero-scrim {
       position: absolute;
@@ -76,10 +76,10 @@
       z-index: 1;
       background: linear-gradient(
         to bottom,
-        rgba(8, 8, 12, 0.22) 0%,
-        rgba(8, 8, 12, 0.08) 45%,
-        rgba(233, 227, 215, 0.32) 84%,
-        rgba(8, 8, 12, 0.92) 100%
+        rgba(8, 8, 12, 0.18) 0%,
+        rgba(8, 8, 12, 0.06) 52%,
+        rgba(245, 241, 232, 0.45) 88%,
+        rgba(235, 228, 214, 0.92) 100%
       );
     }
 
@@ -96,7 +96,7 @@
     }
 
     .mc-panel {
-      background: rgba(13, 14, 21, 0.76);
+      background: rgba(13, 14, 21, 0.78);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.14);
       transition: transform 0.3s ease, border-color 0.3s ease;
@@ -104,15 +104,15 @@
     .mc-panel:hover { transform: translateY(-2px); border-color: rgba(240, 184, 58, 0.5); }
 
     .mc-panel-gold {
-      background: rgba(15, 14, 21, 0.82);
+      background: rgba(15, 14, 21, 0.84);
       backdrop-filter: blur(14px);
       border: 1.5px solid rgba(240, 184, 58, 0.65);
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
     }
 
     .glass-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(14, 15, 22, 0.92) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(14, 15, 22, 0.92) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       transition: transform 0.3s ease, border-color 0.3s ease;
     }
     .glass-card:hover { transform: translateY(-3px); border-color: rgba(240, 184, 58, 0.55); }
@@ -125,6 +125,7 @@
     }
 
     .showcase-img-wrap {
+      position: relative;
       width: 100%;
       aspect-ratio: 16 / 10;
       border-radius: 0.9rem;
@@ -143,6 +144,22 @@
       padding: 0.5rem;
       background: #090a0f;
     }
+    .img-fallback-box {
+      display: none;
+      position: absolute;
+      inset: 0;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 1rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #fcd34d;
+      background: #0c0d13;
+    }
+    .showcase-img-wrap.is-broken .img-fallback-box { display: flex; }
+    .showcase-img-wrap.is-broken img { display: none; }
 
     .rule-body-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s ease; }
     .rule-card[data-open="true"] .rule-body-wrap { grid-template-rows: 1fr; }
@@ -154,19 +171,19 @@
   </style>
 </head>
 <body>
-  <nav id="top-nav" class="fixed top-0 left-0 right-0 z-50 bg-[#08080c]/75 text-gray-100 backdrop-blur-xl border-b border-white/10 transition-colors duration-300">
+  <nav id="top-nav" class="fixed top-0 left-0 right-0 z-50 bg-[#f5f1e8]/85 text-[#181613] backdrop-blur-xl border-b border-black/10 transition-colors duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-3">
       <a href="#top" class="font-bold tracking-wider text-sm flex items-center gap-2.5 shrink-0">
-        <span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>
+        <span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>
         <span>AETHLY</span>
       </a>
       <div class="flex items-center gap-3 sm:gap-5 text-xs font-semibold overflow-x-auto">
-        <a href="#willkommen" class="hover:text-amber-300 transition-colors whitespace-nowrap">Info</a>
-        <a href="#sperrliste" class="hover:text-amber-300 transition-colors whitespace-nowrap">Sperrliste</a>
-        <a href="#sneak-peaks" class="hover:text-amber-300 transition-colors whitespace-nowrap">Sneak Peaks</a>
-        <a href="#gems" class="hover:text-amber-300 transition-colors whitespace-nowrap">Gems</a>
-        <a href="#regelwerk" class="hover:text-amber-300 transition-colors whitespace-nowrap">Regelwerk</a>
-        <button id="theme-toggle" type="button" onclick="toggleBeigeMode()" class="px-3 py-1 rounded-md border border-amber-400/40 bg-amber-500/15 text-amber-300 font-bold whitespace-nowrap cursor-pointer">Beige</button>
+        <a href="#willkommen" class="hover:text-amber-500 transition-colors whitespace-nowrap">Info</a>
+        <a href="#sperrliste" class="hover:text-amber-500 transition-colors whitespace-nowrap">Sperrliste</a>
+        <a href="#sneak-peaks" class="hover:text-amber-500 transition-colors whitespace-nowrap">Sneak Peaks</a>
+        <a href="#gems" class="hover:text-amber-500 transition-colors whitespace-nowrap">Gems</a>
+        <a href="#regelwerk" class="hover:text-amber-500 transition-colors whitespace-nowrap">Regelwerk</a>
+        <button id="theme-toggle" type="button" onclick="toggleBeigeMode()" class="px-3 py-1 rounded-md border border-amber-500/40 bg-amber-500/15 text-amber-600 font-bold whitespace-nowrap cursor-pointer">Beige</button>
         <a href="https://chat.whatsapp.com/B71RFTE59hm0MdytmOZZJj" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-md bg-amber-500 hover:bg-amber-400 text-black font-bold whitespace-nowrap">Gruppe</a>
       </div>
     </div>
@@ -207,7 +224,7 @@
     </div>
   </header>
 
-  <section id="willkommen" class="max-w-6xl mx-auto px-4 sm:px-8 pt-6 pb-14 w-full">
+  <section id="willkommen" class="max-w-6xl mx-auto px-4 sm:px-8 pt-8 pb-14 w-full">
     <div class="glass-card rounded-2xl p-6 sm:p-8 border border-amber-400/25">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-5 mb-6">
         <div>
@@ -319,9 +336,13 @@
     ];
 
     function handleImgFallback(img, base, ext) {
-      if (img.dataset.retried) return;
-      img.dataset.retried = "1";
-      img.src = `./${base}.${ext === "png" ? "jpg" : "png"}`;
+      if (!img.dataset.retried) {
+        img.dataset.retried = "1";
+        img.src = `./${base}.${ext === "png" ? "jpg" : "png"}`;
+        return;
+      }
+      const wrap = img.closest(".showcase-img-wrap");
+      if (wrap) wrap.classList.add("is-broken");
     }
 
     function getSrc(item) {
@@ -337,11 +358,18 @@
         const badgeClass = isLeg
           ? "bg-amber-500/20 text-amber-300 border-amber-400/40"
           : "bg-white/10 text-gray-200 border-white/15";
-        const fallbackAttr = item.base ? `onerror="handleImgFallback(this, '${item.base}', '${item.ext}')"` : "";
+        const fallbackAttr = item.base
+          ? `onerror="handleImgFallback(this, '${item.base}', '${item.ext}')"`
+          : `onerror="this.closest('.showcase-img-wrap')?.classList.add('is-broken')"`;
+        const label = item.file || `${item.base}.png / .jpg`;
         return `
           <article class="glass-card rounded-2xl p-4 sm:p-5 cursor-pointer ${item.wide ? "lg:col-span-2" : ""}" onclick="openLightbox(${i})">
             <div class="showcase-img-wrap ${item.isGem ? "gem-wrap" : ""}">
               <img src="${getSrc(item)}" alt="${item.title}" ${fallbackAttr} />
+              <div class="img-fallback-box">
+                <strong>Nicht im Pages-Deploy gefunden</strong>
+                <span>${label}</span>
+              </div>
             </div>
             <div class="mt-4 flex items-center justify-between gap-2">
               <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded border ${badgeClass}">${item.category}</span>
@@ -400,6 +428,15 @@
     });
 
     function toggleBeigeMode() { document.body.classList.toggle("beige-mode"); }
+
+    const topNav = document.getElementById("top-nav");
+    window.addEventListener("scroll", () => {
+      if (document.body.classList.contains("beige-mode")) return;
+      const dark = window.scrollY > 1450;
+      topNav.className = dark
+        ? "fixed top-0 left-0 right-0 z-50 bg-[#08080c]/85 text-gray-100 backdrop-blur-xl border-b border-white/10 transition-colors duration-300"
+        : "fixed top-0 left-0 right-0 z-50 bg-[#f5f1e8]/85 text-[#181613] backdrop-blur-xl border-b border-black/10 transition-colors duration-300";
+    }, { passive: true });
 
     const RULES = [
       { id: "p1", title: "§ 1 Geltungsbereich & Grundsatz", body: "<p>Dieses Regelwerk gilt ausnahmslos für alle Spieler auf <strong>Aethly</strong>.</p>" },
