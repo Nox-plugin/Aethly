@@ -197,7 +197,7 @@
       <div id="teaser" class="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-4xl w-full text-left">
         <article class="mc-panel rounded-xl px-4 py-3.5"><span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Alltag &amp; Meta</span><h2 class="text-base font-bold text-white mt-0.5">Gems</h2><p class="text-gray-300 text-xs mt-1">Direkte Macht im Kampf – bis sich Signale drehen.</p></article>
         <article class="mc-panel rounded-xl px-4 py-3.5"><span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Jagd &amp; Mythos</span><h2 class="text-base font-bold text-white mt-0.5">Legendaries</h2><p class="text-gray-300 text-xs mt-1">Versteckt in Ruinen, jenseits des Ends &amp; Randzonen.</p></article>
-        <article class="mc-panel rounded-xl px-4 py-3.5"><span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Der Anreiz</span><h2 class="text-base font-bold text-white mt-0.5">Die Kombi</h2><p class="text-gray-300 text-xs mt-1">Gems plus Legendaries kippen jedes 2er-Duell.</p></article>
+        <article class="mc-panel rounded-xl px-4 py-3.5"><span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Der Anreiz</span><h2 class="text-base font-bold text-white mt-0.5">Die Kombi</h2><p class="text-gray-300 text-xs mt-1">Gems plus Legendaries kippen jedes Solo-Duell.</p></article>
       </div>
     </div>
   </header>
@@ -208,6 +208,9 @@
     <div class="text-center mb-8">
       <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Regeln</span>
       <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-1">Offizielles Regelwerk des Projekts „Aethly“</h2>
+      <p class="text-gray-300 mt-3 text-sm sm:text-base max-w-2xl mx-auto">
+        Gültig für alle Teilnehmerinnen und Teilnehmer, Teammitglieder und Gäste. Mit dem Betreten des Servers werden diese Regeln vorbehaltlos anerkannt.
+      </p>
     </div>
     <div class="flex flex-col sm:flex-row gap-3 mb-6">
       <input id="rules-search" type="search" oninput="renderRules()" placeholder="Nach Begriff suchen…" class="flex-1 px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400/60 transition-colors" />
@@ -217,7 +220,7 @@
       </div>
     </div>
     <div id="rules-container" class="space-y-3"></div>
-    <p class="mt-8 text-right text-sm font-semibold text-amber-400">-by nox</p>
+    <p class="mt-8 text-right text-sm font-semibold text-amber-400">- By noyxr</p>
   </main>
 
   <script>
@@ -237,19 +240,120 @@
     updateCountdown(); setInterval(updateCountdown, 1000);
 
     const RULES = [
-      { id: "p1", title: "§ 1 Geltungsbereich & Grundsatz", body: "<p>Gilt für alle Spieler auf <strong>Aethly</strong>. Umgehungen sind verboten.</p>" },
-      { id: "p2", title: "§ 2 Spielprinzip & Erlaubte Handlungen", body: "<p>PvP, Raiding, Griefing und Täuschung sind im Rahmen des Spiels erlaubt.</p>" },
-      { id: "p3", title: "§ 3 Hacks, Cheats & unerlaubte Mods", body: "<p>Combat-, Movement- und Render-Hacks führen zu permanentem Bann und Wipe.</p>" },
-      { id: "p4", title: "§ 4 Bugs, Glitches & Exploits", body: "<p>Duplizieren, Out-of-Bounds und Lag-Maschinen sind verboten.</p>" },
-      { id: "p5", title: "§ 5 Team-Haftung & Mitwisserschaft", body: "<p>Feste 2er-Teams: Bei Verstößen drohen Kontrollen, Clear und Bann.</p>" },
-      { id: "p6", title: "§ 6 Respektvoller Umgang", body: "<p>Kein Doxxing, keine DDoS-Angriffe, kein Hass oder Spam.</p>" },
-      { id: "p7", title: "§ 7 Accounts & Bannumgehung", body: "<p>Zweitaccounts und Bannumgehung führen zu Account- und IP-Sperre.</p>" },
-      { id: "p8", title: "§ 8 Durchsetzung", body: "<p>Die Leitung entscheidet verbindlich.</p>" }
+      {
+        id: "p1",
+        title: "§ 1 Geltungsbereich & Grundsatz",
+        body: `
+          <p>Dieses Regelwerk gilt ausnahmslos für alle Spieler auf dem Minecraft-Server <strong>Aethly</strong> sowie auf allen zugehörigen Kommunikationsplattformen.</p>
+          <ul class="list-disc pl-5 space-y-1.5 mt-3">
+            <li><strong>Umgehungsverbot:</strong> Es ist strengstens untersagt, Regeln durch Wortklauberei, technische Grauzonen oder bewusste Missinterpretationen zu umgehen. Entscheidend ist nicht nur der exakte Wortlaut, sondern der Sinn und Zweck der jeweiligen Regel. Das Ausnutzen von nicht explizit genannten Lücken im Regelwerk wird genauso geahndet wie ein direkter Regelverstoß.</li>
+            <li><strong>Unwissenheit schützt vor Strafe nicht:</strong> Jeder Spieler ist selbst dafür verantwortlich, sich über das Regelwerk und eventuelle Änderungen auf dem Laufenden zu halten.</li>
+          </ul>
+        `
+      },
+      {
+        id: "p2",
+        title: "§ 2 Spielprinzip & Erlaubte Handlungen",
+        body: `
+          <p>Das Projekt „Aethly“ ist ein kompetitives Solo-Survival-Projekt mit Gems und Legendaries. Feste Teams sind nicht vorgesehen. Folgende Handlungen sind ausdrücklich erlaubt:</p>
+          <ul class="list-disc pl-5 space-y-1.5 mt-3">
+            <li><strong>PvP:</strong> Das Bekämpfen und Töten anderer Spieler ist ohne vorherige Ankündigung zulässig.</li>
+            <li><strong>Griefing &amp; Raiding:</strong> Das Zerstören, Plündern und Verwüsten fremder Basen, Farmen und Bauwerke ist fester Bestandteil des Spielprinzips und jederzeit erlaubt.</li>
+            <li><strong>Täuschung &amp; Verrat:</strong> Spielinterne Intrigen, Fallen und taktische Täuschungen sind gestattet, sofern sie keine externen Regeln brechen.</li>
+            <li><strong>Gems &amp; Legendaries:</strong> Das Nutzen von Gems sowie das Erbeuten, Handeln und Verlieren von Legendaries im Rahmen der regulären Spielmechaniken sind ausdrücklich Teil des Projekts.</li>
+          </ul>
+        `
+      },
+      {
+        id: "p3",
+        title: "§ 3 Verbot von Hacks, Cheats & unerlaubten Modifikationen",
+        body: `
+          <p>Jegliche Nutzung von Software, Modifikationen, Ressource-Packs oder Hardware-Hilfsmitteln, die einen unfairen Vorteil gegenüber einem regulären Vanilla-Spieler verschaffen, ist strikt verboten.<br>Dies umfasst insbesondere, aber nicht abschließend:</p>
+          <ul class="list-disc pl-5 space-y-1.5 mt-3">
+            <li><strong>Combat-Hacks:</strong> KillAura, Reach, Velocity/Anti-Knockback, AutoClicker, AimAssist, TriggerBot, Hitbox-Erweiterungen, Crystal/Anchor-Macros.</li>
+            <li><strong>Movement-Hacks:</strong> Fly, Speed, Jesus, Spider, NoFall, Step, Blink, Timer.</li>
+            <li><strong>Render- &amp; Info-Vorteile:</strong> X-Ray, ESP, Tracers, CaveFinder, Fullbright, Freecam, Health-Indicators, Radar/Minimap mit Spieleranzeige.</li>
+            <li><strong>Beweislast &amp; Verweigerung:</strong> Die Serverleitung behält sich das Recht vor, Spieler bei begründetem Verdacht einer Hack-Kontrolle zu unterziehen. Das Verlassen des Servers, Löschen von Dateien oder Verweigern der Kontrolle wird als Schuldeingeständnis gewertet.</li>
+            <li><strong>Strafmaß:</strong>
+              <ul class="list-disc pl-5 space-y-1 mt-1.5">
+                <li><strong>1. Verstoß:</strong> 1-wöchiger Bann sowie vollständiger Wipe des Inventars, der Enderchest, aller Basen, Statistiken sowie der Gems und Legendaries.</li>
+                <li><strong>2. Verstoß:</strong> Permanenter Ausschluss vom Server sowie erneuter vollständiger Wipe des Inventars, der Enderchest, aller Basen, Statistiken sowie der Gems und Legendaries.</li>
+              </ul>
+            </li>
+          </ul>
+        `
+      },
+      {
+        id: "p4",
+        title: "§ 4 Verbot von Bugs, Glitches & Exploits (inkl. Gems & Legendaries)",
+        body: `
+          <p>Das bewusste Ausnutzen von Spielfehlern, Server-Lags, Plugin-Fehlern oder Mechaniken, die nicht vom Entwicklerteam beabsichtigt sind, ist verboten.<br>Darunter fallen unter anderem:</p>
+          <ul class="list-disc pl-5 space-y-1.5 mt-3">
+            <li><strong>Duplizierung:</strong> Jegliche Art der Gegenstands-, Block-, Gem- oder Legendary-Vervielfältigung.</li>
+            <li><strong>Gem- &amp; Legendary-Exploits:</strong> Das Umgehen von Cooldowns, Fähigkeiten-Limits oder das gezielte Bug-Using mit Effekten von Gems und Legendaries (sowie das Umgehen von Verlust-Mechaniken bei Legendaries).</li>
+            <li><strong>Out-of-Bounds &amp; Glitches:</strong> Das Durchdringen von Wänden, Bedrock oder Barrieren sowie Chunk-Banning/Lag-Maschinen.</li>
+            <li><strong>Meldepflicht:</strong> Entdeckte Bugs oder Exploits sind unverzüglich und vertraulich einem Teammitglied zu melden. Das Verschweigen oder Weitergeben an Dritte ist strafbar.</li>
+            <li><strong>Strafmaß:</strong> Je nach Schweregrad und entstandener Bereicherung: Vollständige Konfiszierung aller unrechtmäßig erlangten Items, Gems, Legendaries und Vorteile + temporärer Bann bis hin zum permanenten Bann.</li>
+          </ul>
+        `
+      },
+      {
+        id: "p5",
+        title: "§ 5 Mitwisserschaft & unfairer Profit (Gems & Legendaries)",
+        body: `
+          <p>Da es auf Aethly keine festen Teams gibt, gilt die Eigenverantwortung jedes einzelnen Spielers. Wer dennoch von Regelverstößen anderer profitiert oder diese deckt, macht sich mitschuldig.<br>Wird ein Spieler des Hackens, Cheatens oder schwerwiegenden Exploiting überführt, treten folgende Maßnahmen in Kraft:</p>
+          <ol class="list-decimal pl-5 space-y-2 mt-3">
+            <li><strong>Gegen den Täter:</strong> Beim 1. Verstoß sofortiger vollständiger Clear (inkl. aller Gems und Legendaries) sowie ein 1-wöchiger Bann. Beim 2. Verstoß erneuter vollständiger Clear sowie ein permanenter Bann.</li>
+            <li><strong>Gegen Mitwisser / Profiteure:</strong>
+              <ul class="list-disc pl-5 space-y-1 mt-1.5">
+                <li><strong>Sofortige Hack-Kontrolle:</strong> Spieler, die nachweislich eng mit dem Täter interagiert oder gehandelt haben, können auf unerlaubte Modifikationen, Logs und Verbindungen überprüft werden.</li>
+                <li><strong>Status „Unter Beobachtung“:</strong> Bei begründetem Verdacht auf Duldung erfolgt selbst bei einem negativen Check eine verschärfte Beobachtung für mindestens 5 Tage.</li>
+                <li><strong>Mitwisserschaft &amp; Profit:</strong> Sollte sich herausstellen, dass ein Spieler von den Hacks oder Exploits wusste, diese geduldet oder direkt davon profitiert hat (z. B. durch das Annehmen ercheateter Items oder Legendaries), erfolgt ebenfalls die Konfiszierung der Vorteile bis hin zum vollständigen Clear sowie ein temporärer bis permanenter Bann.</li>
+              </ul>
+            </li>
+          </ol>
+          <ul class="list-disc pl-5 space-y-1.5 mt-3">
+            <li><strong>Pflicht zur Meldung:</strong> Wer bemerkt, dass ein anderer Spieler unerlaubte Mittel nutzt oder Gems/Legendaries über Exploits manipuliert, ist verpflichtet, dies sofort der Serverleitung zu melden. Erfolgt eine rechtzeitige, freiwillige Meldung, kann die Serverleitung von einer Bestrafung des meldenden Spielers absehen.</li>
+          </ul>
+        `
+      },
+      {
+        id: "p6",
+        title: "§ 6 Respektvoller Umgang & Sozialverhalten",
+        body: `
+          <p>Auch wenn im Spiel zerstört und gekämpft wird, gilt außerhalb des Spielprinzips ein Mindestmaß an Respekt. Es heißt: „Hart im Spiel, fair im Ton.“<br>Verboten sind:</p>
+          <ul class="list-disc pl-5 space-y-1.5 mt-3">
+            <li>Schwere Beleidigungen, Mobbing, Drohungen, Rassismus, Sexismus, Extremismus sowie jegliche Form von Diskriminierung.</li>
+            <li><strong>Doxxing &amp; Real-Life-Angriffe:</strong> Das Veröffentlichen oder Androhen von privaten Daten oder DDoS-Angriffe.</li>
+            <li><strong>Chat-Spam &amp; Werbung:</strong> Massives Spammen, übermäßiger Caps-Lock-Gebrauch oder Fremdwerbung für andere Server.</li>
+            <li><strong>Strafmaß:</strong> Bei leichtem Fehlverhalten: Verwarnung &amp; Mute. Bei schweren Beleidigungen: Temporärer Bann. Bei Doxxing, Rassismus oder DDoS-Drohungen: Sofortiger, permanenter Bann und ggf. rechtliche Schritte.</li>
+          </ul>
+        `
+      },
+      {
+        id: "p7",
+        title: "§ 7 Account-Sicherheit, Zweitaccounts & Bannumgehung",
+        body: `
+          <p>Jeder Spieler haftet uneingeschränkt für seinen eigenen Account. Ausreden wie „Mein Bruder/Freund hat an meinem PC gespielt“ oder „Ich wurde gehackt“ werden nicht anerkannt.</p>
+          <ul class="list-disc pl-5 space-y-1.5 mt-3">
+            <li><strong>Strikte Ein-Account-Pflicht:</strong> Die Nutzung von Zweitaccounts ist generell verboten und führt sofort zum Bann – völlig unabhängig davon, ob der Hauptaccount aktiv gebannt ist oder nicht (insbesondere zum Farmen oder Lagern von Legendaries oder zum Ausnutzen von Gems). Ebenso ist jegliche Form von Bannumgehung untersagt.</li>
+            <li><strong>Strafmaß:</strong> Permanenter Ausschluss aller beteiligten Accounts sowie eine IP-Sperre.</li>
+          </ul>
+        `
+      },
+      {
+        id: "p8",
+        title: "§ 8 Durchsetzung & Ermessensspielraum der Leitung",
+        body: `
+          <p>Die Projektleitung behält sich das Hausrecht vor. Sie hat in nicht eindeutig geregelten Fällen oder bei extremem Fehlverhalten die alleinige Entscheidungsgewalt.</p>
+          <p class="mt-2">Entscheidungen des Teams sind während des laufenden Spielbetriebs zu akzeptieren. Einwände können sachlich per Ticket oder Direktnachricht eingereicht werden; öffentliches Diskutieren oder Hetzen gegen Entscheidungen führt zu weiteren Sanktionen.</p>
+        `
+      }
     ];
     const openState = new Set(["p1"]);
     function renderRules() {
       const q = (document.getElementById("rules-search").value || "").trim().toLowerCase();
-      const list = RULES.filter((r) => !q || `${r.title} ${r.body}`.toLowerCase().includes(q));
+      const list = RULES.filter((r) => !q || `${r.title} ${r.body.replace(/<[^>]+>/g, " ")}`.toLowerCase().includes(q));
       document.getElementById("rules-container").innerHTML = list.map((r) => {
         const open = q ? true : openState.has(r.id);
         return `<article class="glass-card rule-card rounded-2xl overflow-hidden" data-open="${open}">
@@ -259,7 +363,7 @@
           </button>
           <div class="rule-body-wrap">
             <div class="rule-body-inner">
-              <div class="px-6 pb-5 text-sm text-gray-200 border-t border-white/10 pt-4">${r.body}</div>
+              <div class="px-6 pb-5 text-sm text-gray-200 leading-relaxed border-t border-white/10 pt-4">${r.body}</div>
             </div>
           </div>
         </article>`;
