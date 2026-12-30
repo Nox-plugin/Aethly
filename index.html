@@ -8,7 +8,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root { --scroll-dark: 0; }
-    html { background-color: #f3ede2; color-scheme: light dark; }
+    html { background-color: #f8f6f2; color-scheme: light dark; }
     body {
       margin: 0;
       min-height: 100vh;
@@ -16,11 +16,12 @@
       flex-direction: column;
       background: linear-gradient(
         180deg,
-        #f7f3eb 0%,
-        #ebe4d5 16%,
-        #7f7870 34%,
-        #222126 54%,
-        #08080c 74%,
+        #ffffff 0%,
+        #f7f5f0 14%,
+        #ede7dc 24%,
+        #8a837a 39%,
+        #222126 57%,
+        #08080c 76%,
         #08080c 100%
       );
       color: #161513;
@@ -28,20 +29,19 @@
       overflow-x: hidden;
     }
 
-    /* Hell-Beige Modus (falls gewünscht oder als Fallback) */
     body.beige-mode {
       background: linear-gradient(180deg, #faf7f1 0%, #f1ebe0 50%, #e7dfd0 100%) !important;
       color: #1a1815 !important;
     }
     body.beige-mode nav {
-      background: rgba(250, 247, 241, 0.86) !important;
+      background: rgba(250, 247, 241, 0.88) !important;
       border-bottom-color: rgba(26, 24, 21, 0.12) !important;
     }
     body.beige-mode nav a { color: #2b2722 !important; }
     body.beige-mode .mc-panel,
     body.beige-mode .glass-card,
     body.beige-mode .mc-panel-gold {
-      background: rgba(255, 252, 247, 0.88) !important;
+      background: rgba(255, 252, 247, 0.9) !important;
       border-color: rgba(26, 24, 21, 0.14) !important;
       color: #1a1815 !important;
       box-shadow: 0 14px 34px -22px rgba(26, 24, 21, 0.25) !important;
@@ -54,20 +54,17 @@
     }
     body.beige-mode #rules-search,
     body.beige-mode .rule-btn-surface {
-      background: rgba(255, 255, 255, 0.78) !important;
+      background: rgba(255, 255, 255, 0.82) !important;
       color: #161412 !important;
       border-color: rgba(26, 24, 21, 0.18) !important;
     }
 
-    /* Dynamischer Farbwechsel beim Scrollen: oben helles Beige/Weiß, unten tiefes Schwarz */
-    body.is-dark-zone {
-      color: #f3f4f6;
-    }
+    body.is-dark-zone { color: #f3f4f6; }
 
     .hero-bg {
       position: relative;
       min-height: 100vh;
-      background-color: #f3ede2;
+      background-color: #ffffff;
       background-image: url("./hero.png");
       background-size: cover;
       background-position: center 48%;
@@ -81,32 +78,55 @@
       height: 100%;
       object-fit: cover;
       object-position: center 48%;
-      filter: brightness(0.92) contrast(1.04) saturate(1.1);
+      filter: brightness(0.95) contrast(1.03) saturate(1.08);
       z-index: 0;
-      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0,0,0,0.5) 82%, transparent 100%);
-      mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0,0,0,0.5) 82%, transparent 100%);
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.82) 0%,
+        #000000 28%,
+        #000000 58%,
+        rgba(0, 0, 0, 0.45) 78%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.82) 0%,
+        #000000 28%,
+        #000000 58%,
+        rgba(0, 0, 0, 0.45) 78%,
+        transparent 100%
+      );
     }
+    /* Smoother Übergang: Bild -> helles Weiß -> sanftes Dunkel */
     .hero-scrim {
       position: absolute;
       inset: 0;
       z-index: 1;
       background:
-        radial-gradient(ellipse at 50% 35%, rgba(255, 252, 245, 0.55), transparent 62%),
+        radial-gradient(ellipse at 50% 24%, rgba(255, 255, 255, 0.72), transparent 64%),
         linear-gradient(
           to bottom,
-          rgba(250, 247, 241, 0.68) 0%,
-          rgba(244, 239, 229, 0.35) 35%,
-          rgba(20, 20, 26, 0.45) 75%,
-          rgba(8, 8, 12, 0.96) 100%
+          rgba(255, 255, 255, 0.78) 0%,
+          rgba(255, 255, 255, 0.42) 22%,
+          rgba(255, 255, 255, 0.92) 66%,
+          rgba(244, 242, 238, 0.96) 76%,
+          rgba(32, 31, 38, 0.84) 90%,
+          #08080c 100%
         );
     }
 
     .section-blend {
       position: relative;
       z-index: 10;
-      height: 110px;
-      margin-top: -70px;
-      background: linear-gradient(to bottom, rgba(8, 8, 12, 0) 0%, rgba(8, 8, 12, 0.65) 60%, #08080c 100%);
+      height: 150px;
+      margin-top: -96px;
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.96) 0%,
+        rgba(246, 244, 240, 0.72) 26%,
+        rgba(24, 24, 30, 0.84) 68%,
+        #08080c 100%
+      );
       pointer-events: none;
     }
 
@@ -160,18 +180,49 @@
       aspect-ratio: 16 / 9;
       border-radius: 1rem;
       overflow: hidden;
-      background: radial-gradient(circle at center, rgba(240, 184, 58, 0.14), rgba(8, 8, 12, 0.95));
+      background: radial-gradient(circle at center, rgba(240, 184, 58, 0.12), rgba(8, 8, 12, 0.96));
       border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .showcase-img-wrap img {
+    .showcase-img-wrap img.fit-cover {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .showcase-img-wrap img.fit-gem {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 0.75rem;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
     .showcase-card:hover .showcase-img-wrap img {
       transform: scale(1.03);
+    }
+    .img-missing-note {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      padding: 1rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #fca5a5;
+      background: rgba(12, 13, 19, 0.92);
+    }
+    .showcase-img-wrap[data-missing="true"] .img-missing-note {
+      display: flex;
+    }
+    .showcase-img-wrap[data-missing="true"] img {
+      display: none;
     }
 
     .rule-body-wrap {
@@ -191,12 +242,11 @@
     }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
-    /* Lightbox / Swipe Modal */
     #lightbox[data-open="true"] { display: flex; }
   </style>
 </head>
 <body class="is-dark-zone">
-  <nav id="top-nav" class="fixed top-0 left-0 right-0 z-50 bg-[#faf7f1]/85 text-[#161513] backdrop-blur-xl border-b border-black/10 transition-colors duration-500">
+  <nav id="top-nav" class="fixed top-0 left-0 right-0 z-50 bg-white/90 text-[#161513] backdrop-blur-xl border-b border-black/10 transition-colors duration-500">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-3">
       <a href="#top" class="font-bold tracking-wider text-sm flex items-center gap-2.5 shrink-0">
         <img src="./server-icon.png" alt="Aethly Icon" class="w-6 h-6 rounded object-cover border border-amber-500/50" onerror="this.style.display='none'" />
@@ -346,7 +396,7 @@
     </div>
   </section>
 
-  <!-- Sneak Peaks (Vollbreite & anklickbar mit Swipe-Galerie) -->
+  <!-- Sneak Peaks -->
   <section id="sneak-peaks" class="max-w-7xl mx-auto px-4 sm:px-8 pt-4 pb-16 w-full reveal">
     <div class="text-center mb-8">
       <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Einblicke</span>
@@ -432,26 +482,28 @@
     }
     updateCountdown(); setInterval(updateCountdown, 1000);
 
-    // Fallback-Kandidaten falls ein Bild im Repo/Branch anders liegt (z. B. /Aethly/ oder ./public/)
     const BASE_PREFIXES = ["./", "../", "/Aethly/"];
     const GALLERY_ITEMS = [
-      { id: "paladins-axe", title: "Paladins axe", category: "Legendary", label: "Bild 1", desc: "Eines von mehreren Legendaries auf Aethly.", file: "44dba723-b21b-4126-9d0d-a27eb881e48a.jpg", section: "sneak" },
-      { id: "vulcan-crossbow", title: "Vulcan crossbow", category: "Legendary", label: "Bild 2", desc: "Eines von mehreren Legendaries auf Aethly.", file: "c7e9ef01-c354-4024-900e-0eef254c7f00.jpg", section: "sneak" },
-      { id: "midas-schwert", title: "Midas sein Schwert", category: "Custom Item", label: "Bild 3", desc: "Eines von vielen Custom Items im Projekt.", file: "085b7a66-3695-4839-9557-01b5e232bb5c.jpg", section: "sneak" },
-      { id: "scorching-ring", title: "Scorching ring", category: "Custom Item", label: "Bild 4", desc: "Eines von vielen Custom Items im Projekt.", file: "5bf09bec-ffe7-477b-a327-10be82cfb917.jpg", section: "sneak" },
-      { id: "time-keeper", title: "Time keeper", category: "Custom Item", label: "Bild 5", desc: "Eines von vielen Custom Items im Projekt.", file: "011e6df3-64d0-43cc-935a-4f0f9f9f0284.jpg", section: "sneak", wide: true },
-      { id: "gem-astra", title: "Astra", category: "Gem", label: "Gem", desc: "Himmels- & Signal-Gem für das Aethly-Meta.", file: "gem_astra.png", section: "gems" },
-      { id: "gem-speed", title: "Speed", category: "Gem", label: "Gem", desc: "Tempo-, Chase- & Repositioning-Gem im PvP.", file: "gem_speed.png", section: "gems" }
+      { id: "paladins-axe", title: "Paladins axe", category: "Legendary", desc: "Eines von mehreren Legendaries auf Aethly.", file: "44dba723-b21b-4126-9d0d-a27eb881e48a.png", section: "sneak", fit: "cover" },
+      { id: "vulcan-crossbow", title: "Vulcan crossbow", category: "Legendary", desc: "Eines von mehreren Legendaries auf Aethly.", file: "c7e9ef01-c354-4024-900e-0eef254c7f00.png", section: "sneak", fit: "cover" },
+      { id: "midas-schwert", title: "Midas sein Schwert", category: "Custom Item", desc: "Eines von vielen Custom Items im Projekt.", file: "085b7a66-3695-4839-9557-01b5e232bb5c.png", section: "sneak", fit: "cover" },
+      { id: "scorching-ring", title: "Scorching ring", category: "Custom Item", desc: "Eines von vielen Custom Items im Projekt.", file: "5bf09bec-ffe7-477b-a327-10be82cfb917.png", section: "sneak", fit: "cover" },
+      { id: "time-keeper", title: "Time keeper", category: "Custom Item", desc: "Eines von vielen Custom Items im Projekt.", file: "011e6df3-64d0-43cc-935a-4f0f9f9f0284.png", section: "sneak", wide: true, fit: "cover" },
+      { id: "gem-astra", title: "Astra", category: "Gem", desc: "Himmels- & Signal-Gem für das Aethly-Meta.", file: "gem_astra.png", section: "gems", fit: "gem" },
+      { id: "gem-speed", title: "Speed", category: "Gem", desc: "Tempo-, Chase- & Repositioning-Gem im PvP.", file: "gem_speed.png", section: "gems", fit: "gem" }
     ];
 
-    function attachSmartSrc(imgEl, filename) {
+    function attachSmartSrc(imgEl, filename, wrapEl) {
       let idx = 0;
       const tryNext = () => {
         if (idx >= BASE_PREFIXES.length) {
-          imgEl.dataset.failed = "1";
+          if (wrapEl) wrapEl.dataset.missing = "true";
           return;
         }
         imgEl.src = BASE_PREFIXES[idx++] + filename;
+      };
+      imgEl.onload = () => {
+        if (wrapEl) delete wrapEl.dataset.missing;
       };
       imgEl.onerror = tryNext;
       tryNext();
@@ -466,16 +518,18 @@
         const badgeClass = isLeg
           ? "bg-amber-500/20 text-amber-300 border-amber-400/40"
           : "bg-white/10 text-gray-200 border-white/15";
+        const fitClass = item.fit === "gem" ? "fit-gem" : "fit-cover";
         return `
           <article class="glass-card showcase-card rounded-2xl p-4 sm:p-5 cursor-pointer ${item.wide ? "lg:col-span-2" : ""}" onclick="openLightbox(${globalIdx})">
-            <div class="showcase-img-wrap">
-              <img data-file="${item.file}" alt="${item.title}" loading="lazy" />
+            <div class="showcase-img-wrap" data-wrap="${item.id}">
+              <img class="${fitClass}" data-file="${item.file}" alt="${item.title}" loading="lazy" />
+              <div class="img-missing-note">
+                <strong>Datei nicht im Deploy gefunden</strong>
+                <span>${item.file}</span>
+              </div>
             </div>
             <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded border ${badgeClass}">${item.category}</span>
-                <span class="text-xs text-gray-400">${item.label}</span>
-              </div>
+              <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded border ${badgeClass}">${item.category}</span>
               <span class="text-xs font-semibold text-amber-300">Vergrößern &amp; Swipen →</span>
             </div>
             <h3 class="text-xl sm:text-2xl font-bold text-white mt-2">${item.title}</h3>
@@ -493,7 +547,8 @@
         .join("");
 
       document.querySelectorAll("img[data-file]").forEach((img) => {
-        attachSmartSrc(img, img.dataset.file);
+        const wrapEl = img.closest(".showcase-img-wrap");
+        attachSmartSrc(img, img.dataset.file, wrapEl);
       });
     }
     renderGalleries();
@@ -504,7 +559,7 @@
       const item = GALLERY_ITEMS[currentSlide];
       const lb = document.getElementById("lightbox");
       const lbImg = document.getElementById("lb-img");
-      attachSmartSrc(lbImg, item.file);
+      attachSmartSrc(lbImg, item.file, null);
       lbImg.alt = item.title;
       document.getElementById("lb-badge").textContent = item.category;
       document.getElementById("lb-counter").textContent = `${currentSlide + 1} / ${GALLERY_ITEMS.length}`;
@@ -523,7 +578,6 @@
     function nextSlide() { openLightbox(currentSlide + 1); }
     function prevSlide() { openLightbox(currentSlide - 1); }
 
-    // Touch / Pointer Swipe im Lightbox
     let touchStartX = 0;
     const lbStage = document.getElementById("lb-stage");
     lbStage.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
@@ -545,14 +599,13 @@
       btn.textContent = document.body.classList.contains("beige-mode") ? "Scroll-Modus" : "Beige-Modus";
     }
 
-    // Navbar passt sich beim Scrollen an (oben helles Beige/Weiß, unten dunkel)
     const topNav = document.getElementById("top-nav");
     window.addEventListener("scroll", () => {
       if (document.body.classList.contains("beige-mode")) return;
-      const dark = window.scrollY > 360;
+      const dark = window.scrollY > 420;
       topNav.className = dark
         ? "fixed top-0 left-0 right-0 z-50 bg-[#08080c]/85 text-gray-100 backdrop-blur-xl border-b border-white/10 transition-colors duration-500"
-        : "fixed top-0 left-0 right-0 z-50 bg-[#faf7f1]/85 text-[#161513] backdrop-blur-xl border-b border-black/10 transition-colors duration-500";
+        : "fixed top-0 left-0 right-0 z-50 bg-white/90 text-[#161513] backdrop-blur-xl border-b border-black/10 transition-colors duration-500";
     }, { passive: true });
 
     const RULES = [
