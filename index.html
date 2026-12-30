@@ -7,8 +7,7 @@
   <meta name="theme-color" content="#e09b1e" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root { --scroll-dark: 0; }
-    html { background-color: #f8f6f2; color-scheme: light dark; }
+    html { background-color: #08080c; color-scheme: dark; }
     body {
       margin: 0;
       min-height: 100vh;
@@ -16,59 +15,47 @@
       flex-direction: column;
       background: linear-gradient(
         180deg,
-        #ffffff 0%,
-        #f7f5f0 14%,
-        #ede7dc 24%,
-        #8a837a 39%,
-        #222126 57%,
-        #08080c 76%,
+        #e9e3d7 0%,
+        #cfc7b8 14%,
+        #4a4743 26%,
+        #141419 38%,
+        #08080c 52%,
         #08080c 100%
       );
-      color: #161513;
+      color: #f3f4f6;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       overflow-x: hidden;
     }
 
+    /* Optional: komplett helles Beige */
     body.beige-mode {
-      background: linear-gradient(180deg, #faf7f1 0%, #f1ebe0 50%, #e7dfd0 100%) !important;
-      color: #1a1815 !important;
+      background: linear-gradient(180deg, #f6f1e7 0%, #ede5d6 55%, #e3d9c6 100%) !important;
+      color: #181613 !important;
     }
     body.beige-mode nav {
-      background: rgba(250, 247, 241, 0.88) !important;
-      border-bottom-color: rgba(26, 24, 21, 0.12) !important;
+      background: rgba(246, 241, 231, 0.88) !important;
+      border-bottom-color: rgba(24, 22, 19, 0.14) !important;
     }
-    body.beige-mode nav a { color: #2b2722 !important; }
+    body.beige-mode nav a { color: #24201b !important; }
     body.beige-mode .mc-panel,
     body.beige-mode .glass-card,
     body.beige-mode .mc-panel-gold {
-      background: rgba(255, 252, 247, 0.9) !important;
-      border-color: rgba(26, 24, 21, 0.14) !important;
-      color: #1a1815 !important;
-      box-shadow: 0 14px 34px -22px rgba(26, 24, 21, 0.25) !important;
+      background: rgba(255, 252, 246, 0.9) !important;
+      border-color: rgba(24, 22, 19, 0.14) !important;
+      color: #181613 !important;
     }
     body.beige-mode h1, body.beige-mode h2, body.beige-mode h3, body.beige-mode .text-white {
-      color: #161412 !important;
+      color: #141210 !important;
     }
     body.beige-mode .text-gray-200, body.beige-mode .text-gray-300 {
-      color: #454039 !important;
-    }
-    body.beige-mode #rules-search,
-    body.beige-mode .rule-btn-surface {
-      background: rgba(255, 255, 255, 0.82) !important;
-      color: #161412 !important;
-      border-color: rgba(26, 24, 21, 0.18) !important;
+      color: #464037 !important;
     }
 
-    body.is-dark-zone { color: #f3f4f6; }
-
+    /* Hero: Bild klar sichtbar, unten weich ins Helle ausfaden */
     .hero-bg {
       position: relative;
       min-height: 100vh;
-      background-color: #ffffff;
-      background-image: url("./hero.png");
-      background-size: cover;
-      background-position: center 48%;
-      background-repeat: no-repeat;
+      background-color: #0e0e13;
       overflow: hidden;
     }
     .hero-bg-img {
@@ -77,57 +64,23 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 48%;
-      filter: brightness(0.95) contrast(1.03) saturate(1.08);
+      object-position: center 45%;
+      filter: brightness(0.95) contrast(1.05) saturate(1.12);
       z-index: 0;
-      -webkit-mask-image: linear-gradient(
-        to bottom,
-        rgba(0, 0, 0, 0.82) 0%,
-        #000000 28%,
-        #000000 58%,
-        rgba(0, 0, 0, 0.45) 78%,
-        transparent 100%
-      );
-      mask-image: linear-gradient(
-        to bottom,
-        rgba(0, 0, 0, 0.82) 0%,
-        #000000 28%,
-        #000000 58%,
-        rgba(0, 0, 0, 0.45) 78%,
-        transparent 100%
-      );
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0,0,0,0.45) 88%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 68%, rgba(0,0,0,0.45) 88%, transparent 100%);
     }
-    /* Smoother Übergang: Bild -> helles Weiß -> sanftes Dunkel */
     .hero-scrim {
       position: absolute;
       inset: 0;
       z-index: 1;
-      background:
-        radial-gradient(ellipse at 50% 24%, rgba(255, 255, 255, 0.72), transparent 64%),
-        linear-gradient(
-          to bottom,
-          rgba(255, 255, 255, 0.78) 0%,
-          rgba(255, 255, 255, 0.42) 22%,
-          rgba(255, 255, 255, 0.92) 66%,
-          rgba(244, 242, 238, 0.96) 76%,
-          rgba(32, 31, 38, 0.84) 90%,
-          #08080c 100%
-        );
-    }
-
-    .section-blend {
-      position: relative;
-      z-index: 10;
-      height: 150px;
-      margin-top: -96px;
       background: linear-gradient(
         to bottom,
-        rgba(255, 255, 255, 0.96) 0%,
-        rgba(246, 244, 240, 0.72) 26%,
-        rgba(24, 24, 30, 0.84) 68%,
-        #08080c 100%
+        rgba(8, 8, 12, 0.22) 0%,
+        rgba(8, 8, 12, 0.08) 45%,
+        rgba(233, 227, 215, 0.32) 84%,
+        rgba(8, 8, 12, 0.92) 100%
       );
-      pointer-events: none;
     }
 
     .aethly-banner-title {
@@ -139,34 +92,31 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 6px 0 rgba(56, 26, 4, 0.92)) drop-shadow(0 18px 36px rgba(0, 0, 0, 0.55));
+      filter: drop-shadow(0 6px 0 rgba(56, 26, 4, 0.92)) drop-shadow(0 18px 36px rgba(0, 0, 0, 0.72));
     }
+
     .mc-panel {
-      background: rgba(13, 14, 21, 0.78);
-      backdrop-filter: blur(14px);
+      background: rgba(13, 14, 21, 0.76);
+      backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+      transition: transform 0.3s ease, border-color 0.3s ease;
     }
-    .mc-panel:hover {
-      transform: translateY(-3px);
-      border-color: rgba(240, 184, 58, 0.5);
-    }
+    .mc-panel:hover { transform: translateY(-2px); border-color: rgba(240, 184, 58, 0.5); }
+
     .mc-panel-gold {
-      background: rgba(15, 14, 21, 0.84);
-      backdrop-filter: blur(16px);
-      border: 1.5px solid rgba(240, 184, 58, 0.68);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      background: rgba(15, 14, 21, 0.82);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(240, 184, 58, 0.65);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
     }
+
     .glass-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(14, 15, 22, 0.92) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(14, 15, 22, 0.92) 100%);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.3s ease, border-color 0.3s ease;
     }
-    .glass-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(240, 184, 58, 0.55);
-      box-shadow: 0 20px 44px -20px rgba(240, 184, 58, 0.32);
-    }
+    .glass-card:hover { transform: translateY(-3px); border-color: rgba(240, 184, 58, 0.55); }
+
     .gold-text {
       background: linear-gradient(180deg, #fff4c7 0%, #f0b83a 58%, #a86209 100%);
       -webkit-background-clip: text;
@@ -175,92 +125,49 @@
     }
 
     .showcase-img-wrap {
-      position: relative;
       width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 1rem;
+      aspect-ratio: 16 / 10;
+      border-radius: 0.9rem;
       overflow: hidden;
-      background: radial-gradient(circle at center, rgba(240, 184, 58, 0.12), rgba(8, 8, 12, 0.96));
+      background: #0b0c12;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
-    .showcase-img-wrap img.fit-cover {
+    .showcase-img-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .showcase-img-wrap img.fit-gem {
-      width: 100%;
-      height: 100%;
+    .showcase-img-wrap.gem-wrap img {
       object-fit: contain;
-      padding: 0.75rem;
-      display: block;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .showcase-card:hover .showcase-img-wrap img {
-      transform: scale(1.03);
-    }
-    .img-missing-note {
-      position: absolute;
-      inset: 0;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.25rem;
-      padding: 1rem;
-      text-align: center;
-      font-size: 0.75rem;
-      color: #fca5a5;
-      background: rgba(12, 13, 19, 0.92);
-    }
-    .showcase-img-wrap[data-missing="true"] .img-missing-note {
-      display: flex;
-    }
-    .showcase-img-wrap[data-missing="true"] img {
-      display: none;
+      padding: 0.5rem;
+      background: #090a0f;
     }
 
-    .rule-body-wrap {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .rule-body-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s ease; }
     .rule-card[data-open="true"] .rule-body-wrap { grid-template-rows: 1fr; }
     .rule-body-inner { overflow: hidden; }
-    .rule-chevron { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .rule-chevron { transition: transform 0.25s ease; }
     .rule-card[data-open="true"] .rule-chevron { transform: rotate(180deg); }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
     #lightbox[data-open="true"] { display: flex; }
   </style>
 </head>
-<body class="is-dark-zone">
-  <nav id="top-nav" class="fixed top-0 left-0 right-0 z-50 bg-white/90 text-[#161513] backdrop-blur-xl border-b border-black/10 transition-colors duration-500">
+<body>
+  <nav id="top-nav" class="fixed top-0 left-0 right-0 z-50 bg-[#08080c]/75 text-gray-100 backdrop-blur-xl border-b border-white/10 transition-colors duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-3">
       <a href="#top" class="font-bold tracking-wider text-sm flex items-center gap-2.5 shrink-0">
-        <img src="./server-icon.png" alt="Aethly Icon" class="w-6 h-6 rounded object-cover border border-amber-500/50" onerror="this.style.display='none'" />
-        <span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>
+        <span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>
         <span>AETHLY</span>
       </a>
       <div class="flex items-center gap-3 sm:gap-5 text-xs font-semibold overflow-x-auto">
-        <a href="#willkommen" class="hover:text-amber-500 transition-colors whitespace-nowrap">Info</a>
-        <a href="#sperrliste" class="hover:text-amber-500 transition-colors whitespace-nowrap">Sperrliste</a>
-        <a href="#sneak-peaks" class="hover:text-amber-500 transition-colors whitespace-nowrap">Sneak Peaks</a>
-        <a href="#gems" class="hover:text-amber-500 transition-colors whitespace-nowrap">Gems</a>
-        <a href="#regelwerk" class="hover:text-amber-500 transition-colors whitespace-nowrap">Regelwerk</a>
-        <button id="theme-toggle" type="button" onclick="toggleBeigeMode()" class="px-3 py-1 rounded-md border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-500 font-bold transition-colors whitespace-nowrap cursor-pointer">Beige-Modus</button>
-        <a href="https://chat.whatsapp.com/B71RFTE59hm0MdytmOZZJj" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-md bg-amber-500 hover:bg-amber-400 text-black font-bold transition-colors whitespace-nowrap">Gruppe</a>
+        <a href="#willkommen" class="hover:text-amber-300 transition-colors whitespace-nowrap">Info</a>
+        <a href="#sperrliste" class="hover:text-amber-300 transition-colors whitespace-nowrap">Sperrliste</a>
+        <a href="#sneak-peaks" class="hover:text-amber-300 transition-colors whitespace-nowrap">Sneak Peaks</a>
+        <a href="#gems" class="hover:text-amber-300 transition-colors whitespace-nowrap">Gems</a>
+        <a href="#regelwerk" class="hover:text-amber-300 transition-colors whitespace-nowrap">Regelwerk</a>
+        <button id="theme-toggle" type="button" onclick="toggleBeigeMode()" class="px-3 py-1 rounded-md border border-amber-400/40 bg-amber-500/15 text-amber-300 font-bold whitespace-nowrap cursor-pointer">Beige</button>
+        <a href="https://chat.whatsapp.com/B71RFTE59hm0MdytmOZZJj" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-md bg-amber-500 hover:bg-amber-400 text-black font-bold whitespace-nowrap">Gruppe</a>
       </div>
     </div>
   </nav>
@@ -269,11 +176,11 @@
     <img src="./hero.png" alt="" aria-hidden="true" class="hero-bg-img" onerror="this.remove()" />
     <div class="hero-scrim"></div>
 
-    <div class="relative z-10 flex flex-col items-center max-w-6xl w-full reveal is-visible">
+    <div class="relative z-10 flex flex-col items-center max-w-6xl w-full">
       <h1 class="aethly-banner-title text-6xl sm:text-8xl md:text-9xl">Aethly</h1>
 
       <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
-        <a href="https://chat.whatsapp.com/B71RFTE59hm0MdytmOZZJj" target="_blank" rel="noopener noreferrer" class="px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-black text-xs font-extrabold uppercase transition-colors duration-300">Gruppe beitreten</a>
+        <a href="https://chat.whatsapp.com/B71RFTE59hm0MdytmOZZJj" target="_blank" rel="noopener noreferrer" class="px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-black text-xs font-extrabold uppercase">Gruppe beitreten</a>
         <a href="#willkommen" class="px-4 py-2 rounded-lg mc-panel text-xs font-semibold text-gray-100">Projekt-Info</a>
         <a href="#sperrliste" class="px-4 py-2 rounded-lg mc-panel text-xs font-semibold text-red-200 border-red-400/30">Sperrliste</a>
         <a href="#sneak-peaks" class="px-4 py-2 rounded-lg mc-panel text-xs font-semibold text-amber-200">Sneak Peaks</a>
@@ -300,150 +207,72 @@
     </div>
   </header>
 
-  <div class="section-blend" aria-hidden="true"></div>
-
-  <!-- Willkommen & Projekt-Infos -->
-  <section id="willkommen" class="max-w-6xl mx-auto px-4 sm:px-8 pt-4 pb-16 w-full reveal">
+  <section id="willkommen" class="max-w-6xl mx-auto px-4 sm:px-8 pt-6 pb-14 w-full">
     <div class="glass-card rounded-2xl p-6 sm:p-8 border border-amber-400/25">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-5 mb-6">
         <div>
           <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Über das Projekt</span>
           <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Willkommen auf Aethly</h2>
         </div>
-        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/35 self-start sm:self-auto">
-          WhatsApp-Community &amp; SMP
-        </span>
+        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/35 self-start sm:self-auto">WhatsApp-Community &amp; SMP</span>
       </div>
-
       <p class="text-gray-200 text-sm sm:text-base leading-relaxed mb-6">
-        <strong>Aethly</strong> ist eine WhatsApp-Community und ein kompetitives SMP mit eigener Identität, Custom-Systemen und regelmäßigen Community-Events – gebaut für Sessions, die nicht nach drei Tagen einschlafen.
+        <strong>Aethly</strong> ist eine WhatsApp-Community und ein kompetitives SMP mit eigener Identität, Custom-Systemen und regelmäßigen Community-Events.
       </p>
-
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-        <article class="mc-panel rounded-xl p-4">
-          <h3 class="font-bold text-amber-300">Welt &amp; Meta</h3>
-          <p class="text-gray-200 mt-1.5 leading-relaxed">Eine custom generierte Map mit Altar- und Bliss-Mechaniken, Legendaries sowie selbst gecodeten Items.</p>
-        </article>
-
-        <article class="mc-panel rounded-xl p-4">
-          <h3 class="font-bold text-amber-300">Fairer Start</h3>
-          <p class="text-gray-200 mt-1.5 leading-relaxed">Zum Beginn ist PvP freitags und samstags bis 15:00 Uhr deaktiviert, damit alle sauber reinkommen.</p>
-        </article>
-
-        <article class="mc-panel rounded-xl p-4">
-          <h3 class="font-bold text-amber-300">Die Jagd nach den Legendaries</h3>
-          <p class="text-gray-200 mt-1.5 leading-relaxed">Zum Start warten Legendaries (darunter eigene Kreationen) versteckt in der Welt – markiert durch Beacons, die per WorldGuard vor dem Abbauen geschützt sind. Alle 5 Tage folgen neue Wellen.</p>
-        </article>
-
-        <article class="mc-panel rounded-xl p-4">
-          <h3 class="font-bold text-amber-300">Das End</h3>
-          <p class="text-gray-200 mt-1.5 leading-relaxed">Am <strong class="text-white">13.02. um 19:00 Uhr</strong> findet das End statt.</p>
-        </article>
-
-        <article class="mc-panel rounded-xl p-4 md:col-span-2">
-          <h3 class="font-bold text-amber-300">Wöchentliche Party-Events</h3>
-          <p class="text-gray-200 mt-1.5 leading-relaxed">
-            1–2 Mal pro Woche wechselt der Fokus auf einen separaten Event-Server (Ankündigung 2 Tage vorher inklusive Preis, Spielmodus bleibt geheim). Mit dabei sind Formate wie Gartic Phone, GeoGuessr, Dress to Impress oder Trivia – mit eindeutigem Ingame-Namen, strenger Anti-Troll-Regel und Gewinnen wie Gem Upgrader, Trader, Repair Kits oder seltenem Einfluss auf das nächste Legendary.
-          </p>
-        </article>
-      </div>
-
-      <div class="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <p class="text-xs sm:text-sm text-gray-300">
-          Alle genauen Infos, den Join-Ablauf und aktuelle Ankündigungen findest du in der Gruppe.
-        </p>
-        <a href="https://chat.whatsapp.com/B71RFTE59hm0MdytmOZZJj" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-black text-xs font-extrabold uppercase transition-colors shrink-0 text-center">
-          Zur Gruppe
-        </a>
+        <article class="mc-panel rounded-xl p-4"><h3 class="font-bold text-amber-300">Welt &amp; Meta</h3><p class="text-gray-200 mt-1.5">Custom generierte Map mit Altar- und Bliss-Mechaniken, Legendaries sowie selbst gecodeten Items.</p></article>
+        <article class="mc-panel rounded-xl p-4"><h3 class="font-bold text-amber-300">Fairer Start</h3><p class="text-gray-200 mt-1.5">Zum Beginn ist PvP freitags und samstags bis 15:00 Uhr deaktiviert.</p></article>
+        <article class="mc-panel rounded-xl p-4"><h3 class="font-bold text-amber-300">Die Jagd nach den Legendaries</h3><p class="text-gray-200 mt-1.5">Legendaries liegen versteckt in der Welt (per WorldGuard geschützt). Alle 5 Tage folgen neue Wellen.</p></article>
+        <article class="mc-panel rounded-xl p-4"><h3 class="font-bold text-amber-300">Das End</h3><p class="text-gray-200 mt-1.5">Am <strong class="text-white">13.02. um 19:00 Uhr</strong> findet das End statt.</p></article>
       </div>
     </div>
   </section>
 
-  <!-- Banned Items / Sperrliste -->
-  <section id="sperrliste" class="max-w-6xl mx-auto px-4 sm:px-8 pt-2 pb-16 w-full reveal">
+  <section id="sperrliste" class="max-w-6xl mx-auto px-4 sm:px-8 pt-2 pb-14 w-full">
     <div class="glass-card rounded-2xl p-6 sm:p-8 border border-red-400/30">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-[0.2em] text-red-400">Sperrliste</span>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Banned Items</h2>
-        </div>
-        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-red-500/15 text-red-300 border border-red-400/35 self-start sm:self-auto">
-          2 gebannte Items
-        </span>
-      </div>
-
-      <p class="text-gray-300 text-sm mb-5">
-        Es gibt keine allgemeine Banned-Items-Liste – <strong class="text-white">End Crystals</strong> und <strong class="text-white">Respawn Anchors</strong> sind allerdings gebannt.
-      </p>
-
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-white">Banned Items</h2>
+      <p class="text-gray-300 text-sm mt-2 mb-5"><strong>End Crystals</strong> und <strong>Respawn Anchors</strong> sind gebannt.</p>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <article class="mc-panel rounded-xl p-4 border border-red-400/30 flex items-start gap-3.5">
-          <span class="w-9 h-9 rounded-lg bg-red-500/20 border border-red-400/40 text-red-300 flex items-center justify-center font-black shrink-0">✕</span>
-          <div>
-            <h3 class="font-bold text-white text-base">End Crystals</h3>
-            <p class="text-xs text-gray-300 mt-1">Gebannt auf dem Server (kein Crystal-PvP / keine Platzierung im Kampf).</p>
-          </div>
-        </article>
-
-        <article class="mc-panel rounded-xl p-4 border border-red-400/30 flex items-start gap-3.5">
-          <span class="w-9 h-9 rounded-lg bg-red-500/20 border border-red-400/40 text-red-300 flex items-center justify-center font-black shrink-0">✕</span>
-          <div>
-            <h3 class="font-bold text-white text-base">Respawn Anchors</h3>
-            <p class="text-xs text-gray-300 mt-1">Gebannt auf dem Server (kein Anchor-Spam / keine Sprengfallen).</p>
-          </div>
-        </article>
+        <article class="mc-panel rounded-xl p-4 border border-red-400/30"><h3 class="font-bold text-white">End Crystals</h3><p class="text-xs text-gray-300 mt-1">Gebannt auf dem Server.</p></article>
+        <article class="mc-panel rounded-xl p-4 border border-red-400/30"><h3 class="font-bold text-white">Respawn Anchors</h3><p class="text-xs text-gray-300 mt-1">Gebannt auf dem Server.</p></article>
       </div>
     </div>
   </section>
 
-  <!-- Sneak Peaks -->
-  <section id="sneak-peaks" class="max-w-7xl mx-auto px-4 sm:px-8 pt-4 pb-16 w-full reveal">
+  <section id="sneak-peaks" class="max-w-7xl mx-auto px-4 sm:px-8 pt-4 pb-16 w-full">
     <div class="text-center mb-8">
       <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Einblicke</span>
       <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-1">Sneak Peaks</h2>
-      <p class="text-gray-300 mt-3 text-sm sm:text-base max-w-3xl mx-auto">
-        Klicke auf ein Bild, um es vollflächig zu öffnen und links/rechts durch alle <strong>Legendaries</strong>, <strong>Custom Items</strong> und <strong>Gems</strong> zu swipen.
-      </p>
+      <p class="text-gray-300 mt-3 text-sm sm:text-base">Klicke auf ein Bild zum Vergrößern und Swipen.</p>
     </div>
-
     <div id="sneak-peaks-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
   </section>
 
-  <!-- Gems -->
-  <section id="gems" class="max-w-7xl mx-auto px-4 sm:px-8 pt-2 pb-16 w-full reveal">
+  <section id="gems" class="max-w-7xl mx-auto px-4 sm:px-8 pt-2 pb-16 w-full">
     <div class="text-center mb-8">
       <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Meta &amp; Macht</span>
       <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-1">Gems</h2>
-      <p class="text-gray-300 mt-3 text-sm sm:text-base max-w-3xl mx-auto">
-        Ausgewählte Gems aus dem Aethly-Roster – ebenfalls anklickbar und im Swipe-Viewer enthalten.
-      </p>
+      <p class="text-gray-300 mt-3 text-sm sm:text-base">Astra, Speed und weitere Gems – ebenfalls anklickbar im Swipe-Viewer.</p>
     </div>
-
     <div id="gems-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
   </section>
 
-  <div class="section-blend" aria-hidden="true"></div>
-
-  <main id="regelwerk" class="max-w-6xl mx-auto px-4 sm:px-8 pt-6 pb-20 w-full flex-grow reveal">
+  <main id="regelwerk" class="max-w-6xl mx-auto px-4 sm:px-8 pt-6 pb-20 w-full flex-grow">
     <div class="text-center mb-8">
       <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Regeln</span>
-      <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-1">Offizielles Regelwerk des Projekts „Aethly“</h2>
-      <p class="text-gray-300 mt-3 text-sm sm:text-base max-w-2xl mx-auto">
-        Gültig für alle Teilnehmerinnen und Teilnehmer, Teammitglieder und Gäste. Mit dem Betreten des Servers werden diese Regeln vorbehaltlos anerkannt.
-      </p>
+      <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-1">Offizielles Regelwerk</h2>
     </div>
     <div class="flex flex-col sm:flex-row gap-3 mb-6">
-      <input id="rules-search" type="search" oninput="renderRules()" placeholder="Nach Begriff suchen…" class="flex-1 px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400/60 transition-colors" />
+      <input id="rules-search" type="search" oninput="renderRules()" placeholder="Nach Begriff suchen…" class="flex-1 px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-sm text-white" />
       <div class="flex gap-2">
-        <button type="button" onclick="setAllRules(true)" class="rule-btn-surface px-4 py-3 rounded-xl bg-black/50 hover:bg-white/10 border border-white/15 text-xs font-semibold cursor-pointer transition-colors">Alle öffnen</button>
-        <button type="button" onclick="setAllRules(false)" class="rule-btn-surface px-4 py-3 rounded-xl bg-black/50 hover:bg-white/10 border border-white/15 text-xs font-semibold cursor-pointer transition-colors">Alle schließen</button>
+        <button type="button" onclick="setAllRules(true)" class="px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-xs font-semibold cursor-pointer">Alle öffnen</button>
+        <button type="button" onclick="setAllRules(false)" class="px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-xs font-semibold cursor-pointer">Alle schließen</button>
       </div>
     </div>
     <div id="rules-container" class="space-y-3"></div>
     <p class="mt-8 text-right text-sm font-semibold text-amber-400">- By noyxr</p>
   </main>
 
-  <!-- Vollbild Swipe-Lightbox -->
   <div id="lightbox" data-open="false" class="hidden fixed inset-0 z-[100] bg-black/95 backdrop-blur-xl flex-col justify-between p-4 sm:p-8 select-none" onclick="if(event.target===this)closeLightbox()">
     <div class="flex items-center justify-between gap-4">
       <div class="flex items-center gap-3">
@@ -452,17 +281,14 @@
       </div>
       <button type="button" onclick="closeLightbox()" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold cursor-pointer">Schließen (ESC)</button>
     </div>
-
     <div id="lb-stage" class="relative flex-1 my-4 flex items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#0c0d13]">
-      <button type="button" onclick="prevSlide()" aria-label="Vorheriges Item" class="absolute left-3 sm:left-6 z-20 w-12 h-12 rounded-full bg-black/70 hover:bg-amber-500 hover:text-black border border-white/20 text-white text-xl font-black flex items-center justify-center cursor-pointer transition-colors">‹</button>
-      <img id="lb-img" src="" alt="" class="max-h-[75vh] max-w-[92vw] w-auto h-auto object-contain rounded-xl shadow-2xl" />
-      <button type="button" onclick="nextSlide()" aria-label="Nächstes Item" class="absolute right-3 sm:right-6 z-20 w-12 h-12 rounded-full bg-black/70 hover:bg-amber-500 hover:text-black border border-white/20 text-white text-xl font-black flex items-center justify-center cursor-pointer transition-colors">›</button>
+      <button type="button" onclick="prevSlide()" class="absolute left-3 sm:left-6 z-20 w-12 h-12 rounded-full bg-black/70 hover:bg-amber-500 hover:text-black border border-white/20 text-white text-xl font-black cursor-pointer">‹</button>
+      <img id="lb-img" src="" alt="" class="max-h-[75vh] max-w-[92vw] w-auto h-auto object-contain rounded-xl" />
+      <button type="button" onclick="nextSlide()" class="absolute right-3 sm:right-6 z-20 w-12 h-12 rounded-full bg-black/70 hover:bg-amber-500 hover:text-black border border-white/20 text-white text-xl font-black cursor-pointer">›</button>
     </div>
-
     <div class="text-center">
       <h3 id="lb-title" class="text-xl sm:text-3xl font-extrabold text-white"></h3>
       <p id="lb-desc" class="text-xs sm:text-sm text-gray-300 mt-1"></p>
-      <p class="text-[11px] text-amber-300/80 mt-2">Tipp: Links/Rechts swipen oder Pfeiltasten nutzen</p>
     </div>
   </div>
 
@@ -482,74 +308,52 @@
     }
     updateCountdown(); setInterval(updateCountdown, 1000);
 
-    const BASE_PREFIXES = ["./", "../", "/Aethly/"];
     const GALLERY_ITEMS = [
-      { id: "paladins-axe", title: "Paladins axe", category: "Legendary", desc: "Eines von mehreren Legendaries auf Aethly.", file: "44dba723-b21b-4126-9d0d-a27eb881e48a.png", section: "sneak", fit: "cover" },
-      { id: "vulcan-crossbow", title: "Vulcan crossbow", category: "Legendary", desc: "Eines von mehreren Legendaries auf Aethly.", file: "c7e9ef01-c354-4024-900e-0eef254c7f00.png", section: "sneak", fit: "cover" },
-      { id: "midas-schwert", title: "Midas sein Schwert", category: "Custom Item", desc: "Eines von vielen Custom Items im Projekt.", file: "085b7a66-3695-4839-9557-01b5e232bb5c.png", section: "sneak", fit: "cover" },
-      { id: "scorching-ring", title: "Scorching ring", category: "Custom Item", desc: "Eines von vielen Custom Items im Projekt.", file: "5bf09bec-ffe7-477b-a327-10be82cfb917.png", section: "sneak", fit: "cover" },
-      { id: "time-keeper", title: "Time keeper", category: "Custom Item", desc: "Eines von vielen Custom Items im Projekt.", file: "011e6df3-64d0-43cc-935a-4f0f9f9f0284.png", section: "sneak", wide: true, fit: "cover" },
-      { id: "gem-astra", title: "Astra", category: "Gem", desc: "Himmels- & Signal-Gem für das Aethly-Meta.", file: "gem_astra.png", section: "gems", fit: "gem" },
-      { id: "gem-speed", title: "Speed", category: "Gem", desc: "Tempo-, Chase- & Repositioning-Gem im PvP.", file: "gem_speed.png", section: "gems", fit: "gem" }
+      { id: "paladins-axe", title: "Paladins axe", category: "Legendary", base: "44dba723-b21b-4126-9d0d-a27eb881e48a", ext: "png", section: "sneak" },
+      { id: "vulcan-crossbow", title: "Vulcan crossbow", category: "Legendary", base: "c7e9ef01-c354-4024-900e-0eef254c7f00", ext: "png", section: "sneak" },
+      { id: "midas-schwert", title: "Midas sein Schwert", category: "Custom Item", base: "085b7a66-3695-4839-9557-01b5e232bb5c", ext: "png", section: "sneak" },
+      { id: "scorching-ring", title: "Scorching ring", category: "Custom Item", base: "5bf09bec-ffe7-477b-a327-10be82cfb917", ext: "png", section: "sneak" },
+      { id: "time-keeper", title: "Time keeper", category: "Custom Item", base: "011e6df3-64d0-43cc-935a-4f0f9f9f0284", ext: "png", section: "sneak", wide: true },
+      { id: "gem-astra", title: "Astra", category: "Gem", file: "gem_astra.png", section: "gems", isGem: true },
+      { id: "gem-speed", title: "Speed", category: "Gem", file: "gem_speed.png", section: "gems", isGem: true }
     ];
 
-    function attachSmartSrc(imgEl, filename, wrapEl) {
-      let idx = 0;
-      const tryNext = () => {
-        if (idx >= BASE_PREFIXES.length) {
-          if (wrapEl) wrapEl.dataset.missing = "true";
-          return;
-        }
-        imgEl.src = BASE_PREFIXES[idx++] + filename;
-      };
-      imgEl.onload = () => {
-        if (wrapEl) delete wrapEl.dataset.missing;
-      };
-      imgEl.onerror = tryNext;
-      tryNext();
+    function handleImgFallback(img, base, ext) {
+      if (img.dataset.retried) return;
+      img.dataset.retried = "1";
+      img.src = `./${base}.${ext === "png" ? "jpg" : "png"}`;
+    }
+
+    function getSrc(item) {
+      return item.file ? `./${item.file}` : `./${item.base}.${item.ext}`;
     }
 
     function renderGalleries() {
       const sneakGrid = document.getElementById("sneak-peaks-grid");
       const gemsGrid = document.getElementById("gems-grid");
 
-      const makeCard = (item, globalIdx) => {
+      const makeCard = (item, i) => {
         const isLeg = item.category === "Legendary";
         const badgeClass = isLeg
           ? "bg-amber-500/20 text-amber-300 border-amber-400/40"
           : "bg-white/10 text-gray-200 border-white/15";
-        const fitClass = item.fit === "gem" ? "fit-gem" : "fit-cover";
+        const fallbackAttr = item.base ? `onerror="handleImgFallback(this, '${item.base}', '${item.ext}')"` : "";
         return `
-          <article class="glass-card showcase-card rounded-2xl p-4 sm:p-5 cursor-pointer ${item.wide ? "lg:col-span-2" : ""}" onclick="openLightbox(${globalIdx})">
-            <div class="showcase-img-wrap" data-wrap="${item.id}">
-              <img class="${fitClass}" data-file="${item.file}" alt="${item.title}" loading="lazy" />
-              <div class="img-missing-note">
-                <strong>Datei nicht im Deploy gefunden</strong>
-                <span>${item.file}</span>
-              </div>
+          <article class="glass-card rounded-2xl p-4 sm:p-5 cursor-pointer ${item.wide ? "lg:col-span-2" : ""}" onclick="openLightbox(${i})">
+            <div class="showcase-img-wrap ${item.isGem ? "gem-wrap" : ""}">
+              <img src="${getSrc(item)}" alt="${item.title}" ${fallbackAttr} />
             </div>
-            <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="mt-4 flex items-center justify-between gap-2">
               <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded border ${badgeClass}">${item.category}</span>
               <span class="text-xs font-semibold text-amber-300">Vergrößern &amp; Swipen →</span>
             </div>
             <h3 class="text-xl sm:text-2xl font-bold text-white mt-2">${item.title}</h3>
-            <p class="text-xs sm:text-sm text-gray-300 mt-1">${item.desc}</p>
           </article>
         `;
       };
 
-      sneakGrid.innerHTML = GALLERY_ITEMS
-        .map((item, i) => item.section === "sneak" ? makeCard(item, i) : "")
-        .join("");
-
-      gemsGrid.innerHTML = GALLERY_ITEMS
-        .map((item, i) => item.section === "gems" ? makeCard(item, i) : "")
-        .join("");
-
-      document.querySelectorAll("img[data-file]").forEach((img) => {
-        const wrapEl = img.closest(".showcase-img-wrap");
-        attachSmartSrc(img, img.dataset.file, wrapEl);
-      });
+      sneakGrid.innerHTML = GALLERY_ITEMS.map((item, i) => item.section === "sneak" ? makeCard(item, i) : "").join("");
+      gemsGrid.innerHTML = GALLERY_ITEMS.map((item, i) => item.section === "gems" ? makeCard(item, i) : "").join("");
     }
     renderGalleries();
 
@@ -559,12 +363,14 @@
       const item = GALLERY_ITEMS[currentSlide];
       const lb = document.getElementById("lightbox");
       const lbImg = document.getElementById("lb-img");
-      attachSmartSrc(lbImg, item.file, null);
+      lbImg.dataset.retried = "";
+      lbImg.onerror = item.base ? () => handleImgFallback(lbImg, item.base, item.ext) : null;
+      lbImg.src = getSrc(item);
       lbImg.alt = item.title;
       document.getElementById("lb-badge").textContent = item.category;
       document.getElementById("lb-counter").textContent = `${currentSlide + 1} / ${GALLERY_ITEMS.length}`;
       document.getElementById("lb-title").textContent = item.title;
-      document.getElementById("lb-desc").textContent = item.desc;
+      document.getElementById("lb-desc").textContent = item.category;
       lb.dataset.open = "true";
       lb.classList.remove("hidden");
       document.body.style.overflow = "hidden";
@@ -593,35 +399,22 @@
       if (e.key === "ArrowLeft") prevSlide();
     });
 
-    function toggleBeigeMode() {
-      document.body.classList.toggle("beige-mode");
-      const btn = document.getElementById("theme-toggle");
-      btn.textContent = document.body.classList.contains("beige-mode") ? "Scroll-Modus" : "Beige-Modus";
-    }
-
-    const topNav = document.getElementById("top-nav");
-    window.addEventListener("scroll", () => {
-      if (document.body.classList.contains("beige-mode")) return;
-      const dark = window.scrollY > 420;
-      topNav.className = dark
-        ? "fixed top-0 left-0 right-0 z-50 bg-[#08080c]/85 text-gray-100 backdrop-blur-xl border-b border-white/10 transition-colors duration-500"
-        : "fixed top-0 left-0 right-0 z-50 bg-white/90 text-[#161513] backdrop-blur-xl border-b border-black/10 transition-colors duration-500";
-    }, { passive: true });
+    function toggleBeigeMode() { document.body.classList.toggle("beige-mode"); }
 
     const RULES = [
-      { id: "p1", title: "§ 1 Geltungsbereich & Grundsatz", body: `<p>Dieses Regelwerk gilt ausnahmslos für alle Spieler auf dem Minecraft-Server <strong>Aethly</strong> sowie auf allen zugehörigen Kommunikationsplattformen.</p><ul class="list-disc pl-5 space-y-1.5 mt-3"><li><strong>Umgehungsverbot:</strong> Es ist strengstens untersagt, Regeln durch Wortklauberei, technische Grauzonen oder bewusste Missinterpretationen zu umgehen.</li><li><strong>Unwissenheit schützt vor Strafe nicht:</strong> Jeder Spieler ist selbst dafür verantwortlich, sich über das Regelwerk und eventuelle Änderungen auf dem Laufenden zu halten.</li></ul>` },
-      { id: "p2", title: "§ 2 Spielprinzip & Erlaubte Handlungen", body: `<p>Das Projekt „Aethly“ ist ein kompetitives Solo-Survival-Projekt mit Gems und Legendaries. Feste Teams sind nicht vorgesehen.</p><ul class="list-disc pl-5 space-y-1.5 mt-3"><li><strong>PvP:</strong> Ohne vorherige Ankündigung zulässig.</li><li><strong>Griefing &amp; Raiding:</strong> Erlaubt.</li><li><strong>Täuschung &amp; Verrat:</strong> Gestattet.</li><li><strong>Gems &amp; Legendaries:</strong> Teil des regulären Spielprinzips.</li></ul>` },
-      { id: "p3", title: "§ 3 Verbot von Hacks, Cheats & unerlaubten Modifikationen", body: `<p>Jegliche Nutzung von Software, Modifikationen oder Hardware-Hilfsmitteln mit unfairem Vorteil ist strikt verboten.</p><ul class="list-disc pl-5 space-y-1.5 mt-3"><li><strong>1. Verstoß:</strong> 1 Woche Bann + vollständiger Wipe.</li><li><strong>2. Verstoß:</strong> Permanenter Bann + vollständiger Wipe.</li></ul>` },
-      { id: "p4", title: "§ 4 Verbot von Bugs, Glitches & Exploits (inkl. Gems & Legendaries)", body: `<p>Das bewusste Ausnutzen von Spielfehlern, Duplizierung oder Gem-/Legendary-Exploits ist verboten.</p>` },
-      { id: "p5", title: "§ 5 Mitwisserschaft & unfairer Profit (Gems & Legendaries)", body: `<p>Wer von Hacks oder Exploits profitiert oder diese deckt, macht sich mitschuldig und riskiert Konfiszierung, Kontrolle, Beobachtung oder Bann.</p>` },
-      { id: "p6", title: "§ 6 Respektvoller Umgang & Sozialverhalten", body: `<p>„Hart im Spiel, fair im Ton.“ Beleidigungen, Doxxing, Diskriminierung, Spam und Fremdwerbung sind verboten.</p>` },
-      { id: "p7", title: "§ 7 Account-Sicherheit, Zweitaccounts & Bannumgehung", body: `<p>Strikte Ein-Account-Pflicht. Zweitaccounts und Bannumgehung führen zu permanentem Ausschluss und IP-Sperre.</p>` },
-      { id: "p8", title: "§ 8 Durchsetzung & Ermessensspielraum der Leitung", body: `<p>Die Projektleitung behält sich das Hausrecht und die alleinige Entscheidungsgewalt vor.</p>` }
+      { id: "p1", title: "§ 1 Geltungsbereich & Grundsatz", body: "<p>Dieses Regelwerk gilt ausnahmslos für alle Spieler auf <strong>Aethly</strong>.</p>" },
+      { id: "p2", title: "§ 2 Spielprinzip & Erlaubte Handlungen", body: "<p>Kompetitives Solo-Survival mit Gems und Legendaries.</p>" },
+      { id: "p3", title: "§ 3 Verbot von Hacks & Cheats", body: "<p>1. Verstoß: 1 Woche Bann + Wipe. 2. Verstoß: Permabann + Wipe.</p>" },
+      { id: "p4", title: "§ 4 Bugs, Glitches & Exploits", body: "<p>Duplizierung und Gem-/Legendary-Exploits sind verboten.</p>" },
+      { id: "p5", title: "§ 5 Mitwisserschaft & unfairer Profit", body: "<p>Wer von Verstößen profitiert, riskiert Konfiszierung und Bann.</p>" },
+      { id: "p6", title: "§ 6 Respektvoller Umgang", body: "<p>Hart im Spiel, fair im Ton.</p>" },
+      { id: "p7", title: "§ 7 Zweitaccounts & Bannumgehung", body: "<p>Strikte Ein-Account-Pflicht.</p>" },
+      { id: "p8", title: "§ 8 Durchsetzung", body: "<p>Die Projektleitung behält sich das Hausrecht vor.</p>" }
     ];
     const openState = new Set(["p1"]);
     function renderRules() {
       const q = (document.getElementById("rules-search").value || "").trim().toLowerCase();
-      const list = RULES.filter((r) => !q || `${r.title} ${r.body.replace(/<[^>]+>/g, " ")}`.toLowerCase().includes(q));
+      const list = RULES.filter((r) => !q || `${r.title} ${r.body}`.toLowerCase().includes(q));
       document.getElementById("rules-container").innerHTML = list.map((r) => {
         const open = q ? true : openState.has(r.id);
         return `<article class="glass-card rule-card rounded-2xl overflow-hidden" data-open="${open}">
@@ -629,18 +422,13 @@
             <span class="font-bold text-white">${r.title}</span>
             <span class="rule-chevron text-amber-400 text-lg font-bold">⌄</span>
           </button>
-          <div class="rule-body-wrap"><div class="rule-body-inner"><div class="px-6 pb-5 text-sm text-gray-200 leading-relaxed border-t border-white/10 pt-4">${r.body}</div></div></div>
+          <div class="rule-body-wrap"><div class="rule-body-inner"><div class="px-6 pb-5 text-sm text-gray-200 border-t border-white/10 pt-4">${r.body}</div></div></div>
         </article>`;
       }).join("");
     }
     function toggleRule(id) { openState.has(id) ? openState.delete(id) : openState.add(id); renderRules(); }
     function setAllRules(open) { openState.clear(); if (open) RULES.forEach((r) => openState.add(r.id)); document.getElementById("rules-search").value = ""; renderRules(); }
     renderRules();
-
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
   </script>
 </body>
 </html>
