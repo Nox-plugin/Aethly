@@ -20,7 +20,6 @@
       overflow-x: hidden;
     }
 
-    /* Hero mit weichem Ausblenden nach unten ohne harte Kante */
     .hero-bg {
       position: relative;
       min-height: 100vh;
@@ -59,16 +58,15 @@
         );
     }
 
-    /* Fließender Übergang zwischen Hero und Regelwerk */
-    .hero-to-rules-blend {
+    .section-blend {
       position: relative;
       z-index: 10;
-      height: 160px;
-      margin-top: -120px;
+      height: 120px;
+      margin-top: -80px;
       background: linear-gradient(
         to bottom,
         rgba(8, 8, 12, 0) 0%,
-        rgba(8, 8, 12, 0.65) 48%,
+        rgba(8, 8, 12, 0.65) 50%,
         #08080c 100%
       );
       pointer-events: none;
@@ -105,11 +103,12 @@
     .glass-card {
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(14, 15, 22, 0.88) 100%);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
     }
     .glass-card:hover {
       transform: translateY(-2px);
       border-color: rgba(240, 184, 58, 0.45);
+      box-shadow: 0 18px 36px -20px rgba(240, 184, 58, 0.28);
     }
     .gold-text {
       background: linear-gradient(180deg, #fff4c7 0%, #f0b83a 58%, #a86209 100%);
@@ -118,7 +117,6 @@
       color: transparent;
     }
 
-    /* Smoothes Auf- und Zuklappen der Regel-Akkordeons */
     .rule-body-wrap {
       display: grid;
       grid-template-rows: 0fr;
@@ -127,31 +125,19 @@
     .rule-card[data-open="true"] .rule-body-wrap {
       grid-template-rows: 1fr;
     }
-    .rule-body-inner {
-      overflow: hidden;
-    }
-    .rule-chevron {
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .rule-card[data-open="true"] .rule-chevron {
-      transform: rotate(180deg);
-    }
+    .rule-body-inner { overflow: hidden; }
+    .rule-chevron { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .rule-card[data-open="true"] .rule-chevron { transform: rotate(180deg); }
 
-    /* Sanftes Einblenden beim Scrollen */
     .reveal {
       opacity: 0;
       transform: translateY(18px);
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
     @media (prefers-reduced-motion: reduce) {
-      .reveal, .rule-body-wrap, .rule-chevron, .mc-panel, .glass-card {
-        transition: none !important;
-      }
+      .reveal, .rule-body-wrap, .rule-chevron, .mc-panel, .glass-card { transition: none !important; }
       .reveal { opacity: 1; transform: none; }
     }
   </style>
@@ -163,10 +149,12 @@
         <span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>
         <span>AETHLY</span>
       </a>
-      <div class="flex items-center gap-6 text-xs font-semibold text-gray-300">
-        <a href="#teaser" class="hover:text-amber-300 transition-colors duration-300">Teaser</a>
-        <a href="#regelwerk" class="hover:text-amber-300 transition-colors duration-300">Regelwerk</a>
-        <a href="https://chat.whatsapp.com/B71RFTE59hm0MdytmOZZJj" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-md bg-amber-500 hover:bg-amber-400 text-black font-bold transition-colors duration-300">Gruppe</a>
+      <div class="flex items-center gap-4 sm:gap-6 text-xs font-semibold text-gray-300 overflow-x-auto">
+        <a href="#willkommen" class="hover:text-amber-300 transition-colors duration-300 whitespace-nowrap">Info</a>
+        <a href="#sperrliste" class="hover:text-amber-300 transition-colors duration-300 whitespace-nowrap">Sperrliste</a>
+        <a href="#sneak-peaks" class="hover:text-amber-300 transition-colors duration-300 whitespace-nowrap">Sneak Peaks</a>
+        <a href="#regelwerk" class="hover:text-amber-300 transition-colors duration-300 whitespace-nowrap">Regelwerk</a>
+        <a href="https://chat.whatsapp.com/B71RFTE59hm0MdytmOZZJj" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-md bg-amber-500 hover:bg-amber-400 text-black font-bold transition-colors duration-300 whitespace-nowrap">Gruppe</a>
       </div>
     </div>
   </nav>
@@ -180,6 +168,9 @@
 
       <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
         <a href="https://chat.whatsapp.com/B71RFTE59hm0MdytmOZZJj" target="_blank" rel="noopener noreferrer" class="px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-black text-xs font-extrabold uppercase transition-colors duration-300">Gruppe beitreten</a>
+        <a href="#willkommen" class="px-4 py-2 rounded-lg mc-panel text-xs font-semibold text-gray-100">Projekt-Info</a>
+        <a href="#sperrliste" class="px-4 py-2 rounded-lg mc-panel text-xs font-semibold text-red-200 border-red-400/30">Sperrliste</a>
+        <a href="#sneak-peaks" class="px-4 py-2 rounded-lg mc-panel text-xs font-semibold text-amber-200">Sneak Peaks</a>
         <a href="#regelwerk" class="px-4 py-2 rounded-lg mc-panel text-xs font-semibold text-gray-100">Regelwerk lesen</a>
       </div>
 
@@ -202,7 +193,178 @@
     </div>
   </header>
 
-  <div class="hero-to-rules-blend" aria-hidden="true"></div>
+  <div class="section-blend" aria-hidden="true"></div>
+
+  <!-- Willkommen & Projekt-Infos -->
+  <section id="willkommen" class="max-w-5xl mx-auto px-4 sm:px-8 pt-4 pb-16 w-full reveal">
+    <div class="glass-card rounded-2xl p-6 sm:p-8 border border-amber-400/25">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-5 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Über das Projekt</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Willkommen auf Aethly</h2>
+        </div>
+        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/35 self-start sm:self-auto">
+          WhatsApp-Community &amp; SMP
+        </span>
+      </div>
+
+      <p class="text-gray-200 text-sm sm:text-base leading-relaxed mb-6">
+        <strong>Aethly</strong> ist eine WhatsApp-Community und ein kompetitives SMP mit eigener Identität, Custom-Systemen und regelmäßigen Community-Events – gebaut für Sessions, die nicht nach drei Tagen einschlafen.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <article class="mc-panel rounded-xl p-4">
+          <h3 class="font-bold text-amber-300">Welt &amp; Meta</h3>
+          <p class="text-gray-200 mt-1.5 leading-relaxed">Eine custom generierte Map mit Altar- und Bliss-Mechaniken, Legendaries sowie selbst gecodeten Items.</p>
+        </article>
+
+        <article class="mc-panel rounded-xl p-4">
+          <h3 class="font-bold text-amber-300">Fairer Start</h3>
+          <p class="text-gray-200 mt-1.5 leading-relaxed">Zum Beginn ist PvP freitags und samstags bis 15:00 Uhr deaktiviert, damit alle sauber reinkommen.</p>
+        </article>
+
+        <article class="mc-panel rounded-xl p-4">
+          <h3 class="font-bold text-amber-300">Die Jagd nach den Legendaries</h3>
+          <p class="text-gray-200 mt-1.5 leading-relaxed">Zum Start warten Legendaries (darunter eigene Kreationen) versteckt in der Welt – markiert durch Beacons, die per WorldGuard vor dem Abbauen geschützt sind. Alle 5 Tage folgen neue Wellen.</p>
+        </article>
+
+        <article class="mc-panel rounded-xl p-4">
+          <h3 class="font-bold text-amber-300">Das End</h3>
+          <p class="text-gray-200 mt-1.5 leading-relaxed">Am <strong class="text-white">13.02. um 19:00 Uhr</strong> findet das End statt.</p>
+        </article>
+
+        <article class="mc-panel rounded-xl p-4 md:col-span-2">
+          <h3 class="font-bold text-amber-300">Wöchentliche Party-Events</h3>
+          <p class="text-gray-200 mt-1.5 leading-relaxed">
+            1–2 Mal pro Woche wechselt der Fokus auf einen separaten Event-Server (Ankündigung 2 Tage vorher inklusive Preis, Spielmodus bleibt geheim). Mit dabei sind Formate wie Gartic Phone, GeoGuessr, Dress to Impress oder Trivia – mit eindeutigem Ingame-Namen, strenger Anti-Troll-Regel und Gewinnen wie Gem Upgrader, Trader, Repair Kits oder seltenem Einfluss auf das nächste Legendary.
+          </p>
+        </article>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <p class="text-xs sm:text-sm text-gray-300">
+          Alle genauen Infos, den Join-Ablauf und aktuelle Ankündigungen findest du in der Gruppe.
+        </p>
+        <a href="https://chat.whatsapp.com/B71RFTE59hm0MdytmOZZJj" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-black text-xs font-extrabold uppercase transition-colors shrink-0 text-center">
+          Zur Gruppe
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banned Items / Sperrliste -->
+  <section id="sperrliste" class="max-w-5xl mx-auto px-4 sm:px-8 pt-2 pb-16 w-full reveal">
+    <div class="glass-card rounded-2xl p-6 sm:p-8 border border-red-400/30">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-red-400">Sperrliste</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Banned Items</h2>
+        </div>
+        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-red-500/15 text-red-300 border border-red-400/35 self-start sm:self-auto">
+          2 gebannte Items
+        </span>
+      </div>
+
+      <p class="text-gray-300 text-sm mb-5">
+        Es gibt keine allgemeine Banned-Items-Liste – <strong class="text-white">End Crystals</strong> und <strong class="text-white">Respawn Anchors</strong> sind allerdings gebannt.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <article class="mc-panel rounded-xl p-4 border border-red-400/30 flex items-start gap-3.5">
+          <span class="w-9 h-9 rounded-lg bg-red-500/20 border border-red-400/40 text-red-300 flex items-center justify-center font-black shrink-0">✕</span>
+          <div>
+            <h3 class="font-bold text-white text-base">End Crystals</h3>
+            <p class="text-xs text-gray-300 mt-1">Gebannt auf dem Server (kein Crystal-PvP / keine Platzierung im Kampf).</p>
+          </div>
+        </article>
+
+        <article class="mc-panel rounded-xl p-4 border border-red-400/30 flex items-start gap-3.5">
+          <span class="w-9 h-9 rounded-lg bg-red-500/20 border border-red-400/40 text-red-300 flex items-center justify-center font-black shrink-0">✕</span>
+          <div>
+            <h3 class="font-bold text-white text-base">Respawn Anchors</h3>
+            <p class="text-xs text-gray-300 mt-1">Gebannt auf dem Server (kein Anchor-Spam / keine Sprengfallen).</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-blend" aria-hidden="true"></div>
+
+  <!-- Sneak Peaks -->
+  <section id="sneak-peaks" class="max-w-5xl mx-auto px-4 sm:px-8 pt-4 pb-16 w-full reveal">
+    <div class="text-center mb-8">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Einblicke</span>
+      <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-1">Sneak Peaks</h2>
+      <p class="text-gray-300 mt-3 text-sm sm:text-base max-w-2xl mx-auto">
+        Eine kleine Auswahl aus dem Server: Die ersten beiden sind <strong>Legendaries</strong>, die restlichen drei sind <strong>Custom Items</strong> – von beiden gibt es noch deutlich mehr.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <article class="glass-card rounded-2xl p-4 flex items-center gap-4">
+        <img src="./image_b12bbd.jpg" alt="Paladins axe" class="w-28 h-20 sm:w-32 sm:h-24 object-cover rounded-xl border border-amber-400/40 shrink-0 bg-black/50" />
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40">Legendary</span>
+            <span class="text-[11px] text-gray-400">Bild 1</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mt-1">Paladins axe</h3>
+          <p class="text-xs text-gray-300 mt-0.5">Eines von mehreren Legendaries auf Aethly.</p>
+        </div>
+      </article>
+
+      <article class="glass-card rounded-2xl p-4 flex items-center gap-4">
+        <img src="./image_b12b9e.jpg" alt="Vulcan crossbow" class="w-28 h-20 sm:w-32 sm:h-24 object-cover rounded-xl border border-amber-400/40 shrink-0 bg-black/50" />
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40">Legendary</span>
+            <span class="text-[11px] text-gray-400">Bild 2</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mt-1">Vulcan crossbow</h3>
+          <p class="text-xs text-gray-300 mt-0.5">Eines von mehreren Legendaries auf Aethly.</p>
+        </div>
+      </article>
+
+      <article class="glass-card rounded-2xl p-4 flex items-center gap-4">
+        <img src="./image_b12b97.jpg" alt="Midas sein Schwert" class="w-28 h-20 sm:w-32 sm:h-24 object-cover rounded-xl border border-white/15 shrink-0 bg-black/50" />
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-white/10 text-gray-200 border border-white/15">Custom Item</span>
+            <span class="text-[11px] text-gray-400">Bild 3</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mt-1">Midas sein Schwert</h3>
+          <p class="text-xs text-gray-300 mt-0.5">Eines von vielen Custom Items im Projekt.</p>
+        </div>
+      </article>
+
+      <article class="glass-card rounded-2xl p-4 flex items-center gap-4">
+        <img src="./image_b12b7c.jpg" alt="Scorching ring" class="w-28 h-20 sm:w-32 sm:h-24 object-cover rounded-xl border border-white/15 shrink-0 bg-black/50" />
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-white/10 text-gray-200 border border-white/15">Custom Item</span>
+            <span class="text-[11px] text-gray-400">Bild 4</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mt-1">Scorching ring</h3>
+          <p class="text-xs text-gray-300 mt-0.5">Eines von vielen Custom Items im Projekt.</p>
+        </div>
+      </article>
+
+      <article class="glass-card rounded-2xl p-4 flex items-center gap-4 md:col-span-2">
+        <img src="./image_b12b61.jpg" alt="Time keeper" class="w-28 h-20 sm:w-32 sm:h-24 object-cover rounded-xl border border-white/15 shrink-0 bg-black/50" />
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-white/10 text-gray-200 border border-white/15">Custom Item</span>
+            <span class="text-[11px] text-gray-400">Bild 5</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mt-1">Time keeper</h3>
+          <p class="text-xs text-gray-300 mt-0.5">Eines von vielen Custom Items im Projekt.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="section-blend" aria-hidden="true"></div>
 
   <main id="regelwerk" class="max-w-5xl mx-auto px-4 sm:px-8 pt-6 pb-20 w-full flex-grow reveal">
     <div class="text-center mb-8">
